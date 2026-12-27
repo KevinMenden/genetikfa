@@ -25,10 +25,13 @@ struct DataView: View {
                     Button { importing = true } label: {
                         Label("Lernstand importieren …", systemImage: "square.and.arrow.down")
                     }
+                    LabeledContent("Automatische Sicherung") {
+                        Text(BackupService.lastBackup.map { $0.formatted(.relative(presentation: .named)) } ?? "noch keine")
+                    }
                 } header: {
                     Text("Sicherung")
                 } footer: {
-                    Text("Exportiert \(highlights.count) Markierungen und Notizen, \(cards.count) Karteikarten und den Lernverlauf als JSON-Datei, z. B. in iCloud Drive. Das Buch selbst ist nie enthalten. Beim Import wird zusammengeführt, nichts wird gelöscht.")
+                    Text("Die App sichert den Lernstand automatisch täglich in der Dateien-App (Auf meinem iPad › GenetikFA › Sicherungen, letzte 30 Tage). Daten bleiben bei App-Updates erhalten. Der manuelle Export enthält \(highlights.count) Markierungen und Notizen, \(cards.count) Karteikarten und den Lernverlauf als JSON-Datei, z. B. für iCloud Drive oder das iPhone. Das Buch selbst ist nie enthalten. Beim Import wird zusammengeführt, nichts wird gelöscht.")
                 }
 
                 Section("Prüfung") {

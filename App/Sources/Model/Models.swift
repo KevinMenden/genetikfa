@@ -167,6 +167,19 @@ final class ReviewEvent {
     var rating: Rating { Rating(rawValue: ratingRaw) ?? .good }
 }
 
-enum AppSchema {
-    static let models: [any PersistentModel.Type] = [Book.self, Highlight.self, Flashcard.self, ReviewEvent.self]
+// MARK: - Schema-Versionen
+//
+// WICHTIG für Updates: Die Daten (Notizen, Karten, Lernstand) müssen jedes TestFlight-Update überleben.
+// Regeln für Änderungen an den Modellen stehen in CLAUDE.md ("Datenmodell ändern").
+// Kurz: Neue Eigenschaften immer mit Standardwert oder optional. Für alles andere eine neue
+// Schema-Version mit Migrationsstufe anlegen; dabei SchemaV1 mit eingefrorenen Kopien der Modelle füllen.
+
+enum SchemaV1: VersionedSchema {
+    static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
+    static var models: [any PersistentModel.Type] { [Book.self, Highlight.self, Flashcard.self, ReviewEvent.self] }
+}
+
+enum AppMigrationPlan: SchemaMigrationPlan {
+    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
+    static var stages: [MigrationStage] { [] }
 }
