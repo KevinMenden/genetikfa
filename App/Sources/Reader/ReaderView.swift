@@ -28,7 +28,7 @@ struct ReaderView: View {
         let id = book.id
         _highlights = Query(filter: #Predicate<Highlight> { $0.bookID == id }, sort: \Highlight.progression)
         _controller = State(initialValue: ReaderController(bookRoot: book.folderURL))
-        _package = State(initialValue: book.epub)
+        _epub = State(initialValue: book.epub)
     }
 
     var body: some View {
