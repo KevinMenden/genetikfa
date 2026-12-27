@@ -125,6 +125,11 @@ final class ReaderController: NSObject {
             print("[Reader] Skript bereit")
         case "highlightsPlaced":
             print("[Reader] Markierungen gesetzt: \(body["count"] ?? 0)/\(body["total"] ?? 0)")
+            if LaunchOptions.inMemoryStore {
+                // Signal für das Screenshot-Skript in CI: Seite ist fertig gezeichnet
+                let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                try? Data().write(to: docs.appendingPathComponent("reader-ready"))
+            }
         case "selection":
             let quote = body["quote"] as? String ?? ""
             selection = quote.isEmpty ? nil : Selection(

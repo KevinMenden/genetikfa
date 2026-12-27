@@ -16,10 +16,23 @@ xcrun simctl install "$UDID" "$APP"
 shot() {
   local name="$1"; local wait="$2"; shift 2
   xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
+  local container; container=$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data 2>/dev/null || true)
+  [[ -n "$container" ]] && rm -f "$container/Documents/reader-ready"
   { echo "=== $name ($*)"; } >> "$OUT/$PREFIX-console.log"
   xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE_ID" -demo "$@" >> "$OUT/$PREFIX-console.log" 2>&1 &
   local pid=$!
-  sleep "$wait"
+  if [[ " $* " == *" -reader "* ]]; then
+    # Auf das Fertig-Signal des Readers warten (WebKit startet im CI-Simulator langsam)
+    local data; data=$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data 2>/dev/null || true)
+    for _ in $(seq 1 90); do
+      [[ -n "$data" && -f "$data/Documents/reader-ready" ]] && break
+      sleep 1
+      [[ -z "$data" ]] && data=$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data 2>/dev/null || true)
+    done
+    sleep 3
+  else
+    sleep "$wait"
+  fi
   xcrun simctl io "$UDID" screenshot "$OUT/$PREFIX-$name.png" >/dev/null
   kill "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
