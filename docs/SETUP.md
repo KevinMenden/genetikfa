@@ -14,6 +14,7 @@ Alles passiert im Browser (developer.apple.com, appstoreconnect.apple.com, githu
 | `ASC_KEY_P8` | Schritt 2, Inhalt der `.p8`-Datei | ja |
 | `DIST_CERT_P12_BASE64` | Schritt 4 | empfohlen |
 | `DIST_CERT_P12_PASSWORD` | Schritt 4 | empfohlen |
+| `ADHOC_ARTIFACT_PASSWORD` | Schritt 8 | nur für Plan B |
 
 ---
 
@@ -101,17 +102,32 @@ Neue Builds kommen danach automatisch: monatlich per Zeitplan oder per „Run wo
 
 Seit August 2026 melden Entwickler vorzeitig abgelaufene TestFlight-Builds und „The requested app is not available or doesn't exist“ (https://developer.apple.com/forums/thread/813703). Dann so:
 
+**Einmalig vorbereiten**
+
 1. **UDID des iPads herausfinden** (ohne Mac):
-   - Windows: iPad per Kabel anschließen, App „Apple Geräte“ (oder iTunes) öffnen, auf die Seriennummer klicken, bis die UDID erscheint.
-   - Linux: `sudo apt install libimobiledevice-utils`, iPad anschließen und vertrauen, dann `idevice_id -l`.
+   - Linux: `sudo apt install libimobiledevice-utils ideviceinstaller`, iPad per Kabel anschließen, auf dem iPad „Vertrauen“ tippen, dann `idevice_id -l`.
+   - Windows: App „Apple Geräte“ (oder iTunes) öffnen, auf die Seriennummer klicken, bis die UDID erscheint.
 2. https://developer.apple.com/account/resources/devices › **+** › Name „iPad“, UDID eintragen.
-3. Repo › **Settings** › **Pages** › **Source: GitHub Actions** (einmalig).
-4. **Run workflow › distribution: `adhoc`**. Am Ende steht im Lauf ein Link zur Installationsseite.
-5. Den Link auf dem iPad **in Safari** öffnen › **Installieren**. Beim ersten Mal: Einstellungen › Datenschutz & Sicherheit › **Entwicklermodus** einschalten (iPad startet neu).
+3. Ein langes Passwort erzeugen (`openssl rand -hex 24`) und als Secret **`ADHOC_ARTIFACT_PASSWORD`** speichern (zusätzlich im Passwortmanager).
+
+**Bauen und installieren (Standardweg, nichts wird öffentlich)**
+
+1. **Run workflow › distribution: `adhoc`**, Haken bei „Installationsseite“ **nicht** setzen.
+2. Im fertigen Lauf unter Artifacts `adhoc-ipa-encrypted` herunterladen und entpacken. Die IPA ist verschlüsselt, weil Artefakte in öffentlichen Repos für jeden angemeldeten GitHub-Nutzer sichtbar sind und das eingebettete Profil die UDID des iPads enthält.
+3. Entschlüsseln und per Kabel installieren (Linux):
+
+```bash
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in GenetikFA.ipa.enc -out GenetikFA.ipa
+ideviceinstaller -i GenetikFA.ipa        # ältere Versionen: ideviceinstaller install GenetikFA.ipa
+```
+
+4. Beim ersten Mal auf dem iPad: Einstellungen › Datenschutz & Sicherheit › **Entwicklermodus** einschalten (iPad startet neu). Fehlt der Schalter, vorher `idevicedevmodectl reveal` ausführen.
 
 Ad-Hoc-Builds laufen erst ab, wenn das Provisioning-Profil oder das Zertifikat abläuft (bis zu einem Jahr).
 
-Weil das Repo öffentlich ist, ist auch die Installationsseite öffentlich. Installieren können die App trotzdem nur registrierte Geräte. Das eingebettete Profil enthält allerdings die UDID des iPads; wenn das stört, Plan B nur bei Bedarf nutzen und die Seite danach in Settings › Pages abschalten.
+**Optional: Installation über Safari ohne Kabel**
+
+Der Workflow kann zusätzlich eine Installationsseite auf GitHub Pages veröffentlichen (Haken „Installationsseite“, vorher einmalig Settings › Pages › Source: GitHub Actions). **Achtung:** Diese Seite ist öffentlich; jeder kann die App laden und die UDID aus dem Profil lesen. Installieren können sie nur registrierte Geräte. Nur bei Bedarf nutzen und danach unter Settings › Pages wieder abschalten.
 
 ## 9. Kosten
 

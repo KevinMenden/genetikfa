@@ -12,6 +12,10 @@ on:
         type: choice
         options: [none, testflight, adhoc, both]
         default: testflight
+      adhoc_install_page:
+        description: "Ad Hoc: öffentliche Installationsseite auf GitHub Pages (zeigt App und iPad-UDID öffentlich!)"
+        type: boolean
+        default: false
   schedule:
     # Am 1. jedes Monats ein frischer TestFlight-Build (TestFlight-Builds laufen nach 90 Tagen ab).
     - cron: "0 4 1 * *"
@@ -117,7 +121,24 @@ jobs:
       - run: brew install xcodegen && xcodegen generate
       - run: scripts/import-certificate.sh
       - run: mkdir -p build && scripts/archive-and-export.sh adhoc
-      - name: Installationsseite bauen
+      - name: IPA verschlüsseln (Repo ist öffentlich)
+        env:
+          ADHOC_ARTIFACT_PASSWORD: ${{ secrets.ADHOC_ARTIFACT_PASSWORD }}
+        run: |
+          if [[ -z "$ADHOC_ARTIFACT_PASSWORD" ]]; then
+            echo "::error::Secret ADHOC_ARTIFACT_PASSWORD fehlt. Siehe docs/SETUP.md, Abschnitt 8."; exit 1
+          fi
+          IPA=$(ls build/export/*.ipa | head -1)
+          mkdir -p encrypted
+          "$(brew --prefix openssl@3)/bin/openssl" enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+            -in "$IPA" -out encrypted/GenetikFA.ipa.enc -pass env:ADHOC_ARTIFACT_PASSWORD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adhoc-ipa-encrypted
+          path: encrypted/GenetikFA.ipa.enc
+          retention-days: 7
+      - name: Installationsseite bauen (nur wenn ausdrücklich gewählt)
+        if: inputs.adhoc_install_page
         run: |
           IPA=$(ls build/export/*.ipa | head -1)
           PLIST=build/GenetikFA.xcarchive/Products/Applications/GenetikFA.app/Info.plist
@@ -128,17 +149,14 @@ jobs:
           BASE="https://${OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
           scripts/make-install-page.sh "$IPA" "$BASE" "$BUNDLE_ID" "$VERSION" "$BUILD_NUMBER" "$NAME" site
       - uses: actions/upload-pages-artifact@v3
+        if: inputs.adhoc_install_page
         with:
           path: site
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adhoc-ipa
-          path: build/export/*.ipa
-          retention-days: 7
 
   adhoc-deploy:
     name: Ad-Hoc-Installationsseite veröffentlichen
     needs: adhoc
+    if: inputs.adhoc_install_page
     runs-on: ubuntu-latest
     permissions:
       pages: write
