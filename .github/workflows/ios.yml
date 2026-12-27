@@ -1,0 +1,152 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      distribution:
+        description: "Wohin verteilen?"
+        type: choice
+        options: [none, testflight, adhoc, both]
+        default: testflight
+  schedule:
+    # Am 1. jedes Monats ein frischer TestFlight-Build (TestFlight-Builds laufen nach 90 Tagen ab).
+    - cron: "0 4 1 * *"
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Buildnummer: Laufnummer.Versuch, z. B. "42.1". Steigt immer, auch bei "Re-run".
+  BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+
+jobs:
+  # Läuft immer, braucht keine Apple-Zugangsdaten.
+  test:
+    name: Test + Screenshots
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/select-xcode.sh
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Simulator wählen
+        id: sim
+        run: echo "udid=$(scripts/pick-simulator.sh)" >> "$GITHUB_OUTPUT"
+      - name: Unit-Tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project GenetikFA.xcodeproj -scheme GenetikFA \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tee build-test.log | grep -E '^(Test Suite|Test Case|\*\*|.*error:)' || exit "${PIPESTATUS[0]}"
+      - name: App starten und Screenshots machen
+        run: |
+          UDID="${{ steps.sim.outputs.udid }}"
+          APP=$(ls -d build/dd/Build/Products/Debug-iphonesimulator/GenetikFA.app)
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p screenshots
+          for mode in light dark; do
+            xcrun simctl ui "$UDID" appearance "$mode"
+            xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+            xcrun simctl launch "$UDID" "$BUNDLE_ID"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/ipad-$mode.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            screenshots/
+            build-test.log
+          retention-days: 30
+
+  testflight:
+    name: TestFlight-Upload
+    needs: test
+    if: >-
+      github.event_name == 'schedule' ||
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.distribution == 'testflight' || inputs.distribution == 'both'))
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      DIST_CERT_P12_BASE64: ${{ secrets.DIST_CERT_P12_BASE64 }}
+      DIST_CERT_P12_PASSWORD: ${{ secrets.DIST_CERT_P12_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/select-xcode.sh
+      - run: brew install xcodegen && xcodegen generate
+      - run: scripts/import-certificate.sh
+      - run: mkdir -p build && scripts/archive-and-export.sh testflight
+      - name: Zusammenfassung
+        run: |
+          echo "### TestFlight-Build $BUILD_NUMBER hochgeladen" >> "$GITHUB_STEP_SUMMARY"
+          echo "Apple braucht meist 5 bis 30 Minuten zur Verarbeitung, dann erscheint der Build in TestFlight." >> "$GITHUB_STEP_SUMMARY"
+
+  adhoc:
+    name: Ad-Hoc-Build (Plan B)
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && (inputs.distribution == 'adhoc' || inputs.distribution == 'both')
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      DIST_CERT_P12_BASE64: ${{ secrets.DIST_CERT_P12_BASE64 }}
+      DIST_CERT_P12_PASSWORD: ${{ secrets.DIST_CERT_P12_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/select-xcode.sh
+      - run: brew install xcodegen && xcodegen generate
+      - run: scripts/import-certificate.sh
+      - run: mkdir -p build && scripts/archive-and-export.sh adhoc
+      - name: Installationsseite bauen
+        run: |
+          IPA=$(ls build/export/*.ipa | head -1)
+          PLIST=build/GenetikFA.xcarchive/Products/Applications/GenetikFA.app/Info.plist
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$PLIST")
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$PLIST")
+          NAME=$(/usr/libexec/PlistBuddy -c 'Print CFBundleDisplayName' "$PLIST")
+          OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr "[:upper:]" "[:lower:]")
+          BASE="https://${OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          scripts/make-install-page.sh "$IPA" "$BASE" "$BUNDLE_ID" "$VERSION" "$BUILD_NUMBER" "$NAME" site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adhoc-ipa
+          path: build/export/*.ipa
+          retention-days: 7
+
+  adhoc-deploy:
+    name: Ad-Hoc-Installationsseite veröffentlichen
+    needs: adhoc
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - run: echo "Auf dem iPad in Safari öffnen ${{ steps.deploy.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

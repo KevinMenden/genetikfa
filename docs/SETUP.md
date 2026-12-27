@@ -1,0 +1,130 @@
+# Einrichtung ohne Mac
+
+Alles passiert im Browser (developer.apple.com, appstoreconnect.apple.com, github.com) und für ein paar Befehle in einem Linux- oder Windows-Terminal mit OpenSSL. Rechne mit etwa einer Stunde.
+
+> **Vor dem ersten Upload entscheiden:** App-Name und Bundle-ID in `Config/App.xcconfig`. Die Bundle-ID (derzeit `de.kevinmenden.genetikfa`) lässt sich nach dem ersten Upload nicht mehr ändern.
+
+## Übersicht der GitHub Secrets
+
+| Secret | Woher | Pflicht |
+|---|---|---|
+| `APPLE_TEAM_ID` | Schritt 1 | ja |
+| `ASC_KEY_ID` | Schritt 2 | ja |
+| `ASC_ISSUER_ID` | Schritt 2 | ja |
+| `ASC_KEY_P8` | Schritt 2, Inhalt der `.p8`-Datei | ja |
+| `DIST_CERT_P12_BASE64` | Schritt 4 | empfohlen |
+| `DIST_CERT_P12_PASSWORD` | Schritt 4 | empfohlen |
+
+---
+
+## 1. Apple Developer Program und Team ID
+
+1. Mitgliedschaft im Apple Developer Program abschließen (99 €/Jahr) unter https://developer.apple.com/programs/enroll/ . Die Freischaltung kann ein bis zwei Tage dauern.
+2. https://developer.apple.com/account › **Membership details** › **Team ID** (10 Zeichen) notieren → Secret `APPLE_TEAM_ID`.
+
+## 2. App-Store-Connect-API-Schlüssel
+
+1. https://appstoreconnect.apple.com › **Benutzer und Zugriff** › **Integrationen** › **App Store Connect API** › **Teamschlüssel**.
+2. Beim ersten Mal den Zugriff anfordern bzw. bestätigen.
+3. **Schlüssel generieren**, Name z. B. `github-actions`, **Zugriff: Admin**.
+   - Warum Admin: Signieren per Xcode (`-allowProvisioningUpdates`) scheitert mit „Cloud signing permission error“, wenn der Schlüssel nur „Developer“ oder „App Manager“ hat. Die Rolle lässt sich nachträglich nicht ändern.
+4. Die `.p8`-Datei **sofort herunterladen**, das geht nur einmal.
+5. Notieren: **Schlüssel-ID** → `ASC_KEY_ID`, **Aussteller-ID** (oben über der Liste) → `ASC_ISSUER_ID`.
+6. Der komplette Inhalt der `.p8`-Datei (inklusive `-----BEGIN PRIVATE KEY-----`) → `ASC_KEY_P8`.
+
+## 3. Bundle-ID und App-Eintrag anlegen
+
+1. https://developer.apple.com/account/resources/identifiers › **+** › **App IDs** › **App**.
+   Beschreibung `GenetikFA`, **Explicit**, Bundle ID genau wie in `Config/App.xcconfig`. Keine Capabilities nötig.
+2. https://appstoreconnect.apple.com › **Apps** › **+** › **Neue App**:
+   Plattform iOS, Name (muss im App Store eindeutig sein; wenn „GenetikFA“ vergeben ist, z. B. „GenetikFA Lernen“, das ist nur der Store-Name), Sprache Deutsch, die Bundle-ID aus 1., SKU `genetikfa`, Zugriff „Voller Zugriff“.
+
+## 4. Distributionszertifikat per OpenSSL (empfohlen)
+
+Ohne eigenes Zertifikat legt Apple beim Cloud Signing in jedem CI-Lauf ein neues Zertifikat an, dessen privater Schlüssel danach verloren ist. Irgendwann ist Apples Höchstzahl erreicht. Ein einmal erzeugtes Zertifikat verhindert das.
+
+```bash
+mkdir -p ~/genetikfa-signing && cd ~/genetikfa-signing
+openssl genrsa -out dist.key 2048
+openssl req -new -key dist.key -out dist.csr -subj "/CN=GenetikFA Distribution/C=DE"
+```
+
+1. https://developer.apple.com/account/resources/certificates › **+** › **Apple Distribution** › `dist.csr` hochladen › `distribution.cer` herunterladen und in den Ordner legen.
+2. In `.p12` umwandeln (die PBE-Optionen sorgen dafür, dass der macOS-Schlüsselbund die Datei lesen kann):
+
+```bash
+openssl x509 -inform DER -in distribution.cer -out dist.pem
+P12_PW=$(openssl rand -hex 16); echo "Passwort: $P12_PW"
+openssl pkcs12 -export -inkey dist.key -in dist.pem -out dist.p12 -passout pass:$P12_PW \
+  -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1
+base64 -w0 dist.p12 > dist.p12.b64     # macOS/BSD: base64 -i dist.p12 -o dist.p12.b64
+```
+
+3. Inhalt von `dist.p12.b64` → `DIST_CERT_P12_BASE64`, das Passwort → `DIST_CERT_P12_PASSWORD`.
+4. Den Ordner sicher aufbewahren (Passwortmanager) und **nie** ins Repo legen. Das Zertifikat gilt ein Jahr.
+
+## 5. GitHub Secrets eintragen
+
+Repo › **Settings** › **Secrets and variables** › **Actions** › **New repository secret**, für jede Zeile der Tabelle oben.
+
+Oder mit der GitHub-CLI:
+
+```bash
+gh secret set APPLE_TEAM_ID  -R KevinMenden/genetikfa -b "ABCDE12345"
+gh secret set ASC_KEY_ID     -R KevinMenden/genetikfa -b "XXXXXXXXXX"
+gh secret set ASC_ISSUER_ID  -R KevinMenden/genetikfa -b "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+gh secret set ASC_KEY_P8     -R KevinMenden/genetikfa < AuthKey_XXXXXXXXXX.p8
+gh secret set DIST_CERT_P12_BASE64   -R KevinMenden/genetikfa < dist.p12.b64
+gh secret set DIST_CERT_P12_PASSWORD -R KevinMenden/genetikfa -b "$P12_PW"
+```
+
+Secrets werden in Logs automatisch geschwärzt, auch im öffentlichen Repo.
+
+## 6. Erster Lauf
+
+1. Nach dem Push auf `main` läuft der Job **Test + Screenshots** von selbst. Unter Actions › Lauf › Artifacts › `screenshots` liegen Bilder der App im iPad-Simulator. Dieser Job braucht noch keine Apple-Daten.
+2. **Actions › iOS › Run workflow › distribution: `testflight`**.
+3. Grün heißt: hochgeladen. In App Store Connect › App › **TestFlight** erscheint der Build nach 5 bis 30 Minuten.
+
+## 7. Deine Frau als interne Testerin
+
+1. App Store Connect › **Benutzer und Zugriff** › **+**: ihre Apple-ID-E-Mail, Rolle z. B. **Marketing** (wenig Rechte), App-Zugriff nur auf diese App. Sie nimmt die Einladung per Mail an.
+2. App › **TestFlight** › **Interne Tests** › **+** Gruppe „Familie“, sie hinzufügen, **Automatische Verteilung** einschalten.
+3. Auf dem iPad die App **TestFlight** aus dem App Store laden, mit derselben Apple-ID anmelden, GenetikFA installieren.
+4. **Fertig mit Phase 0, wenn die App startet** und „Version 0.1.0 (…)“ zeigt.
+
+Neue Builds kommen danach automatisch: monatlich per Zeitplan oder per „Run workflow“.
+
+> GitHub schaltet Zeitpläne in öffentlichen Repos ab, wenn 60 Tage lang kein Commit kam. Dann einfach manuell „Run workflow“ starten; TestFlight-Builds halten 90 Tage.
+
+## 8. Plan B: Ad Hoc (falls TestFlight streikt)
+
+Seit August 2026 melden Entwickler vorzeitig abgelaufene TestFlight-Builds und „The requested app is not available or doesn't exist“ (https://developer.apple.com/forums/thread/813703). Dann so:
+
+1. **UDID des iPads herausfinden** (ohne Mac):
+   - Windows: iPad per Kabel anschließen, App „Apple Geräte“ (oder iTunes) öffnen, auf die Seriennummer klicken, bis die UDID erscheint.
+   - Linux: `sudo apt install libimobiledevice-utils`, iPad anschließen und vertrauen, dann `idevice_id -l`.
+2. https://developer.apple.com/account/resources/devices › **+** › Name „iPad“, UDID eintragen.
+3. Repo › **Settings** › **Pages** › **Source: GitHub Actions** (einmalig).
+4. **Run workflow › distribution: `adhoc`**. Am Ende steht im Lauf ein Link zur Installationsseite.
+5. Den Link auf dem iPad **in Safari** öffnen › **Installieren**. Beim ersten Mal: Einstellungen › Datenschutz & Sicherheit › **Entwicklermodus** einschalten (iPad startet neu).
+
+Ad-Hoc-Builds laufen erst ab, wenn das Provisioning-Profil oder das Zertifikat abläuft (bis zu einem Jahr).
+
+Weil das Repo öffentlich ist, ist auch die Installationsseite öffentlich. Installieren können die App trotzdem nur registrierte Geräte. Das eingebettete Profil enthält allerdings die UDID des iPads; wenn das stört, Plan B nur bei Bedarf nutzen und die Seite danach in Settings › Pages abschalten.
+
+## 9. Kosten
+
+Öffentliches Repo: GitHub-Actions-Minuten auf Standard-Runnern (auch macOS) sind kostenlos. Wird das Repo privat, gelten die 2.000 Freiminuten mit Faktor 10 für macOS.
+
+## 10. Fehlersuche
+
+| Meldung | Ursache und Lösung |
+|---|---|
+| `Secret/Variable … fehlt` | Secret aus Schritt 5 fehlt oder ist falsch benannt. |
+| `Cloud signing permission error` | API-Schlüssel ist nicht „Admin“. Neuen Admin-Schlüssel anlegen (Schritt 2). |
+| `maximum number of certificates` | Zu viele Distributionszertifikate. Alte unter Certificates widerrufen und Schritt 4 nutzen. |
+| `No profiles for '…' were found` / `No Accounts` | Bundle-ID aus Schritt 3 fehlt oder Team ID falsch. |
+| `Kein Xcode 26 auf dem Runner gefunden` | Runner-Image hat sich geändert; `runs-on` in `ios.yml` anpassen. |
+| Export schlägt mit unsigniertem Archiv fehl | Bitte Log an Claude geben; Ausweichweg: Archiv mit Entwicklungszertifikat signieren. |
+| TestFlight: „The requested app is not available …“ | Apple-Störung, siehe Plan B. |

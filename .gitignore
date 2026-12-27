@@ -1,0 +1,15 @@
+# XcodeGen erzeugt das Projekt, es wird nicht eingecheckt
+*.xcodeproj
+build/
+DerivedData/
+*.ipa
+*.xcarchive
+# Niemals einchecken
+*.p8
+*.p12
+*.cer
+*.key
+*.csr
+*.mobileprovision
+*.epub
+App/Info.plist
