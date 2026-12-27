@@ -6,6 +6,7 @@ packages:
   GenetikCore:
     path: Packages/GenetikCore
 options:
+  developmentLanguage: de
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
@@ -34,6 +35,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true

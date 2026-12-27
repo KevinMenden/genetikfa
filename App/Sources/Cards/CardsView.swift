@@ -62,7 +62,7 @@ struct CardsView: View {
                 Button {
                     router.reviewPresented = true
                 } label: {
-                    Label("Lernen", systemImage: "play.fill").padding(.horizontal, 12)
+                    Label("Lernen", systemImage: "play.fill").lineLimit(1).fixedSize().padding(.horizontal, 12)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)

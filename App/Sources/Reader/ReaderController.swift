@@ -69,6 +69,7 @@ final class ReaderController: NSObject {
         selection = nil
         isLoading = true
         let url = bookRoot.appendingPathComponent(file)
+        print("[Reader] lade \(url.path) (existiert: \(FileManager.default.fileExists(atPath: url.path)))")
         webView.loadFileURL(url, allowingReadAccessTo: bookRoot)
     }
 
@@ -121,7 +122,9 @@ final class ReaderController: NSObject {
         guard let type = body["type"] as? String else { return }
         switch type {
         case "ready":
-            break
+            print("[Reader] Skript bereit")
+        case "highlightsPlaced":
+            print("[Reader] Markierungen gesetzt: \(body["count"] ?? 0)/\(body["total"] ?? 0)")
         case "selection":
             let quote = body["quote"] as? String ?? ""
             selection = quote.isEmpty ? nil : Selection(
@@ -155,7 +158,26 @@ final class ReaderController: NSObject {
 
 extension ReaderController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        print("[Reader] Kapitel geladen: \(currentHref ?? "-")")
         didFinishLoading()
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        print("[Reader] Fehler beim Laden: \(error)")
+        isLoading = false
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        print("[Reader] Fehler beim Öffnen: \(error)")
+        isLoading = false
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        print("[Reader] WebContent-Prozess beendet, lade neu")
+        if let href = currentHref {
+            currentHref = nil
+            load(href: href)
+        }
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
