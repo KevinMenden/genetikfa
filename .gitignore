@@ -13,3 +13,7 @@ DerivedData/
 *.mobileprovision
 *.epub
 App/Info.plist
+.build/
+Packages/*/.build/
+Package.resolved
+Tests/ReaderJS/node_modules/

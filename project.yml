@@ -2,13 +2,17 @@ name: GenetikFA
 configFiles:
   Debug: Config/App.xcconfig
   Release: Config/App.xcconfig
+packages:
+  GenetikCore:
+    path: Packages/GenetikCore
 options:
+  developmentLanguage: de
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
 settings:
   base:
-    SWIFT_VERSION: "6.0"
+    SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""          # kommt in CI aus dem Secret APPLE_TEAM_ID
     CODE_SIGN_STYLE: Automatic
 targets:
@@ -18,6 +22,8 @@ targets:
     sources:
       - path: App/Sources
       - path: App/Resources
+    dependencies:
+      - package: GenetikCore
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
@@ -29,10 +35,14 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
