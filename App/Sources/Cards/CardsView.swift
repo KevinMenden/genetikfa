@@ -59,11 +59,11 @@ struct CardsView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button {
+                Button("Lernen", systemImage: "play.fill") {
                     router.reviewPresented = true
-                } label: {
-                    Label("Lernen", systemImage: "play.fill").lineLimit(1).fixedSize().padding(.horizontal, 12)
                 }
+                .labelStyle(.titleAndIcon)
+                .lineLimit(1)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(queue.isEmpty)

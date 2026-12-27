@@ -39,6 +39,13 @@ enum ReaderScript {
       const post = (type, body) => {
         try { window.webkit.messageHandlers.gfa.postMessage(Object.assign({ type: type }, body || {})); } catch (e) {}
       };
+      // Viele EPUBs haben keinen Viewport, dann rendert WebKit in Desktopbreite (winzige Schrift auf dem iPhone)
+      if (!document.querySelector('meta[name="viewport"]')) {
+        const vp = document.createElement('meta');
+        vp.setAttribute('name', 'viewport');
+        vp.setAttribute('content', 'width=device-width, initial-scale=1');
+        (document.head || document.documentElement).appendChild(vp);
+      }
       const style = document.createElement('style');
       style.textContent = __CSS__;
       (document.head || document.documentElement).appendChild(style);
