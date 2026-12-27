@@ -20,10 +20,6 @@ on:
     # Am 1. jedes Monats ein frischer TestFlight-Build (TestFlight-Builds laufen nach 90 Tagen ab).
     - cron: "0 4 1 * *"
 
-concurrency:
-  group: ios-${{ github.ref }}
-  cancel-in-progress: false
-
 # macOS-Runner: Standard ist vorerst Intel (macos-26-intel), weil GitHub bei den ARM-Runnern (macos-26)
 # im Dezember 2026 Kapazitätsengpässe meldet. Umstellen über die Repo-Variable MACOS_RUNNER.
 env:
@@ -88,6 +84,9 @@ jobs:
   testflight:
     name: TestFlight-Upload
     needs: test
+    concurrency:
+      group: testflight-upload
+      cancel-in-progress: false
     if: >-
       github.event_name == 'schedule' ||
       startsWith(github.ref, 'refs/tags/v') ||
