@@ -1,28 +1,22 @@
 === 0-aufwaermen (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/BE24538E-841B-4B09-B09C-D92EC809D702/Library/Application Support/Books/demo-4A1ABEDD-D463-4E76-8127-FA020A24B42A/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/73DC8CD0-875A-49B2-BC7A-B0F227930761/Library/Application Support/Books/demo-5DD6FD2B-F061-43C2-A90E-D0F22767309F/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 18967
+de.kevinmenden.genetikfa: 25320
 === 1-heute (-tab today)
-de.kevinmenden.genetikfa: 19933
+de.kevinmenden.genetikfa: 26154
 === 2-bibliothek (-tab library)
-de.kevinmenden.genetikfa: 20715
+de.kevinmenden.genetikfa: 27047
 === 3-reader (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/BE24538E-841B-4B09-B09C-D92EC809D702/Library/Application Support/Books/demo-DE7D6823-2916-4880-9073-D03DF9ED739C/OEBPS/kap1.xhtml (existiert: true)
-[Reader] Skript bereit
-[Reader] Kapitel geladen: OEBPS/kap1.xhtml
-[Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 21266
 === 4-notizen (-tab notes)
-de.kevinmenden.genetikfa: 22492
 === 5-karten (-tab cards)
-de.kevinmenden.genetikfa: 22863
+de.kevinmenden.genetikfa: 29269
 === 6-lernen (-review)
-de.kevinmenden.genetikfa: 23385
+de.kevinmenden.genetikfa: 30024
 === 7-reader-dunkel (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/BE24538E-841B-4B09-B09C-D92EC809D702/Library/Application Support/Books/demo-9ECCF526-525D-4637-8F3D-33048C4A1359/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/73DC8CD0-875A-49B2-BC7A-B0F227930761/Library/Application Support/Books/demo-FC63D489-AB37-4081-827A-FF70B98E1982/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 24147
+de.kevinmenden.genetikfa: 30173

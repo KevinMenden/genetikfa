@@ -1,6 +1,6 @@
 # Screenshots: phase1-first-version
 
-Build 10.1, Commit 7130256
+Build 12.1, Commit cf5e603
 
 ![ipad-1-heute](ipad-1-heute.png)
 ![ipad-2-bibliothek](ipad-2-bibliothek.png)
