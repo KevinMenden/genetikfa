@@ -3,10 +3,10 @@
 
 APP_DISPLAY_NAME = GenetikFA
 APP_BUNDLE_ID = de.kevinmenden.genetikfa
-MARKETING_VERSION = 0.1.0
+MARKETING_VERSION = 0.2.0
 
 // Wird in CI per Parameter überschrieben (Laufnummer.Versuch).
 CURRENT_PROJECT_VERSION = 1
 
 // 2 = nur iPad. "1,2" für iPhone + iPad.
-APP_DEVICE_FAMILY = 2
+APP_DEVICE_FAMILY = 1,2

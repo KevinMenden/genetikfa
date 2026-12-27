@@ -29,6 +29,19 @@ env:
   BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
 
 jobs:
+  # Schneller Test der Reader-Logik (JavaScript) auf Linux.
+  reader-js:
+    name: Reader-JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix Tests/ReaderJS --no-audit --no-fund
+      - run: python3 Tests/ReaderJS/extract.py App/Sources/Reader/ReaderScript.swift reader.js
+      - run: NODE_PATH=Tests/ReaderJS/node_modules node Tests/ReaderJS/reader.test.js reader.js
+
   # Läuft immer, braucht keine Apple-Zugangsdaten.
   test:
     name: Test + Screenshots
@@ -39,33 +52,28 @@ jobs:
       - run: scripts/select-xcode.sh
       - run: brew install xcodegen
       - run: xcodegen generate
-      - name: Simulator wählen
+      - name: Kernlogik testen (Swift Package)
+        run: swift test --package-path Packages/GenetikCore 2>&1 | tail -25
+      - name: Simulatoren wählen
         id: sim
-        run: echo "udid=$(scripts/pick-simulator.sh)" >> "$GITHUB_OUTPUT"
-      - name: Unit-Tests
         run: |
-          set -o pipefail
+          echo "ipad=$(scripts/pick-simulator.sh iPad)" >> "$GITHUB_OUTPUT"
+          echo "iphone=$(scripts/pick-simulator.sh iPhone)" >> "$GITHUB_OUTPUT"
+      - name: Unit-Tests (App)
+        run: |
+          set +e
           xcodebuild test -project GenetikFA.xcodeproj -scheme GenetikFA \
-            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -destination "id=${{ steps.sim.outputs.ipad }}" \
             -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO \
-            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tee build-test.log | grep -E '^(Test Suite|Test Case|\*\*|.*error:)' || exit "${PIPESTATUS[0]}"
-      - name: App starten und Screenshots machen
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" > build-test.log 2>&1
+          rc=$?
+          grep -E '(error:|Test Suite .* (passed|failed)|Test Case .* failed|\*\* )' build-test.log | head -200
+          exit $rc
+      - name: Screenshots (iPad und iPhone, mit Demo-Daten)
         run: |
-          UDID="${{ steps.sim.outputs.udid }}"
           APP=$(ls -d build/dd/Build/Products/Debug-iphonesimulator/GenetikFA.app)
-          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
-          xcrun simctl install "$UDID" "$APP"
-          mkdir -p screenshots
-          for mode in light dark; do
-            xcrun simctl ui "$UDID" appearance "$mode"
-            xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
-            xcrun simctl launch "$UDID" "$BUNDLE_ID"
-            sleep 6
-            xcrun simctl io "$UDID" screenshot "screenshots/ipad-$mode.png"
-          done
+          scripts/screenshots.sh "${{ steps.sim.outputs.ipad }}" "$APP" ipad
+          scripts/screenshots.sh "${{ steps.sim.outputs.iphone }}" "$APP" iphone
       - uses: actions/upload-artifact@v4
         if: always()
         with:
