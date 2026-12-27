@@ -1,22 +1,28 @@
 === 0-aufwaermen (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/73DC8CD0-875A-49B2-BC7A-B0F227930761/Library/Application Support/Books/demo-5DD6FD2B-F061-43C2-A90E-D0F22767309F/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/8BC93857-9D5B-4608-9EBF-8E509966DAD0/Library/Application Support/Books/demo-C5B25A3B-9880-4334-8E34-5C3A425360B0/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 25320
+de.kevinmenden.genetikfa: 15704
 === 1-heute (-tab today)
-de.kevinmenden.genetikfa: 26154
+de.kevinmenden.genetikfa: 16560
 === 2-bibliothek (-tab library)
-de.kevinmenden.genetikfa: 27047
+de.kevinmenden.genetikfa: 17046
 === 3-reader (-reader)
-=== 4-notizen (-tab notes)
-=== 5-karten (-tab cards)
-de.kevinmenden.genetikfa: 29269
-=== 6-lernen (-review)
-de.kevinmenden.genetikfa: 30024
-=== 7-reader-dunkel (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/73DC8CD0-875A-49B2-BC7A-B0F227930761/Library/Application Support/Books/demo-FC63D489-AB37-4081-827A-FF70B98E1982/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/8BC93857-9D5B-4608-9EBF-8E509966DAD0/Library/Application Support/Books/demo-9D6338A2-AE6C-4E11-B94D-3F041FB79751/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 30173
+de.kevinmenden.genetikfa: 17759
+=== 4-notizen (-tab notes)
+de.kevinmenden.genetikfa: 19579
+=== 5-karten (-tab cards)
+de.kevinmenden.genetikfa: 20296
+=== 6-lernen (-review)
+de.kevinmenden.genetikfa: 20517
+=== 7-reader-dunkel (-reader)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/8BC93857-9D5B-4608-9EBF-8E509966DAD0/Library/Application Support/Books/demo-9BAC6C69-CC4F-4C1C-9A25-77F33DFCFAB8/OEBPS/kap1.xhtml (existiert: true)
+[Reader] Skript bereit
+[Reader] Kapitel geladen: OEBPS/kap1.xhtml
+[Reader] Markierungen gesetzt: 2/2
+de.kevinmenden.genetikfa: 21074
