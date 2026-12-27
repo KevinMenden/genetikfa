@@ -24,6 +24,8 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: false
 
+# macOS-Runner: Standard ist vorerst Intel (macos-26-intel), weil GitHub bei den ARM-Runnern (macos-26)
+# im Dezember 2026 Kapazitätsengpässe meldet. Umstellen über die Repo-Variable MACOS_RUNNER.
 env:
   # Buildnummer: Laufnummer.Versuch, z. B. "42.1". Steigt immer, auch bei "Re-run".
   BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
@@ -45,7 +47,7 @@ jobs:
   # Läuft immer, braucht keine Apple-Zugangsdaten.
   test:
     name: Test + Screenshots
-    runs-on: macos-26
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-intel' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -90,7 +92,7 @@ jobs:
       github.event_name == 'schedule' ||
       startsWith(github.ref, 'refs/tags/v') ||
       (github.event_name == 'workflow_dispatch' && (inputs.distribution == 'testflight' || inputs.distribution == 'both'))
-    runs-on: macos-26
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-intel' }}
     timeout-minutes: 45
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -114,7 +116,7 @@ jobs:
     name: Ad-Hoc-Build (Plan B)
     needs: test
     if: github.event_name == 'workflow_dispatch' && (inputs.distribution == 'adhoc' || inputs.distribution == 'both')
-    runs-on: macos-26
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-intel' }}
     timeout-minutes: 45
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
