@@ -44,7 +44,9 @@ jobs:
   test:
     name: Test + Screenshots
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-intel' }}
-    timeout-minutes: 30
+    timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: scripts/select-xcode.sh
@@ -72,6 +74,21 @@ jobs:
           APP=$(ls -d build/dd/Build/Products/Debug-iphonesimulator/GenetikFA.app)
           scripts/screenshots.sh "${{ steps.sim.outputs.ipad }}" "$APP" ipad
           scripts/screenshots.sh "${{ steps.sim.outputs.iphone }}" "$APP" iphone
+      - name: Screenshots im Branch ci-screenshots ablegen (zum Ansehen auf GitHub)
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          DEST="${GITHUB_REF_NAME//\//-}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone --quiet --depth 1 --branch ci-screenshots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-repo 2>/dev/null || {
+            mkdir shots-repo && cd shots-repo && git init -q -b ci-screenshots \
+              && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..; }
+          rm -rf "shots-repo/$DEST" && mkdir -p "shots-repo/$DEST" && cp screenshots/*.png "shots-repo/$DEST/"
+          cd shots-repo
+          { echo "# Screenshots: $DEST"; echo; echo "Build $BUILD_NUMBER, Commit ${GITHUB_SHA::7}"; echo;
+            for f in "$DEST"/*.png; do echo "![$(basename "$f" .png)]($(basename "$f"))"; done; } > "$DEST/README.md"
+          git add -A && git commit -qm "Screenshots $DEST @ ${GITHUB_SHA::7}" && git push -q origin ci-screenshots
+          echo "Screenshots: https://github.com/${{ github.repository }}/tree/ci-screenshots/$DEST" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
