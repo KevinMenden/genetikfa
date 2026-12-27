@@ -83,7 +83,7 @@ Secrets werden in Logs automatisch geschwärzt, auch im öffentlichen Repo.
 
 ## 6. Erster Lauf
 
-1. Nach dem Push auf `main` läuft der Job **Test + Screenshots** von selbst. Unter Actions › Lauf › Artifacts › `screenshots` liegen Bilder der App im iPad-Simulator. Dieser Job braucht noch keine Apple-Daten.
+1. Nach jedem Push läuft der Job **Test + Screenshots** von selbst (etwa 25 Minuten). Die Bilder der App auf iPad und iPhone liegen danach im Branch `ci-screenshots` (Link in der Lauf-Zusammenfassung) und als Artefakt `screenshots`. Dieser Job braucht noch keine Apple-Daten.
 2. **Actions › iOS › Run workflow › distribution: `testflight`**.
 3. Grün heißt: hochgeladen. In App Store Connect › App › **TestFlight** erscheint der Build nach 5 bis 30 Minuten.
 
@@ -141,6 +141,7 @@ Der Workflow kann zusätzlich eine Installationsseite auf GitHub Pages veröffen
 | `Cloud signing permission error` | API-Schlüssel ist nicht „Admin“. Neuen Admin-Schlüssel anlegen (Schritt 2). |
 | `maximum number of certificates` | Zu viele Distributionszertifikate. Alte unter Certificates widerrufen und Schritt 4 nutzen. |
 | `No profiles for '…' were found` / `No Accounts` | Bundle-ID aus Schritt 3 fehlt oder Team ID falsch. |
-| `Kein Xcode 26 auf dem Runner gefunden` | Runner-Image hat sich geändert; `runs-on` in `ios.yml` anpassen. |
+| `Kein Xcode 26 auf dem Runner gefunden` | Runner-Image hat sich geändert; Repo-Variable `MACOS_RUNNER` anpassen. |
+| Job bleibt lange „Queued“ / „not acquired by Runner“ | GitHub hat zu wenig macOS-Kapazität. Standard ist deshalb `macos-26-intel`. Repo › Settings › Secrets and variables › Actions › Variables › `MACOS_RUNNER` = `macos-26` (ARM, schneller) oder `macos-26-intel`. |
 | Export schlägt mit unsigniertem Archiv fehl | Bitte Log an Claude geben; Ausweichweg: Archiv mit Entwicklungszertifikat signieren. |
 | TestFlight: „The requested app is not available …“ | Apple-Störung, siehe Plan B. |
