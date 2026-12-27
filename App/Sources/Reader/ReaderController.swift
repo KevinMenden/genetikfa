@@ -22,8 +22,8 @@ final class ReaderController: NSObject {
     let bookRoot: URL
     @ObservationIgnored let webView: WKWebView
 
-    private(set) var currentHref: String?
-    private(set) var selection: Selection?
+    private(set) var currentHref: String? = nil
+    private(set) var selection: Selection? = nil
     private(set) var isLoading = false
     private(set) var progression: Double = 0
 
@@ -162,7 +162,7 @@ extension ReaderController: WKNavigationDelegate {
         guard let url = navigationAction.request.url else { return .cancel }
         guard url.isFileURL else {
             // Externe Links in Safari öffnen
-            if navigationAction.navigationType == .linkActivated { await UIApplication.shared.open(url) }
+            if navigationAction.navigationType == .linkActivated { _ = await UIApplication.shared.open(url) }
             return .cancel
         }
         // Interne Links (Fußnoten, Querverweise) als Kapitelwechsel behandeln

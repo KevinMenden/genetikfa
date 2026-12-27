@@ -43,7 +43,7 @@ enum DemoData {
         let book = try BookStore.addDemoBook(into: context)
         let existing = try context.fetchCount(FetchDescriptor<Highlight>())
         guard existing == 0 else { return }
-        let pkg = book.package
+        let pkg = book.epub
         let ch1 = pkg.spine[0].href, ch2 = pkg.spine[1].href
 
         let h1 = Highlight(bookID: book.id,
@@ -60,14 +60,14 @@ enum DemoData {
                                               prefix: "", suffix: ", weil sie alle", progression: 0.7),
                            chapterTitle: pkg.chapterTitle(for: ch2), color: .blue)
         h3.noteText = "Erst Methylierung, dann Mechanismus (Deletion, UPD, Imprintingdefekt) für das Wiederholungsrisiko."
-        [h1, h2, h3].forEach(context.insert)
+        for h in [h1, h2, h3] { context.insert(h) }
 
         let cards = [
             Flashcard(bookID: book.id, highlightID: h1.id, front: "Wiederholungsrisiko für Kinder bei autosomal-dominantem Erbgang?", back: h1.quote),
             Flashcard(bookID: book.id, highlightID: h2.id, front: "Welche Vererbung schließt einen X-chromosomalen Erbgang aus?", back: "Vater-zu-Sohn-Vererbung"),
             Flashcard(bookID: book.id, highlightID: h3.id, front: "Erster diagnostischer Schritt bei Verdacht auf Prader-Willi-Syndrom?", back: "Methylierungsanalyse 15q11–q13"),
         ]
-        cards.forEach(context.insert)
+        for c in cards { context.insert(c) }
         try context.save()
     }
 }

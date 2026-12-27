@@ -17,26 +17,26 @@ final class Book {
     var lastHref: String?
     var lastProgression: Double
 
-    init(id: UUID = UUID(), package: EPUBPackage, folderName: String) {
+    init(id: UUID = UUID(), epub: EPUBPackage, folderName: String) {
         self.id = id
-        self.title = package.title
-        self.author = package.author
-        self.epubIdentifier = package.identifier
+        self.title = epub.title
+        self.author = epub.author
+        self.epubIdentifier = epub.identifier
         self.folderName = folderName
-        self.packageData = (try? JSONEncoder().encode(package)) ?? Data()
+        self.packageData = (try? JSONEncoder().encode(epub)) ?? Data()
         self.addedAt = .now
         self.lastProgression = 0
     }
 
     /// Dekodiert bei jedem Zugriff; Ansichten, die es oft brauchen, halten eine Kopie.
-    var package: EPUBPackage {
+    var epub: EPUBPackage {
         (try? JSONDecoder().decode(EPUBPackage.self, from: packageData))
             ?? EPUBPackage(title: title, author: author, identifier: epubIdentifier, language: nil, coverHref: nil, spine: [], toc: [])
     }
 
     var folderURL: URL { BookStore.booksDirectory.appendingPathComponent(folderName, isDirectory: true) }
 
-    var coverURL: URL? { package.coverHref.map { folderURL.appendingPathComponent($0) } }
+    var coverURL: URL? { epub.coverHref.map { folderURL.appendingPathComponent($0) } }
 
     var isDemo: Bool { epubIdentifier == DemoBook.identifier }
 }

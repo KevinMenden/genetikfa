@@ -26,6 +26,10 @@ public struct SpineItem: Codable, Hashable, Sendable, Identifiable {
     /// Pfad relativ zum entpackten Buchordner, z. B. "OEBPS/ch01.xhtml"
     public var href: String
     public var mediaType: String
+
+    public init(id: String, href: String, mediaType: String) {
+        self.id = id; self.href = href; self.mediaType = mediaType
+    }
 }
 
 public struct TOCEntry: Codable, Hashable, Sendable, Identifiable {
@@ -34,6 +38,10 @@ public struct TOCEntry: Codable, Hashable, Sendable, Identifiable {
     /// Relativ zum Buchordner, ggf. mit #Fragment
     public var href: String
     public var children: [TOCEntry]
+
+    public init(title: String, href: String, children: [TOCEntry]) {
+        self.title = title; self.href = href; self.children = children
+    }
 
     /// href ohne Fragment
     public var file: String { String(href.split(separator: "#", maxSplits: 1).first ?? "") }
@@ -52,6 +60,17 @@ public struct EPUBPackage: Codable, Hashable, Sendable {
     public var coverHref: String?
     public var spine: [SpineItem]
     public var toc: [TOCEntry]
+
+    public init(title: String, author: String?, identifier: String?, language: String?, coverHref: String?,
+                spine: [SpineItem], toc: [TOCEntry]) {
+        self.title = title
+        self.author = author
+        self.identifier = identifier
+        self.language = language
+        self.coverHref = coverHref
+        self.spine = spine
+        self.toc = toc
+    }
 
     /// Flache TOC-Liste (für Suche nach Kapitelnamen).
     public var flatTOC: [TOCEntry] {

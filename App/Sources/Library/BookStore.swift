@@ -26,19 +26,19 @@ enum BookStore {
 
         let folder = UUID().uuidString
         let destination = booksDirectory.appendingPathComponent(folder, isDirectory: true)
-        let package: EPUBPackage
+        let epub: EPUBPackage
         do {
-            package = try EPUBReader.unpack(url, to: destination)
+            epub = try EPUBReader.unpack(url, to: destination)
         } catch {
             try? FileManager.default.removeItem(at: destination)
             throw error
         }
 
-        if let identifier = package.identifier, let existing = try findBook(identifier: identifier, in: context) {
+        if let identifier = epub.identifier, let existing = try findBook(identifier: identifier, in: context) {
             try? FileManager.default.removeItem(at: destination)
             return .alreadyPresent(existing)
         }
-        let book = Book(id: stableID(for: package.identifier), package: package, folderName: folder)
+        let book = Book(id: stableID(for: epub.identifier), epub: epub, folderName: folder)
         context.insert(book)
         try context.save()
         return .added(book)
@@ -78,8 +78,8 @@ enum BookStore {
         let folder = "demo-" + UUID().uuidString
         let destination = booksDirectory.appendingPathComponent(folder, isDirectory: true)
         try DemoBook.write(to: destination)
-        let package = try EPUBReader.parse(directory: destination)
-        let book = Book(id: stableID(for: package.identifier), package: package, folderName: folder)
+        let epub = try EPUBReader.parse(directory: destination)
+        let book = Book(id: stableID(for: epub.identifier), epub: epub, folderName: folder)
         context.insert(book)
         try context.save()
         return book

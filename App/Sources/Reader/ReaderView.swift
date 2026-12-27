@@ -14,7 +14,7 @@ struct ReaderView: View {
     @AppStorage(SettingsKeys.readerFont) private var font = ReaderFont.serif.rawValue
     @Query private var highlights: [Highlight]
     @State private var controller: ReaderController
-    @State private var package: EPUBPackage
+    @State private var epub: EPUBPackage
     @State private var showTOC = false
     @State private var showHighlights = false
     @State private var editingHighlight: Highlight?
@@ -28,7 +28,7 @@ struct ReaderView: View {
         let id = book.id
         _highlights = Query(filter: #Predicate<Highlight> { $0.bookID == id }, sort: \Highlight.progression)
         _controller = State(initialValue: ReaderController(bookRoot: book.folderURL))
-        _package = State(initialValue: book.package)
+        _package = State(initialValue: book.epub)
     }
 
     var body: some View {
@@ -39,7 +39,7 @@ struct ReaderView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .sheet(isPresented: $showTOC) {
-                TOCView(package: package, currentHref: controller.currentHref) { href in
+                TOCView(epub: epub, currentHref: controller.currentHref) { href in
                     showTOC = false
                     controller.load(href: href)
                 }
@@ -87,9 +87,9 @@ struct ReaderView: View {
             go(to: h)
         } else if let href = initialHref {
             controller.load(href: href)
-        } else if let href = book.lastHref, package.spine.contains(where: { $0.href == href }) {
+        } else if let href = book.lastHref, epub.spine.contains(where: { $0.href == href }) {
             controller.load(href: href, scroll: .progression(book.lastProgression))
-        } else if let first = package.spine.first {
+        } else if let first = epub.spine.first {
             controller.load(href: first.href)
         }
     }
@@ -99,11 +99,11 @@ struct ReaderView: View {
     }
 
     private var spineIndex: Int? {
-        package.spine.firstIndex { $0.href == controller.currentHref }
+        epub.spine.firstIndex { $0.href == controller.currentHref }
     }
 
     private var chapterTitle: String {
-        controller.currentHref.map { package.chapterTitle(for: $0) } ?? book.title
+        controller.currentHref.map { epub.chapterTitle(for: $0) } ?? book.title
     }
 
     private var highlightSignature: [String] {
@@ -113,8 +113,8 @@ struct ReaderView: View {
     private func step(_ delta: Int) {
         guard let i = spineIndex else { return }
         let j = i + delta
-        guard package.spine.indices.contains(j) else { return }
-        controller.load(href: package.spine[j].href, scroll: delta < 0 ? .progression(1) : nil)
+        guard epub.spine.indices.contains(j) else { return }
+        controller.load(href: epub.spine[j].href, scroll: delta < 0 ? .progression(1) : nil)
     }
 
     // MARK: Aktionen auf der Auswahl
@@ -123,7 +123,7 @@ struct ReaderView: View {
     private func createHighlight(_ color: HighlightColor) -> Highlight? {
         guard let sel = controller.selection, let href = controller.currentHref else { return nil }
         let anchor = TextAnchor(href: href, quote: sel.quote, prefix: sel.prefix, suffix: sel.suffix, progression: sel.progression)
-        let h = Highlight(bookID: book.id, anchor: anchor, chapterTitle: package.chapterTitle(for: href), color: color)
+        let h = Highlight(bookID: book.id, anchor: anchor, chapterTitle: epub.chapterTitle(for: href), color: color)
         context.insert(h)
         try? context.save()
         controller.clearSelection()
@@ -135,7 +135,7 @@ struct ReaderView: View {
     @ViewBuilder private var bottomBar: some View {
         if controller.selection != nil {
             SelectionBar(
-                onColor: { createHighlight($0) },
+                onColor: { _ = createHighlight($0) },
                 onNote: { if let h = createHighlight(.yellow) { editingHighlight = h } },
                 onCard: { if let h = createHighlight(.blue) { cardDraft = CardDraft(highlight: h) } },
                 onCancel: { controller.clearSelection() })
@@ -153,13 +153,13 @@ struct ReaderView: View {
             VStack(spacing: 4) {
                 ProgressView(value: chapterProgress)
                     .tint(Theme.accent)
-                Text("Abschnitt \((spineIndex ?? 0) + 1) von \(package.spine.count)")
+                Text("Abschnitt \((spineIndex ?? 0) + 1) von \(epub.spine.count)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: 320)
             Button { step(1) } label: { Image(systemName: "chevron.right") }
-                .disabled((spineIndex ?? 0) >= package.spine.count - 1)
+                .disabled((spineIndex ?? 0) >= epub.spine.count - 1)
         }
         .font(.title3.weight(.semibold))
         .padding(.horizontal, 20)
@@ -169,8 +169,8 @@ struct ReaderView: View {
     }
 
     private var chapterProgress: Double {
-        guard let i = spineIndex, !package.spine.isEmpty else { return 0 }
-        return (Double(i) + controller.progression) / Double(package.spine.count)
+        guard let i = spineIndex, !epub.spine.isEmpty else { return 0 }
+        return (Double(i) + controller.progression) / Double(epub.spine.count)
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -252,14 +252,14 @@ struct SelectionBar: View {
 }
 
 struct TOCView: View {
-    let package: EPUBPackage
+    let epub: EPUBPackage
     let currentHref: String?
     let onSelect: (String) -> Void
 
     var body: some View {
         NavigationStack {
             List {
-                TOCRows(entries: package.toc, currentHref: currentHref, depth: 0, onSelect: onSelect)
+                TOCRows(entries: epub.toc, currentHref: currentHref, depth: 0, onSelect: onSelect)
             }
             .navigationTitle("Inhalt")
             .navigationBarTitleDisplayMode(.inline)

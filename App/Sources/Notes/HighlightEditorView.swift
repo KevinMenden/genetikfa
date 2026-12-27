@@ -150,7 +150,7 @@ struct CanvasView: UIViewRepresentable {
     }
 
     func updateUIView(_ canvas: PKCanvasView, context: Context) {
-        if canvas.drawing != drawing { canvas.drawing = drawing }
+        if canvas.drawing.strokes.count != drawing.strokes.count { canvas.drawing = drawing }
     }
 
     static func dismantleUIView(_ canvas: PKCanvasView, coordinator: Coordinator) {
@@ -158,6 +158,7 @@ struct CanvasView: UIViewRepresentable {
         coordinator.toolPicker.removeObserver(canvas)
     }
 
+    @MainActor
     final class Coordinator: NSObject, PKCanvasViewDelegate {
         var parent: CanvasView
         let toolPicker = PKToolPicker()

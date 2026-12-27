@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: scripts/select-xcode.sh
-      - run: brew install xcodegen
+      - run: scripts/install-xcodegen.sh
       - run: xcodegen generate
       - name: Kernlogik testen (Swift Package)
         run: swift test --package-path Packages/GenetikCore 2>&1 | tail -25
@@ -103,7 +103,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: scripts/select-xcode.sh
-      - run: brew install xcodegen && xcodegen generate
+      - run: scripts/install-xcodegen.sh
+      - run: xcodegen generate
       - run: scripts/import-certificate.sh
       - run: mkdir -p build && scripts/archive-and-export.sh testflight
       - name: Zusammenfassung
@@ -127,7 +128,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: scripts/select-xcode.sh
-      - run: brew install xcodegen && xcodegen generate
+      - run: scripts/install-xcodegen.sh
+      - run: xcodegen generate
       - run: scripts/import-certificate.sh
       - run: mkdir -p build && scripts/archive-and-export.sh adhoc
       - name: IPA verschlüsseln (Repo ist öffentlich)

@@ -103,7 +103,7 @@ struct TodayView: View {
                 if let book = books.max(by: { ($0.lastOpenedAt ?? .distantPast) < ($1.lastOpenedAt ?? .distantPast) }) {
                     Text(book.title).font(.title3.weight(.semibold)).lineLimit(2)
                     if let href = book.lastHref {
-                        Text(book.package.chapterTitle(for: href)).foregroundStyle(.secondary).lineLimit(1)
+                        Text(book.epub.chapterTitle(for: href)).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Button {
                         router.openReader(bookID: book.id)
@@ -140,7 +140,7 @@ struct TodayView: View {
 
     private var reviewsToday: Int {
         let start = Calendar.current.startOfDay(for: .now)
-        return reviews.prefix { $0.reviewedAt >= start }.count
+        return reviews.prefix(while: { $0.reviewedAt >= start }).count
     }
 
     /// Aufeinanderfolgende Tage mit mindestens einer Wiederholung (heute oder gestern beginnend).
