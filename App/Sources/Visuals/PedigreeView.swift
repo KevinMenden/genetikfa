@@ -151,7 +151,7 @@ struct PedigreeDiagram: View {
 
 struct PedigreeLegend: View {
     var body: some View {
-        HStack(spacing: 18) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 12, alignment: .leading)], alignment: .leading, spacing: 8) {
             item(Rectangle().fill(VisualStyle.affected), "betroffen")
             item(ZStack { Circle().strokeBorder(.primary, lineWidth: 1.5); Circle().frame(width: 5, height: 5) }, "Anlageträger")
             item(Rectangle().strokeBorder(.primary, lineWidth: 1.5), "männlich")

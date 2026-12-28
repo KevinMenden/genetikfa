@@ -22,7 +22,7 @@ struct VisualCreateView: View {
             Form {
                 if !hasKey {
                     Section {
-                        Label("Zuerst unter „Daten › KI“ einen OpenRouter-Schlüssel eintragen.", systemImage: "key")
+                        Label("Zuerst unter Heute › Zahnrad › KI einen OpenRouter-Schlüssel eintragen.", systemImage: "key")
                     }
                 }
                 Section {
@@ -105,7 +105,7 @@ struct VisualCreateView: View {
     }
 }
 
-/// Einstellungen für die KI im Daten-Tab
+/// Einstellungen für die KI (Heute › Zahnrad)
 struct AISettingsSection: View {
     @AppStorage(SettingsKeys.aiModel) private var model = AISettings.defaultModel
     @AppStorage(SettingsKeys.aiMonthlyLimit) private var limit = AISettings.defaultMonthlyLimit

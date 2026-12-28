@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 enum AppTab: String, Hashable, CaseIterable {
-    case today, library, notes, cards, visuals, data
+    case today, library, notes, cards, visuals
 }
 
 /// Ziel im Reader: Buch plus optional Markierung oder Kapitel.

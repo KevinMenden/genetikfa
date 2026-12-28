@@ -34,15 +34,6 @@ shot() {
     sleep "$wait"
   fi
   xcrun simctl io "$UDID" screenshot "$OUT/$PREFIX-$name.png" >/dev/null
-  # Hängt die App? Hauptthread-Stapel ins Log (Simulator-Apps sind Prozesse auf dem Mac)
-  local apppid; apppid=$(grep -Eo "$BUNDLE_ID: [0-9]+" "$OUT/$PREFIX-console.log" | tail -1 | awk '{print $2}' || true)
-  if [[ -n "$apppid" ]]; then
-    if ! kill -0 "$apppid" 2>/dev/null; then
-      echo "!!! $name: App läuft nicht mehr (abgestürzt?)" >> "$OUT/$PREFIX-console.log"
-    elif [[ "$name" == 9* ]]; then
-      sample "$apppid" 1 -mayDie 2>/dev/null | awk '/Thread_.*main-thread|DispatchQueue_1:/{p=1} p&&n++<60' >> "$OUT/$PREFIX-console.log" || true
-    fi
-  fi
   kill "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
   echo "  $OUT/$PREFIX-$name.png"

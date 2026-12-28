@@ -32,12 +32,12 @@ public enum VisualGeneration {
             switch self {
             case .emptyTopic: "Bitte ein Thema eingeben."
             case .topicTooLong: "Das Thema ist zu lang (höchstens \(VisualGeneration.maxTopicLength) Zeichen). Bitte nur ein Stichwort oder eine kurze Frage, keine Buchzitate."
-            case .noKey: "Kein OpenRouter-Schlüssel hinterlegt (Daten › KI)."
+            case .noKey: "Kein OpenRouter-Schlüssel hinterlegt (Heute › Zahnrad › KI)."
             case .http(let code, let msg): "OpenRouter meldet Fehler \(code): \(msg)"
             case .noContent: "Das Modell hat keine Antwort geliefert."
             case .invalidJSON(let msg): "Die Antwort war kein gültiges Format: \(msg)"
             case .invalid(let problems): "Die Visualisierung ist fehlerhaft: " + problems.joined(separator: " ")
-            case .budgetExceeded: "Das Monatslimit für KI-Kosten ist erreicht (Daten › KI)."
+            case .budgetExceeded: "Das Monatslimit für KI-Kosten ist erreicht (Heute › Zahnrad › KI)."
             }
         }
     }
