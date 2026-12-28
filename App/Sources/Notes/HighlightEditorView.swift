@@ -13,7 +13,17 @@ struct HighlightEditorView: View {
     @State private var drawing = PKDrawing()
     @State private var mode: Mode = .text
     @State private var confirmDelete = false
+    @State private var linkingVisual = false
+    @Query private var linkedVisuals: [Visual]
     var showJumpToSource = false
+
+    init(highlight: Highlight, onMakeCard: (() -> Void)? = nil, showJumpToSource: Bool = false) {
+        self.highlight = highlight
+        self.onMakeCard = onMakeCard
+        self.showJumpToSource = showJumpToSource
+        let id: UUID? = highlight.id
+        _linkedVisuals = Query(filter: #Predicate<Visual> { $0.highlightID == id }, sort: \Visual.createdAt)
+    }
 
     enum Mode: String, CaseIterable, Identifiable {
         case text = "Text", sketch = "Skizze"
@@ -51,6 +61,9 @@ struct HighlightEditorView: View {
                     .frame(maxWidth: 220)
                 }
                 .padding(.horizontal)
+
+                linkedVisualsRow
+                    .padding(.horizontal)
 
                 Group {
                     switch mode {
@@ -118,6 +131,33 @@ struct HighlightEditorView: View {
             if highlight.noteText.isEmpty && highlight.drawing != nil { mode = .sketch }
         }
         .onDisappear(perform: save)
+    }
+
+    private var linkedVisualsRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(linkedVisuals) { v in
+                    Button {
+                        save()
+                        router.openVisual(.saved(v.id))
+                        dismiss()
+                    } label: {
+                        Label(v.title, systemImage: VisualStyle.icon(forKind: v.kind))
+                            .font(.callout)
+                            .padding(.horizontal, 10).padding(.vertical, 6)
+                            .background(.tint.opacity(0.12), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+                Button { linkingVisual = true } label: {
+                    Label(linkedVisuals.isEmpty ? "Visualisierung verknüpfen" : "Weitere", systemImage: "plus")
+                        .font(.callout)
+                }
+            }
+        }
+        .sheet(isPresented: $linkingVisual) {
+            VisualLinkPicker(highlight: highlight)
+        }
     }
 
     private func save() {

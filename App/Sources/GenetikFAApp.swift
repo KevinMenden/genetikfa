@@ -37,7 +37,7 @@ enum Store {
     static func open() -> Store {
         let config = ModelConfiguration(isStoredInMemoryOnly: LaunchOptions.inMemoryStore)
         do {
-            let container = try ModelContainer(for: Schema(versionedSchema: SchemaV1.self),
+            let container = try ModelContainer(for: Schema(versionedSchema: CurrentSchema.self),
                                                migrationPlan: AppMigrationPlan.self,
                                                configurations: config)
             return .ready(container)

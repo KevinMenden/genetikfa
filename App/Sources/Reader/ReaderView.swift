@@ -10,6 +10,7 @@ struct ReaderView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(AppRouter.self) private var router
     @AppStorage(SettingsKeys.readerTextScale) private var zoom = 1.0
     @AppStorage(SettingsKeys.readerFont) private var font = ReaderFont.serif.rawValue
     @Query private var highlights: [Highlight]
@@ -20,6 +21,8 @@ struct ReaderView: View {
     @State private var editingHighlight: Highlight?
     @State private var cardDraft: CardDraft?
     @State private var started = false
+    @State private var showVisuals = false
+    @State private var initialVisual: VisualItem?
 
     init(book: Book, initialHighlightID: UUID? = nil, initialHref: String? = nil) {
         self.book = book
@@ -58,6 +61,13 @@ struct ReaderView: View {
             .sheet(item: $cardDraft) { draft in
                 CardEditorView(draft: draft)
             }
+            .inspector(isPresented: $showVisuals) {
+                ReaderVisualsPanel(bookID: book.id, initial: initialVisual) { h in
+                    if sizeClass == .compact { showVisuals = false }
+                    go(to: h)
+                }
+                .inspectorColumnWidth(min: 340, ideal: 460, max: 680)
+            }
             .onAppear(perform: start)
             .onChange(of: highlightSignature) { controller.setHighlights(highlights) }
             .onChange(of: zoom) { controller.setZoom(zoom) }
@@ -82,6 +92,11 @@ struct ReaderView: View {
             book.lastProgression = p
         }
         book.lastOpenedAt = .now
+        if let item = router.readerVisual {
+            router.readerVisual = nil
+            initialVisual = item
+            showVisuals = true
+        }
 
         if let id = initialHighlightID, let h = highlights.first(where: { $0.id == id }) {
             go(to: h)
@@ -177,6 +192,9 @@ struct ReaderView: View {
         ToolbarItemGroup(placement: .primaryAction) {
             Button { showTOC = true } label: { Label("Inhalt", systemImage: "list.bullet") }
             Button { showHighlights = true } label: { Label("Markierungen", systemImage: "highlighter") }
+            Button { showVisuals.toggle() } label: {
+                Label("Visualisierungen", systemImage: "point.3.connected.trianglepath.dotted")
+            }
             Menu {
                 Section("Schriftgröße") {
                     Button { zoom = max(0.7, zoom - 0.1) } label: { Label("Kleiner", systemImage: "textformat.size.smaller") }

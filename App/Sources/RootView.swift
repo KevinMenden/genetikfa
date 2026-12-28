@@ -22,8 +22,8 @@ struct RootView: View {
                 CardsView()
             }
             .badge(dueCount)
-            Tab("Daten", systemImage: "square.and.arrow.up.on.square", value: AppTab.data) {
-                DataView()
+            Tab("Visualisierungen", systemImage: "point.3.connected.trianglepath.dotted", value: AppTab.visuals) {
+                VisualsView()
             }
         }
         .tabViewStyle(.sidebarAdaptable)

@@ -10,6 +10,7 @@ struct ReviewView: View {
     @AppStorage(SettingsKeys.newCardsPerDay) private var newPerDay = 20
     @Query private var cards: [Flashcard]
     @Query private var highlights: [Highlight]
+    @Query private var visuals: [Visual]
     @State private var revealed = false
     @State private var reviewedInSession = 0
     @State private var now = Date.now
@@ -46,6 +47,11 @@ struct ReviewView: View {
 
     private var queue: ReviewQueue { ReviewQueue(cards: cards, newPerDay: newPerDay, now: now) }
 
+    private func visualSpec(for card: Flashcard) -> VisualSpec? {
+        guard let id = card.visualID else { return nil }
+        return visuals.first { $0.id == id }?.spec
+    }
+
     private func highlight(for card: Flashcard) -> Highlight? {
         guard let id = card.highlightID else { return nil }
         return highlights.first { $0.id == id }
@@ -66,6 +72,10 @@ struct ReviewView: View {
                     Text(card.front)
                         .font(.system(.title2, design: .rounded).weight(.semibold))
                         .frame(maxWidth: .infinity, alignment: .leading)
+
+                    if let spec = visualSpec(for: card) {
+                        VisualRenderer(content: spec.content, hideAnswers: !revealed)
+                    }
 
                     if revealed {
                         Divider()

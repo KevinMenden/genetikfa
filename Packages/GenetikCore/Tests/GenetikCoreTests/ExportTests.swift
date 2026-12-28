@@ -35,4 +35,29 @@ final class ExportTests: XCTestCase {
         let off = anchor.locate(in: text)
         XCTAssertEqual(off, (text as NSString).range(of: "von 50").location + 4)
     }
+
+    func testVersionOneExportWithoutVisualsStillReads() throws {
+        let json = #"""
+        {"format":"genetikfa-export","version":1,"exportedAt":"2026-12-27T10:00:00Z","appVersion":"0.2.0 (1)",
+         "books":[],"highlights":[],"reviews":[],
+         "cards":[{"id":"6F0A4D1E-0000-4000-8000-000000000001","front":"F","back":"B",
+                   "memory":{"phase":0,"stability":0,"difficulty":0,"due":"2026-12-27T10:00:00Z","reps":0,"lapses":0},
+                   "createdAt":"2026-12-27T10:00:00Z","modifiedAt":"2026-12-27T10:00:00Z"}]}
+        """#
+        let export = try StudyExport.from(Data(json.utf8))
+        XCTAssertNil(export.visuals)
+        XCTAssertNil(export.cards.first?.visualID)
+    }
+
+    func testVisualsRoundTrip() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let specJSON = String(decoding: try VisualExamples.bayesXLR.jsonData(), as: UTF8.self)
+        let export = StudyExport(exportedAt: now, appVersion: "0.3.0 (1)", books: [], highlights: [], cards: [], reviews: [],
+                                 visuals: [.init(id: UUID(), title: "Bayes", spec: specJSON, bookID: nil, highlightID: nil,
+                                                 exampleID: "example.bayes.xlr-carrier", noteText: "", favorite: true,
+                                                 createdAt: now, modifiedAt: now)])
+        let back = try StudyExport.from(export.jsonData())
+        XCTAssertEqual(back, export)
+        XCTAssertEqual(try VisualSpec.decode(Data(back.visuals![0].spec.utf8)), VisualExamples.bayesXLR)
+    }
 }

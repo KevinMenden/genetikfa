@@ -9,6 +9,7 @@ struct TodayView: View {
     @Query private var cards: [Flashcard]
     @Query(sort: \Highlight.createdAt, order: .reverse) private var highlights: [Highlight]
     @Query(sort: \ReviewEvent.reviewedAt, order: .reverse) private var reviews: [ReviewEvent]
+    @State private var showData = false
 
     var body: some View {
         NavigationStack {
@@ -27,6 +28,12 @@ struct TodayView: View {
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Heute")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showData = true } label: { Label("Daten und Einstellungen", systemImage: "gearshape") }
+                }
+            }
+            .sheet(isPresented: $showData) { DataView() }
         }
     }
 

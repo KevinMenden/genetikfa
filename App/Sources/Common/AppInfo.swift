@@ -32,4 +32,7 @@ enum SettingsKeys {
     static let newCardsPerDay = "newCardsPerDay"
     static let readerTextScale = "readerTextScale"
     static let readerFont = "readerFont"
+    static let aiModel = "aiModel"
+    static let aiMonthlyLimit = "aiMonthlyLimit"
+    static let aiLedger = "aiLedger"
 }

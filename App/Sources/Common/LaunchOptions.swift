@@ -29,6 +29,16 @@ enum LaunchOptions {
             let firstHighlight = try? context.fetch(FetchDescriptor<Highlight>(sortBy: [SortDescriptor(\.createdAt)])).first
             router.openReader(bookID: book.id, highlightID: firstHighlight?.id)
         }
+        func visualItem(_ exampleID: String) -> VisualItem {
+            let saved = try? context.fetch(FetchDescriptor<Visual>()).first { $0.exampleID == exampleID }
+            return saved.map { .saved($0.id) } ?? .example(exampleID)
+        }
+        if let id = value(after: "-visuals-panel") {
+            router.readerVisual = visualItem(id)
+        }
+        if let id = value(after: "-visual") {
+            router.openVisual(visualItem(id))
+        }
         if args.contains("-review") {
             router.tab = .cards
             router.reviewPresented = true
@@ -36,7 +46,7 @@ enum LaunchOptions {
     }
 }
 
-/// Beispielinhalte: Demo-Buch, zwei Markierungen mit Notiz, drei Karten.
+/// Beispielinhalte: Demo-Buch, Markierungen mit Notiz, drei Karten, drei Visualisierungen.
 enum DemoData {
     @MainActor
     static func seed(into context: ModelContext) throws {
@@ -68,6 +78,16 @@ enum DemoData {
             Flashcard(bookID: book.id, highlightID: h3.id, front: "Erster diagnostischer Schritt bei Verdacht auf Prader-Willi-Syndrom?", back: "Methylierungsanalyse 15q11–q13"),
         ]
         for c in cards { context.insert(c) }
+
+        // Gespeicherte Visualisierungen, zwei davon mit Buchstellen verknüpft
+        let visuals = [
+            Visual(spec: VisualExamples.adPedigree, bookID: book.id, highlightID: h1.id, exampleID: "example.pedigree.ad"),
+            Visual(spec: VisualExamples.comparisonPWSAS, bookID: book.id, highlightID: h3.id, exampleID: "example.comparison.pws-as"),
+            Visual(spec: VisualExamples.bayesXLR, exampleID: "example.bayes.xlr-carrier"),
+        ]
+        visuals[2].favorite = true
+        visuals[0].noteText = "Vater-Sohn-Weitergabe in Generation II → nicht X-chromosomal."
+        for v in visuals { context.insert(v) }
         try context.save()
     }
 }
