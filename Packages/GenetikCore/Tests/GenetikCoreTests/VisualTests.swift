@@ -1,0 +1,218 @@
+import XCTest
+@testable import GenetikCore
+
+final class FractionTests: XCTestCase {
+    func testArithmetic() {
+        XCTAssertEqual(Fraction(2, 4), Fraction(1, 2))
+        XCTAssertEqual(Fraction(1, 2) + Fraction(1, 3), Fraction(5, 6))
+        XCTAssertEqual(Fraction(2, 3) * Fraction(3, 4), Fraction(1, 2))
+        XCTAssertEqual(Fraction(1, 8) / Fraction(5, 8), Fraction(1, 5))
+        XCTAssertEqual(Fraction(1, -2), Fraction(-1, 2))
+        XCTAssertTrue(Fraction(1, 3) < Fraction(1, 2))
+    }
+
+    func testParsing() throws {
+        XCTAssertEqual(Fraction(string: "1/4"), Fraction(1, 4))
+        XCTAssertEqual(Fraction(string: "0,25"), Fraction(1, 4))
+        XCTAssertEqual(Fraction(string: "25 %"), Fraction(1, 4))
+        XCTAssertEqual(Fraction(string: "0.3333333333"), Fraction(1, 3))
+        XCTAssertNil(Fraction(string: "viel"))
+        let decoded = try JSONDecoder().decode([Fraction].self, from: Data(#"["2/3", 0.5, "1"]"#.utf8))
+        XCTAssertEqual(decoded, [Fraction(2, 3), Fraction(1, 2), .one])
+        XCTAssertEqual(String(data: try JSONEncoder().encode([Fraction(1, 9)]), encoding: .utf8), #"["1\/9"]"#)
+        XCTAssertEqual(Fraction(1, 9).percentString, "11,1 %")
+        XCTAssertEqual(Fraction(1, 4).percentString, "25 %")
+    }
+}
+
+final class VisualSpecTests: XCTestCase {
+    func testAllExamplesValidAndRoundTrip() throws {
+        for ex in VisualExamples.all {
+            XCTAssertEqual(ex.spec.validate(), [], ex.id)
+            let back = try VisualSpec.decode(ex.spec.jsonData())
+            XCTAssertEqual(back, ex.spec, ex.id)
+        }
+    }
+
+    func testUnknownKindIsKept() throws {
+        let json = #"{"title":"Neu","content":{"kind":"ideogram","ideogram":{}}}"#
+        let spec = try VisualSpec.decode(Data(json.utf8))
+        XCTAssertEqual(spec.content, .unsupported(kind: "ideogram"))
+        XCTAssertEqual(spec.version, 1)
+        XCTAssertFalse(spec.validate().isEmpty)
+    }
+
+    func testMinimalJSONFromModel() throws {
+        // So knapp kann eine KI-Antwort aussehen: fehlende optionale Felder werden ergänzt
+        let json = #"""
+        {"title":"AR","content":{"kind":"pedigree","pedigree":{"people":[
+          {"id":"a","sex":"male"},{"id":"b","sex":"female"},
+          {"id":"c","sex":"female","affected":true,"father":"a","mother":"b"}]}}}
+        """#
+        let spec = try VisualSpec.decode(Data(json.utf8))
+        XCTAssertEqual(spec.validate(), [])
+        guard case .pedigree(let p) = spec.content else { return XCTFail() }
+        XCTAssertEqual(p.people.count, 3)
+        XCTAssertEqual(p.partners, [])
+    }
+}
+
+final class PedigreeTests: XCTestCase {
+    typealias P = Pedigree.Person
+
+    func testValidation() {
+        let p = Pedigree(people: [
+            P(id: "a", sex: .female), P(id: "b", sex: .female),
+            P(id: "c", sex: .male, father: "a", mother: "b"),
+            P(id: "d", sex: .male, father: "x", mother: "b"),
+            P(id: "a", sex: .male),
+        ])
+        let problems = p.validate()
+        XCTAssertTrue(problems.contains { $0.contains("doppelt") })
+        XCTAssertTrue(problems.contains { $0.contains("„x“") })
+        XCTAssertTrue(problems.contains { $0.contains("weiblich") })
+    }
+
+    func testCycleDetected() {
+        let p = Pedigree(people: [
+            P(id: "a", sex: .male, father: "c", mother: "b"), P(id: "b", sex: .female),
+            P(id: "c", sex: .male, father: "a", mother: "b"),
+        ])
+        XCTAssertTrue(p.validate().contains { $0.contains("Kreis") })
+        XCTAssertEqual(p.layout().generationCount, 0)
+    }
+
+    func testLayoutGenerationsAndNoOverlap() {
+        guard case .pedigree(let p) = VisualExamples.adPedigree.content else { return XCTFail() }
+        let l = p.layout()
+        XCTAssertEqual(l.generationCount, 3)
+        XCTAssertEqual(l.position["I-1"]?.generation, 0)
+        XCTAssertEqual(l.position["II-2"]?.generation, 1, "eingeheiratete Partnerin auf Höhe des Partners")
+        XCTAssertEqual(l.position["II-5"]?.generation, 1)
+        XCTAssertEqual(l.position["III-3"]?.generation, 2)
+        for g in 0..<l.generationCount {
+            let xs = l.position.values.filter { $0.generation == g }.map(\.x).sorted()
+            for (a, b) in zip(xs, xs.dropFirst()) { XCTAssertGreaterThanOrEqual(b - a, 1 - 1e-9, "Generation \(g)") }
+        }
+        // Partner stehen nebeneinander
+        XCTAssertEqual(abs((l.position["II-1"]?.x ?? 0) - (l.position["II-2"]?.x ?? 9)), 1, accuracy: 1e-9)
+        XCTAssertEqual(l.couples.count, 3)
+    }
+
+    func testChildlessPartnersAndMarriedInDepth() {
+        let p = Pedigree(people: [
+            P(id: "gf", sex: .male), P(id: "gm", sex: .female),
+            P(id: "son", sex: .male, father: "gf", mother: "gm"),
+            P(id: "wife", sex: .female),
+        ], partners: [["son", "wife"]])
+        let l = p.layout()
+        XCTAssertEqual(l.position["wife"]?.generation, 1)
+        XCTAssertEqual(l.couples.count, 2)
+    }
+
+    func verdicts(_ spec: VisualSpec) -> [InheritanceMode: InheritanceAssessment.Verdict] {
+        guard case .pedigree(let p) = spec.content else { return [:] }
+        return Dictionary(uniqueKeysWithValues: p.assessInheritance().map { ($0.mode, $0.verdict) })
+    }
+
+    func testADExample() {
+        let v = verdicts(VisualExamples.adPedigree)
+        XCTAssertEqual(v[.autosomalDominant], .compatible)
+        XCTAssertEqual(v[.xLinkedDominant], .excluded, "Vater-Sohn-Weitergabe, gesunde Tochter")
+        XCTAssertEqual(v[.mitochondrial], .excluded)
+        XCTAssertNotEqual(v[.autosomalRecessive], .compatible)
+    }
+
+    func testXLRExample() {
+        let v = verdicts(VisualExamples.xlrPedigree)
+        XCTAssertEqual(v[.xLinkedRecessive], .compatible)
+        XCTAssertEqual(v[.autosomalRecessive], .compatible)
+        XCTAssertEqual(v[.autosomalDominant], .unlikely)
+    }
+
+    func testARExample() {
+        let v = verdicts(VisualExamples.arPedigree)
+        XCTAssertEqual(v[.autosomalRecessive], .compatible)
+        XCTAssertEqual(v[.xLinkedRecessive], .excluded, "betroffene Tochter, gesunder Vater")
+    }
+
+    func testMitochondrialPattern() {
+        let p = Pedigree(people: [
+            P(id: "f", sex: .male), P(id: "m", sex: .female, affected: true),
+            P(id: "s", sex: .male, affected: true, father: "f", mother: "m"),
+            P(id: "d", sex: .female, affected: true, father: "f", mother: "m"),
+            P(id: "w", sex: .female),
+            P(id: "gs", sex: .male, father: "s", mother: "w"),
+        ])
+        XCTAssertEqual(p.assess(.mitochondrial).verdict, .compatible)
+        XCTAssertEqual(p.assess(.xLinkedRecessive).verdict, .excluded)
+    }
+}
+
+final class BayesTests: XCTestCase {
+    func testXLRCarrierExample() throws {
+        guard case .bayes(let b) = VisualExamples.bayesXLR.content else { return XCTFail() }
+        let r = try XCTUnwrap(b.result())
+        XCTAssertEqual(r.combinedLikelihood, [Fraction(1, 4), .one])
+        XCTAssertEqual(r.joint, [Fraction(1, 8), Fraction(1, 2)])
+        XCTAssertEqual(r.posterior, [Fraction(1, 5), Fraction(4, 5)])
+        XCTAssertEqual(r.followUpRisk, Fraction(1, 10))
+    }
+
+    func testWrongClaimAndBadPriors() {
+        var b = BayesProblem(question: "?", hypotheses: [.init(label: "A", prior: Fraction(1, 2)), .init(label: "B", prior: Fraction(1, 2))],
+                             observations: [.init(label: "x", likelihoods: [Fraction(1, 2), .one])], claimedPosterior: Fraction(1, 2))
+        XCTAssertTrue(b.validate().contains { $0.contains("richtig ist 1/3") })
+        b.claimedPosterior = Fraction(1, 3)
+        XCTAssertEqual(b.validate(), [])
+        b.hypotheses[0].prior = Fraction(1, 3)
+        XCTAssertTrue(b.validate().contains { $0.contains("5/6") })
+    }
+}
+
+final class PunnettTests: XCTestCase {
+    func testAR() {
+        guard case .punnett(let p) = VisualExamples.punnettAR.content else { return XCTFail() }
+        let s = p.summary()
+        XCTAssertEqual(s.count, 1)
+        XCTAssertEqual(s[0].shares.map(\.1), [Fraction(1, 4), Fraction(1, 2), Fraction(1, 4)])
+    }
+
+    func testXLR() {
+        guard case .punnett(let p) = VisualExamples.punnettXLR.content else { return XCTFail() }
+        let s = p.summary()
+        XCTAssertEqual(s.map(\.group), ["Söhne", "Töchter"])
+        XCTAssertEqual(s[0].shares.map(\.0), [.affected, .unaffected])
+        XCTAssertEqual(s[0].shares.map(\.1), [Fraction(1, 2), Fraction(1, 2)])
+        XCTAssertEqual(s[1].shares.map(\.0), [.carrier, .unaffected])
+    }
+
+    func testInvalid() {
+        let p = PunnettSpec(mode: .xLinkedRecessive, mother: ["Xa", "Y"], father: ["XA", "XA"], mutantAllele: "Xa")
+        XCTAssertGreaterThanOrEqual(p.validate().count, 2)
+    }
+}
+
+final class DiagramTests: XCTestCase {
+    func testFlowLevels() {
+        guard case .flowchart(let f) = VisualExamples.flowDiagnostics.content else { return XCTFail() }
+        let levels = f.levels().map { $0.map(\.id) }
+        XCTAssertEqual(levels, [["start"], ["klinik"], ["verdacht"], ["gezielt", "breit"], ["befund"]])
+        let bad = Flowchart(nodes: [.init(id: "a", text: "A")], edges: [.init(from: "a", to: "b")])
+        XCTAssertEqual(bad.validate().count, 1)
+    }
+
+    func testRepeatRanges() {
+        guard case .repeatRanges(let r) = VisualExamples.repeatsHTT.content else { return XCTFail() }
+        XCTAssertEqual(r.category(for: 38), .reducedPenetrance)
+        XCTAssertEqual(r.category(for: 45), .fullPenetrance)
+        let gap = RepeatRanges(gene: "G", repeatUnit: "CAG", disease: "", ranges: [
+            .init(min: 0, max: 10, category: .normal), .init(min: 12, max: nil, category: .fullMutation)])
+        XCTAssertTrue(gap.validate().contains { $0.contains("Lücke") })
+    }
+
+    func testComparisonValidation() {
+        let t = ComparisonTable(columns: ["A", "B"], rows: [.init(label: "x", cells: ["1"])])
+        XCTAssertEqual(t.validate().count, 1)
+    }
+}
