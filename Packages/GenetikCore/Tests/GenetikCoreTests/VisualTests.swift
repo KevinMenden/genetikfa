@@ -216,3 +216,76 @@ final class DiagramTests: XCTestCase {
         XCTAssertEqual(t.validate().count, 1)
     }
 }
+
+final class GenerationTests: XCTestCase {
+    func testTopicGuard() {
+        XCTAssertThrowsError(try VisualGeneration.checkTopic("   "))
+        XCTAssertThrowsError(try VisualGeneration.checkTopic(String(repeating: "x", count: 301)))
+        XCTAssertEqual(try VisualGeneration.checkTopic(" Fragiles X "), "Fragiles X")
+    }
+
+    func testRequestBodyHasSchemaAndOnlyTopic() throws {
+        let body = try VisualGeneration.requestBody(model: "anthropic/claude-sonnet-4.6",
+                                                    messages: VisualGeneration.messages(topic: "Marfan", kind: .pedigree))
+        let obj = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(obj["model"] as? String, "anthropic/claude-sonnet-4.6")
+        let rf = try XCTUnwrap(obj["response_format"] as? [String: Any])
+        XCTAssertEqual(rf["type"] as? String, "json_schema")
+        let msgs = try XCTUnwrap(obj["messages"] as? [[String: String]])
+        XCTAssertEqual(msgs.count, 2)
+        XCTAssertEqual(msgs[1]["content"], "Thema: Marfan\nBaustein: pedigree")
+    }
+
+    func testParseReplyAndSpec() throws {
+        let content = "```json\n" + String(decoding: try VisualExamples.bayesXLR.jsonData(), as: UTF8.self) + "\n```"
+        let payload: [String: Any] = ["model": "m", "choices": [["message": ["content": content]]], "usage": ["cost": 0.0123]]
+        let reply = try VisualGeneration.parseReply(status: 200, data: JSONSerialization.data(withJSONObject: payload))
+        XCTAssertEqual(reply.cost, 0.0123)
+        let (spec, problems) = try VisualGeneration.parseSpec(reply.content, model: "m", date: Date(timeIntervalSince1970: 0))
+        XCTAssertEqual(problems, [])
+        XCTAssertEqual(spec.source?.kind, .ai)
+        XCTAssertEqual(spec.content, VisualExamples.bayesXLR.content)
+    }
+
+    func testHTTPError() {
+        let data = Data(#"{"error":{"message":"No auth credentials found"}}"#.utf8)
+        XCTAssertThrowsError(try VisualGeneration.parseReply(status: 401, data: data)) { e in
+            XCTAssertEqual(e as? VisualGeneration.GenerationError, .http(401, "No auth credentials found"))
+        }
+    }
+
+    func testWrongModelMathIsReported() throws {
+        let json = #"{"title":"B","summary":"","content":{"kind":"bayes","bayes":{"question":"?","hypotheses":[{"label":"T","prior":"1/2"},{"label":"N","prior":"1/2"}],"observations":[{"label":"Sohn gesund","likelihoods":["1/2","1"]}],"claimedPosterior":"1/2"}}}"#
+        let (_, problems) = try VisualGeneration.parseSpec(json, model: "m", date: .now)
+        XCTAssertTrue(problems.contains { $0.contains("1/3") })
+    }
+
+    func testSchemaIsValidJSON() throws {
+        XCTAssertNoThrow(try JSONSerialization.jsonObject(with: Data(VisualGeneration.jsonSchema.utf8)))
+    }
+
+    func testLedgerResetsMonthly() {
+        let cal = Calendar(identifier: .gregorian)
+        let dec = cal.date(from: DateComponents(year: 2026, month: 12, day: 28))!
+        let jan = cal.date(from: DateComponents(year: 2027, month: 1, day: 2))!
+        let l = SpendingLedger().adding(0.5, at: dec).adding(0.25, at: dec)
+        XCTAssertEqual(l.total, 0.75)
+        XCTAssertEqual(l.current(at: jan).total, 0)
+    }
+}
+
+final class QuizTests: XCTestCase {
+    func testQuestionsForExamples() {
+        let bayes = VisualQuiz.question(for: VisualExamples.bayesXLR)
+        XCTAssertTrue(bayes.back.contains("1/5"))
+        XCTAssertTrue(bayes.back.contains("1/10"))
+        let ped = VisualQuiz.question(for: VisualExamples.adPedigree)
+        XCTAssertTrue(ped.back.contains("Autosomal-dominant"))
+        XCTAssertTrue(ped.back.contains("Ausgeschlossen"))
+        for ex in VisualExamples.all {
+            let q = VisualQuiz.question(for: ex.spec)
+            XCTAssertFalse(q.front.isEmpty, ex.id)
+            XCTAssertFalse(q.back.isEmpty, ex.id)
+        }
+    }
+}

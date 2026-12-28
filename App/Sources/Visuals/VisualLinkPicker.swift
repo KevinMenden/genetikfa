@@ -8,11 +8,13 @@ struct VisualLinkPicker: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Query(sort: \Visual.modifiedAt, order: .reverse) private var visuals: [Visual]
+    @State private var creating = false
 
     var body: some View {
         NavigationStack {
             List {
                 QuoteView(text: highlight.quote, color: highlight.highlightColor, lineLimit: 3)
+                Button { creating = true } label: { Label("Neu mit KI erstellen", systemImage: "sparkles") }
                 if !visuals.isEmpty {
                     Section("Meine Visualisierungen") {
                         ForEach(visuals) { v in
@@ -38,13 +40,14 @@ struct VisualLinkPicker: View {
                     }
                 } header: {
                     Text("Beispiel als Kopie verknüpfen")
-                } footer: {
-                    Text("Bald auch: eigene Visualisierung von der KI erstellen lassen. Dabei wird nie Buchtext gesendet.")
                 }
             }
             .navigationTitle("Visualisierung verknüpfen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } } }
+            .sheet(isPresented: $creating) {
+                VisualCreateView(highlight: highlight) { _ in dismiss() }
+            }
         }
     }
 

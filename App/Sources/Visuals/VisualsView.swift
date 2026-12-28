@@ -7,6 +7,7 @@ struct VisualsView: View {
     @Environment(AppRouter.self) private var router
     @Query(sort: \Visual.modifiedAt, order: .reverse) private var visuals: [Visual]
     @State private var filter: String?
+    @State private var creating = false
 
     var body: some View {
         @Bindable var router = router
@@ -41,6 +42,14 @@ struct VisualsView: View {
             .navigationTitle("Visualisierungen")
             .navigationDestination(for: VisualItem.self) { item in
                 VisualDetailView(item: item)
+            }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { creating = true } label: { Label("Mit KI erstellen", systemImage: "sparkles") }
+                }
+            }
+            .sheet(isPresented: $creating) {
+                VisualCreateView { v in router.visualsPath = [.saved(v.id)] }
             }
         }
     }

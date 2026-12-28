@@ -49,6 +49,8 @@ struct DataView: View {
                     Text("Die Abstände plant FSRS-5, ein moderner Spaced-Repetition-Algorithmus. Ziel: 90 % der Karten beim Wiederholen noch zu wissen.")
                 }
 
+                AISettingsSection()
+
                 Section("Über") {
                     LabeledContent("Version", value: AppInfo.versionLabel)
                     LabeledContent("Daten", value: "nur auf diesem Gerät")

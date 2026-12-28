@@ -78,6 +78,7 @@ struct VisualDetailView: View {
     @State private var confirmDelete = false
     @State private var linking = false
     @State private var savedExampleID: UUID?
+    @State private var cardCreated = false
 
     init(item: VisualItem, bookID: UUID? = nil, onOpenPassage: ((Highlight) -> Void)? = nil) {
         self.item = item
@@ -140,6 +141,7 @@ struct VisualDetailView: View {
                             Label(visual.favorite ? "Kein Favorit" : "Favorit", systemImage: visual.favorite ? "star.slash" : "star")
                         }
                         Button { linking = true } label: { Label("Mit Markierung verknüpfen", systemImage: "link") }
+                        Button { makeCard(visual) } label: { Label("Karteikarte daraus", systemImage: "rectangle.on.rectangle.angled") }
                         Divider()
                         Button(role: .destructive) { confirmDelete = true } label: { Label("Löschen", systemImage: "trash") }
                     } label: { Label("Mehr", systemImage: "ellipsis.circle") }
@@ -153,6 +155,11 @@ struct VisualDetailView: View {
             }
         } message: {
             Text("Markierungen und Karteikarten bleiben erhalten.")
+        }
+        .alert("Karteikarte erstellt", isPresented: $cardCreated) {
+            Button("OK") {}
+        } message: {
+            Text("Beim Lernen erscheint die Visualisierung mit ausgeblendeten Lösungen; beim Aufdecken die Antwort, von der App berechnet.")
         }
         .sheet(isPresented: $linking) {
             if let visual { HighlightPickerView(visual: visual) }
@@ -182,6 +189,16 @@ struct VisualDetailView: View {
                 .onSubmit { visual.touch() }
         }
         .onDisappear { visual.touch(); try? context.save() }
+    }
+
+    private func makeCard(_ visual: Visual) {
+        guard let spec = visual.spec else { return }
+        let q = VisualQuiz.question(for: spec)
+        let card = Flashcard(bookID: visual.bookID, highlightID: visual.highlightID, front: q.front, back: q.back)
+        card.visualID = visual.id
+        context.insert(card)
+        try? context.save()
+        cardCreated = true
     }
 
     private func saveExample(_ id: String) {
