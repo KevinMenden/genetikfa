@@ -1,6 +1,6 @@
 # Screenshots: ai-model-fallback
 
-Build 36.1, Commit 692df22
+Build 38.1, Commit dceebb8
 
 ![ipad-1-heute](ipad-1-heute.png)
 ![ipad-2-bibliothek](ipad-2-bibliothek.png)
