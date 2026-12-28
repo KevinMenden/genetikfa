@@ -376,3 +376,29 @@ final class Phase2Tests: XCTestCase {
         XCTAssertNoThrow(try JSONSerialization.jsonObject(with: Data(VisualGeneration.jsonSchema.utf8)))
     }
 }
+
+final class RoutingTests: XCTestCase {
+    func testRoutingLevels() throws {
+        let m = VisualGeneration.messages(topic: "t", kind: .automatic)
+        func obj(_ r: VisualGeneration.Routing) throws -> [String: Any] {
+            try JSONSerialization.jsonObject(with: VisualGeneration.requestBody(model: "x", messages: m, routing: r)) as! [String: Any]
+        }
+        XCTAssertNotNil(try obj(.strict)["response_format"])
+        XCTAssertEqual((try obj(.strict)["provider"] as? [String: Any])?["require_parameters"] as? Bool, true)
+        XCTAssertNil(try obj(.relaxed)["response_format"])
+        XCTAssertEqual((try obj(.relaxed)["provider"] as? [String: Any])?["data_collection"] as? String, "deny")
+        XCTAssertNil(try obj(.open)["provider"])
+    }
+
+    func testNoEndpointDetection() {
+        let data = Data(#"{"error":{"message":"No endpoints found that can handle the requested parameters."}}"#.utf8)
+        do {
+            _ = try VisualGeneration.parseReply(status: 404, data: data)
+            XCTFail()
+        } catch {
+            XCTAssertTrue(VisualGeneration.isNoEndpoint(error))
+            XCTAssertTrue(error.localizedDescription.contains("Anbieter"))
+        }
+        XCTAssertFalse(VisualGeneration.isNoEndpoint(VisualGeneration.GenerationError.http(401, "x")))
+    }
+}

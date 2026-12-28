@@ -38,7 +38,7 @@ enum Keychain {
 enum AISettings {
     static let defaultModel = "anthropic/claude-sonnet-4.6"
     /// Vorschläge; jedes andere OpenRouter-Modell mit „structured outputs“ geht auch
-    static let suggestedModels = ["anthropic/claude-sonnet-4.6", "anthropic/claude-sonnet-5"]
+    static let suggestedModels = ["mistralai/mistral-5-flash", "anthropic/claude-sonnet-4.6", "anthropic/claude-sonnet-5"]
     static let defaultMonthlyLimit = 5.0
 
     static var model: String {
@@ -70,6 +70,8 @@ enum AIService {
         var spec: VisualSpec
         var problems: [String]
         var cost: Double
+        /// Hinweis, wenn gelockert werden musste
+        var note: String?
     }
 
     static func generate(topic rawTopic: String, kind: VisualGeneration.Kind) async throws -> Result {
@@ -81,27 +83,43 @@ enum AIService {
         var messages = VisualGeneration.messages(topic: topic, kind: kind)
         var totalCost = 0.0
         var last: (VisualSpec, [String])?
-        for attempt in 0..<2 {
-            let body = try VisualGeneration.requestBody(model: model, messages: messages)
-            var request = VisualGeneration.request(apiKey: key, body: body)
-            request.httpBody = body
-            let (data, response) = try await URLSession.shared.data(for: request)
-            let reply = try VisualGeneration.parseReply(status: (response as? HTTPURLResponse)?.statusCode ?? 0, data: data)
+        var routing = VisualGeneration.Routing.strict
+        var attempt = 0
+        while attempt < 2 {
+            let reply: VisualGeneration.Reply
+            do {
+                reply = try await send(model: model, key: key, messages: messages, routing: routing)
+            } catch where VisualGeneration.isNoEndpoint(error) {
+                // Kein Anbieter für diese Vorgaben: lockern und gleich noch einmal
+                guard let next = VisualGeneration.Routing(rawValue: routing.rawValue + 1) else { throw error }
+                routing = next
+                continue
+            }
+            attempt += 1
             totalCost += reply.cost ?? 0
             AISettings.ledger = AISettings.ledger.adding(reply.cost, at: .now)
 
             do {
                 let parsed = try VisualGeneration.parseSpec(reply.content, model: reply.model ?? model, date: .now)
                 last = parsed
-                if parsed.1.isEmpty || attempt == 1 { break }
+                if parsed.1.isEmpty || attempt == 2 { break }
                 messages = VisualGeneration.messages(topic: topic, kind: kind, previous: (reply.content, parsed.1))
             } catch {
-                if attempt == 1 { throw error }
+                if attempt == 2 { throw error }
                 messages = VisualGeneration.messages(topic: topic, kind: kind,
                                                      previous: (reply.content, [error.localizedDescription]))
             }
         }
         guard let last else { throw VisualGeneration.GenerationError.noContent }
-        return Result(spec: last.0, problems: last.1, cost: totalCost)
+        return Result(spec: last.0, problems: last.1, cost: totalCost, note: routing.note)
+    }
+
+    private static func send(model: String, key: String, messages: [VisualGeneration.Message],
+                             routing: VisualGeneration.Routing) async throws -> VisualGeneration.Reply {
+        let body = try VisualGeneration.requestBody(model: model, messages: messages, routing: routing)
+        var request = VisualGeneration.request(apiKey: key, body: body)
+        request.httpBody = body
+        let (data, response) = try await URLSession.shared.data(for: request)
+        return try VisualGeneration.parseReply(status: (response as? HTTPURLResponse)?.statusCode ?? 0, data: data)
     }
 }
