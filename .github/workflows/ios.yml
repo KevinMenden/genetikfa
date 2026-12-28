@@ -83,7 +83,7 @@ jobs:
           git clone --quiet --depth 1 --branch ci-screenshots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-repo 2>/dev/null || {
             mkdir shots-repo && cd shots-repo && git init -q -b ci-screenshots \
               && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..; }
-          rm -rf "shots-repo/$DEST" && mkdir -p "shots-repo/$DEST" && cp screenshots/*.png screenshots/*.log "shots-repo/$DEST/" 2>/dev/null || true
+          rm -rf "shots-repo/$DEST" && mkdir -p "shots-repo/$DEST" && cp screenshots/*.png screenshots/*.log screenshots/*.ips "shots-repo/$DEST/" 2>/dev/null || true
           cd shots-repo
           { echo "# Screenshots: $DEST"; echo; echo "Build $BUILD_NUMBER, Commit ${GITHUB_SHA::7}"; echo;
             for f in "$DEST"/*.png; do echo "![$(basename "$f" .png)]($(basename "$f"))"; done; } > "$DEST/README.md"

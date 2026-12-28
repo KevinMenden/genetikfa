@@ -132,24 +132,34 @@ struct VisualsView: View {
     }
 }
 
-/// Seitenfenster im Reader (iPad: neben dem Text, iPhone: als Blatt)
+/// Seitenfenster im Reader (iPad: neben dem Text, iPhone: als Blatt).
+/// Ohne eigenen NavigationStack: verschachtelte Stapel würden in den Stapel der Bibliothek schieben.
 struct ReaderVisualsPanel: View {
     let bookID: UUID
     var onOpenPassage: (Highlight) -> Void
 
-    @Environment(\.modelContext) private var context
     @Query(sort: \Visual.modifiedAt, order: .reverse) private var visuals: [Visual]
-    @State private var path: [VisualItem]
+    @State private var selected: VisualItem?
+    @State private var creating = false
 
     init(bookID: UUID, initial: VisualItem? = nil, onOpenPassage: @escaping (Highlight) -> Void) {
         self.bookID = bookID
         self.onOpenPassage = onOpenPassage
-        _path = State(initialValue: initial.map { [$0] } ?? [])
+        _selected = State(initialValue: initial)
     }
 
     var body: some View {
-        NavigationStack(path: $path) {
+        if let selected {
+            VisualDetailView(item: selected, bookID: bookID, onOpenPassage: onOpenPassage,
+                             onClose: { self.selected = nil })
+                .id(selected)
+        } else {
             List {
+                Section {
+                    Button { creating = true } label: { Label("Mit KI erstellen", systemImage: "sparkles") }
+                } header: {
+                    Text("Visualisierungen").font(.headline).textCase(nil)
+                }
                 let forBook = visuals.filter { $0.bookID == bookID }
                 let others = visuals.filter { $0.bookID != bookID }
                 if !forBook.isEmpty {
@@ -162,21 +172,22 @@ struct ReaderVisualsPanel: View {
                     ForEach(VisualExamples.all) { row(.example($0.id), $0.spec.title, $0.spec.content.kind, linked: false) }
                 }
             }
-            .navigationTitle("Visualisierungen")
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: VisualItem.self) { item in
-                VisualDetailView(item: item, bookID: bookID, onOpenPassage: onOpenPassage)
+            .sheet(isPresented: $creating) {
+                VisualCreateView { v in selected = .saved(v.id) }
             }
         }
     }
 
     private func row(_ item: VisualItem, _ title: String, _ kind: String, linked: Bool) -> some View {
-        NavigationLink(value: item) {
+        Button { selected = item } label: {
             HStack {
                 Label(title, systemImage: VisualStyle.icon(forKind: kind))
-                if linked { Spacer(); Image(systemName: "link").foregroundStyle(.secondary).font(.caption) }
+                Spacer()
+                if linked { Image(systemName: "link").foregroundStyle(.secondary).font(.caption) }
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary).font(.caption)
             }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
     }
-
 }

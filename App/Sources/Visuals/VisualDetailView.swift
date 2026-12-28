@@ -68,6 +68,8 @@ struct VisualDetailView: View {
     var bookID: UUID?
     /// Im Reader-Seitenfenster: zur Buchstelle springen, ohne den Reader zu verlassen
     var onOpenPassage: ((Highlight) -> Void)?
+    /// Eingebettet (Reader-Seitenfenster): eigene Kopfzeile statt Navigationsleiste
+    var onClose: (() -> Void)?
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -80,10 +82,11 @@ struct VisualDetailView: View {
     @State private var savedExampleID: UUID?
     @State private var cardCreated = false
 
-    init(item: VisualItem, bookID: UUID? = nil, onOpenPassage: ((Highlight) -> Void)? = nil) {
+    init(item: VisualItem, bookID: UUID? = nil, onOpenPassage: ((Highlight) -> Void)? = nil, onClose: (() -> Void)? = nil) {
         self.item = item
         self.bookID = bookID
         self.onOpenPassage = onOpenPassage
+        self.onClose = onClose
         if case .saved(let id) = item {
             _visuals = Query(filter: #Predicate<Visual> { $0.id == id })
         } else {
@@ -107,51 +110,20 @@ struct VisualDetailView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                if let spec {
-                    VisualSheet(spec: spec, hideAnswers: hideAnswers)
-                    if let visual { savedExtras(visual) }
-                } else {
-                    ContentUnavailableView("Nicht lesbar", systemImage: "questionmark.square.dashed",
-                                           description: Text("Diese Visualisierung stammt vermutlich aus einer neueren App-Version. Sie bleibt gespeichert."))
-                }
-            }
-            .padding(20)
-            .frame(maxWidth: 900, alignment: .leading)
-            .frame(maxWidth: .infinity)
-        }
-        .navigationTitle(spec?.title ?? "Visualisierung")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
-                Toggle(isOn: $hideAnswers) { Label("Üben", systemImage: hideAnswers ? "eye.slash" : "eye") }
-                    .toggleStyle(.button)
-                    .help("Lösungen ausblenden und selbst überlegen")
-                if case .example(let id) = item {
-                    Button { saveExample(id) } label: {
-                        Label(savedExampleID == nil ? "Speichern" : "Gespeichert",
-                              systemImage: savedExampleID == nil ? "square.and.arrow.down" : "checkmark")
-                    }
-                    .disabled(savedExampleID != nil)
-                }
-                if let visual {
-                    Menu {
-                        Button { visual.favorite.toggle(); visual.touch(); try? context.save() } label: {
-                            Label(visual.favorite ? "Kein Favorit" : "Favorit", systemImage: visual.favorite ? "star.slash" : "star")
-                        }
-                        Button { linking = true } label: { Label("Mit Markierung verknüpfen", systemImage: "link") }
-                        Button { makeCard(visual) } label: { Label("Karteikarte daraus", systemImage: "rectangle.on.rectangle.angled") }
-                        Divider()
-                        Button(role: .destructive) { confirmDelete = true } label: { Label("Löschen", systemImage: "trash") }
-                    } label: { Label("Mehr", systemImage: "ellipsis.circle") }
-                }
+        Group {
+            if onClose == nil {
+                content
+                    .navigationTitle(spec?.title ?? "Visualisierung")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItemGroup(placement: .primaryAction) { actionButtons } }
+            } else {
+                content
             }
         }
         .confirmationDialog("Visualisierung löschen?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Löschen", role: .destructive) {
                 if let visual { context.delete(visual); try? context.save() }
-                dismiss()
+                if let onClose { onClose() } else { dismiss() }
             }
         } message: {
             Text("Markierungen und Karteikarten bleiben erhalten.")
@@ -164,6 +136,57 @@ struct VisualDetailView: View {
         .sheet(isPresented: $linking) {
             if let visual { HighlightPickerView(visual: visual) }
         }
+    }
+
+    private var content: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                if let onClose {
+                    HStack(spacing: 16) {
+                        Button { onClose() } label: { Label("Übersicht", systemImage: "chevron.left") }
+                        Spacer()
+                        actionButtons
+                    }
+                    .labelStyle(.iconOnly)
+                    .font(.title3)
+                }
+                if let spec {
+                    VisualSheet(spec: spec, hideAnswers: hideAnswers)
+                    if let visual { savedExtras(visual) }
+                } else {
+                    ContentUnavailableView("Nicht lesbar", systemImage: "questionmark.square.dashed",
+                                           description: Text("Diese Visualisierung stammt vermutlich aus einer neueren App-Version. Sie bleibt gespeichert."))
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: 900, alignment: .leading)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    @ViewBuilder
+    private var actionButtons: some View {
+            Toggle(isOn: $hideAnswers) { Label("Üben", systemImage: hideAnswers ? "eye.slash" : "eye") }
+                .toggleStyle(.button)
+                .help("Lösungen ausblenden und selbst überlegen")
+            if case .example(let id) = item {
+                Button { saveExample(id) } label: {
+                    Label(savedExampleID == nil ? "Speichern" : "Gespeichert",
+                          systemImage: savedExampleID == nil ? "square.and.arrow.down" : "checkmark")
+                }
+                .disabled(savedExampleID != nil)
+            }
+            if let visual {
+                Menu {
+                    Button { visual.favorite.toggle(); visual.touch(); try? context.save() } label: {
+                        Label(visual.favorite ? "Kein Favorit" : "Favorit", systemImage: visual.favorite ? "star.slash" : "star")
+                    }
+                    Button { linking = true } label: { Label("Mit Markierung verknüpfen", systemImage: "link") }
+                    Button { makeCard(visual) } label: { Label("Karteikarte daraus", systemImage: "rectangle.on.rectangle.angled") }
+                    Divider()
+                    Button(role: .destructive) { confirmDelete = true } label: { Label("Löschen", systemImage: "trash") }
+                } label: { Label("Mehr", systemImage: "ellipsis.circle") }
+            }
     }
 
     @ViewBuilder
