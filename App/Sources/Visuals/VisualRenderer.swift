@@ -14,6 +14,9 @@ struct VisualRenderer: View {
         case .flowchart(let f): FlowchartView(chart: f)
         case .comparison(let c): ComparisonView(table: c, hideAnswers: hideAnswers)
         case .repeatRanges(let r): RepeatRangesView(ranges: r, hideAnswers: hideAnswers)
+        case .ideogram(let i): IdeogramView(spec: i, hideAnswers: hideAnswers)
+        case .imprinting(let i): ImprintingView(scheme: i, hideAnswers: hideAnswers)
+        case .acmg(let a): ACMGView(spec: a, hideAnswers: hideAnswers)
         case .unsupported(let kind):
             ContentUnavailableView("Neuer Baustein", systemImage: "sparkles",
                                    description: Text("„\(kind)“ braucht eine neuere App-Version. Die Daten bleiben gespeichert."))
@@ -52,6 +55,9 @@ enum VisualStyle {
         case "flowchart": "arrow.triangle.branch"
         case "comparison": "tablecells"
         case "repeatRanges": "ruler"
+        case "ideogram": "chart.bar.doc.horizontal"
+        case "imprinting": "arrow.left.arrow.right.circle"
+        case "acmg": "checklist"
         default: "sparkles"
         }
     }

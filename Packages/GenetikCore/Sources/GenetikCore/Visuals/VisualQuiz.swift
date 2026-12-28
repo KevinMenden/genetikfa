@@ -32,6 +32,24 @@ public enum VisualQuiz {
         case .comparison(let t):
             let back = t.rows.map { "\($0.label): " + $0.cells.joined(separator: " | ") }.joined(separator: "\n")
             return Question(front: "Vergleiche: " + t.columns.joined(separator: " vs. "), back: back)
+        case .ideogram(let i):
+            if let k = i.karyotype {
+                let der = i.derivatives().map(\.name).joined(separator: ", ")
+                return Question(front: "Welche Karyotypformel hat der balancierte Träger, und welche Derivate entstehen?",
+                                back: k + (der.isEmpty ? "" : "\nDerivate: " + der))
+            }
+            let back = i.regions.map { "\($0.label): \($0.chromosome)\($0.from)\($0.to.map { "–\($0)" } ?? "")" }.joined(separator: "\n")
+            return back.isEmpty ? generic(spec) : Question(front: "Welche Regionen sind markiert, und was bedeuten sie?", back: back)
+        case .imprinting(let s):
+            let back = s.mechanisms.map { m -> String in
+                let o = s.outcome(m)
+                return "\(m.label): \(o.phenotype); Methylierung: \(o.methylationResult)"
+            }.joined(separator: "\n")
+            return Question(front: "\(s.region): Was folgt aus den einzelnen Mechanismen?", back: back)
+        case .acmg(let a):
+            let r = ACMG.classify(a.criteria)
+            return Question(front: "\(a.variant) mit \(a.criteria.joined(separator: ", ")): Welche Klasse?",
+                            back: "\(r.richards.rawValue) (Klasse \(r.richards.classNumber)), Regel: \(r.rule). Punkte: \(r.points) → \(r.pointsCategory.rawValue)")
         case .flowchart, .unsupported:
             return generic(spec)
         }

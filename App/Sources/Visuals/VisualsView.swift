@@ -56,7 +56,8 @@ struct VisualsView: View {
 
     private var kinds: [(String, String)] {
         [("pedigree", "Stammbaum"), ("bayes", "Bayes"), ("punnett", "Erbgang"), ("repeatRanges", "Repeats"),
-         ("comparison", "Vergleich"), ("flowchart", "Ablauf")]
+         ("comparison", "Vergleich"), ("flowchart", "Ablauf"), ("ideogram", "Chromosomen"),
+         ("imprinting", "Imprinting"), ("acmg", "ACMG")]
     }
 
     private var kindFilter: some View {
