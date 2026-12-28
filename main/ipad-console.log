@@ -1,28 +1,49 @@
 === 0-aufwaermen (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/4C6EB8DB-8BEA-4FDF-A503-D24D13A054A3/Library/Application Support/Books/demo-F80092F2-5A21-4988-96E4-0046E9C2048F/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/1B7D7634-4A13-4E16-BAA6-EA98596F4B82/Library/Application Support/Books/demo-5FA6B096-B728-4719-93F8-93FFA4AB6E00/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 15011
+de.kevinmenden.genetikfa: 13869
 === 1-heute (-tab today)
-de.kevinmenden.genetikfa: 15781
+de.kevinmenden.genetikfa: 16606
 === 2-bibliothek (-tab library)
-de.kevinmenden.genetikfa: 17089
+de.kevinmenden.genetikfa: 17412
 === 3-reader (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/4C6EB8DB-8BEA-4FDF-A503-D24D13A054A3/Library/Application Support/Books/demo-7AB2D667-BB91-491B-B899-9EDD6E744E77/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/1B7D7634-4A13-4E16-BAA6-EA98596F4B82/Library/Application Support/Books/demo-C01A336C-529B-4CBC-B0B2-F5B9B1538F7E/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 17996
+de.kevinmenden.genetikfa: 18361
 === 4-notizen (-tab notes)
-de.kevinmenden.genetikfa: 19383
+de.kevinmenden.genetikfa: 19462
 === 5-karten (-tab cards)
-de.kevinmenden.genetikfa: 19419
+de.kevinmenden.genetikfa: 19736
 === 6-lernen (-review)
-de.kevinmenden.genetikfa: 20079
-=== 7-reader-dunkel (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/4C6EB8DB-8BEA-4FDF-A503-D24D13A054A3/Library/Application Support/Books/demo-65E46D07-E347-4230-8028-8F12F1EA70C5/OEBPS/kap1.xhtml (existiert: true)
+de.kevinmenden.genetikfa: 20027
+=== 8-visualisierungen (-tab visuals)
+de.kevinmenden.genetikfa: 20463
+=== 9a-stammbaum (-visual example.pedigree.ad)
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+de.kevinmenden.genetikfa: 21305
+=== 9b-bayes (-visual example.bayes.xlr-carrier)
+de.kevinmenden.genetikfa: 22030
+=== 9c-kreuzung (-visual example.punnett.xlr)
+de.kevinmenden.genetikfa: 22531
+=== 9d-repeats (-visual example.repeats.fmr1)
+de.kevinmenden.genetikfa: 23186
+=== 9e-vergleich (-visual example.comparison.pws-as)
+de.kevinmenden.genetikfa: 23357
+=== 9f-ablauf (-visual example.flow.diagnostics)
+de.kevinmenden.genetikfa: 24195
+=== 9g-reader-visualisierung (-reader -visuals-panel example.pedigree.ad)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/1B7D7634-4A13-4E16-BAA6-EA98596F4B82/Library/Application Support/Books/demo-ED3A0479-BE02-4B7B-832C-E6C5010E2285/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 20400
+de.kevinmenden.genetikfa: 24801
+=== 7-reader-dunkel (-reader)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/1B7D7634-4A13-4E16-BAA6-EA98596F4B82/Library/Application Support/Books/demo-D91FE168-D074-4DCA-BD1D-64C0E16654A0/OEBPS/kap1.xhtml (existiert: true)
+[Reader] Skript bereit
+[Reader] Kapitel geladen: OEBPS/kap1.xhtml
+[Reader] Markierungen gesetzt: 2/2
+de.kevinmenden.genetikfa: 25882
