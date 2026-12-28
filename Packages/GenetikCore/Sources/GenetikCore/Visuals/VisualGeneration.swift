@@ -37,7 +37,7 @@ public enum VisualGeneration {
             case .topicTooLong: "Das Thema ist zu lang (höchstens \(VisualGeneration.maxTopicLength) Zeichen). Bitte nur ein Stichwort oder eine kurze Frage, keine Buchzitate."
             case .noKey: "Kein OpenRouter-Schlüssel hinterlegt (Heute › Zahnrad › KI)."
             case .http(404, let msg) where msg.localizedCaseInsensitiveContains("endpoint"):
-                "Für dieses Modell gibt es bei OpenRouter gerade keinen passenden Anbieter. Bitte die Schreibweise prüfen (z. B. „mistralai/…“) oder ein anderes Modell wählen. (\(msg))"
+                "Für dieses Modell gibt es bei OpenRouter gerade keinen passenden Anbieter. Bitte die Schreibweise prüfen (z. B. „mistralai/…“), die Datenschutz-Einstellungen im OpenRouter-Konto (openrouter.ai/settings/privacy) ansehen oder ein anderes Modell wählen. (\(msg))"
             case .http(let code, let msg): "OpenRouter meldet Fehler \(code): \(msg)"
             case .noContent: "Das Modell hat keine Antwort geliefert."
             case .invalidJSON(let msg): "Die Antwort war kein gültiges Format: \(msg)"
