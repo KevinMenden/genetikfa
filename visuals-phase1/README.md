@@ -1,6 +1,6 @@
 # Screenshots: visuals-phase1
 
-Build 21.1, Commit c710fda
+Build 22.1, Commit 94a709c
 
 ![ipad-1-heute](ipad-1-heute.png)
 ![ipad-2-bibliothek](ipad-2-bibliothek.png)
@@ -9,6 +9,14 @@ Build 21.1, Commit c710fda
 ![ipad-5-karten](ipad-5-karten.png)
 ![ipad-6-lernen](ipad-6-lernen.png)
 ![ipad-7-reader-dunkel](ipad-7-reader-dunkel.png)
+![ipad-8-visualisierungen](ipad-8-visualisierungen.png)
+![ipad-9a-stammbaum](ipad-9a-stammbaum.png)
+![ipad-9b-bayes](ipad-9b-bayes.png)
+![ipad-9c-kreuzung](ipad-9c-kreuzung.png)
+![ipad-9d-repeats](ipad-9d-repeats.png)
+![ipad-9e-vergleich](ipad-9e-vergleich.png)
+![ipad-9f-ablauf](ipad-9f-ablauf.png)
+![ipad-9g-reader-visualisierung](ipad-9g-reader-visualisierung.png)
 ![iphone-1-heute](iphone-1-heute.png)
 ![iphone-2-bibliothek](iphone-2-bibliothek.png)
 ![iphone-3-reader](iphone-3-reader.png)
@@ -16,3 +24,11 @@ Build 21.1, Commit c710fda
 ![iphone-5-karten](iphone-5-karten.png)
 ![iphone-6-lernen](iphone-6-lernen.png)
 ![iphone-7-reader-dunkel](iphone-7-reader-dunkel.png)
+![iphone-8-visualisierungen](iphone-8-visualisierungen.png)
+![iphone-9a-stammbaum](iphone-9a-stammbaum.png)
+![iphone-9b-bayes](iphone-9b-bayes.png)
+![iphone-9c-kreuzung](iphone-9c-kreuzung.png)
+![iphone-9d-repeats](iphone-9d-repeats.png)
+![iphone-9e-vergleich](iphone-9e-vergleich.png)
+![iphone-9f-ablauf](iphone-9f-ablauf.png)
+![iphone-9g-reader-visualisierung](iphone-9g-reader-visualisierung.png)
