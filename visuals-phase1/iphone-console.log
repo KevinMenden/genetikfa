@@ -1,50 +1,64 @@
 === 0-aufwaermen (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/F3200AB0-E3A6-4A2C-AAD0-F1714ED9E4BF/Library/Application Support/Books/demo-C3AA3FB9-5C0B-4123-A273-A40B717192D4/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/3DFC78E7-4D3C-457E-B6C6-2156D5BCD915/Library/Application Support/Books/demo-DFD76E0E-7519-44EE-B9DE-684C328703CC/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 36151
+de.kevinmenden.genetikfa: 30248
 === 1-heute (-tab today)
-de.kevinmenden.genetikfa: 37131
+!!! 1-heute: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 31285
 === 2-bibliothek (-tab library)
-de.kevinmenden.genetikfa: 37847
+!!! 2-bibliothek: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 32078
 === 3-reader (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/F3200AB0-E3A6-4A2C-AAD0-F1714ED9E4BF/Library/Application Support/Books/demo-C25407A3-3049-41C7-A401-81234238D8DB/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/3DFC78E7-4D3C-457E-B6C6-2156D5BCD915/Library/Application Support/Books/demo-9343DA2A-DF8E-4841-A97C-3B79A8E66BC7/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 38409
+!!! 3-reader: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 32709
 === 4-notizen (-tab notes)
-de.kevinmenden.genetikfa: 39795
+!!! 4-notizen: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 34096
 === 5-karten (-tab cards)
-de.kevinmenden.genetikfa: 40838
+!!! 5-karten: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 34931
 === 6-lernen (-review)
-de.kevinmenden.genetikfa: 41623
+!!! 6-lernen: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 35322
 === 8-visualisierungen (-tab visuals)
-de.kevinmenden.genetikfa: 42310
+!!! 8-visualisierungen: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 35892
 === 9a-stammbaum (-visual example.pedigree.ad)
 IOSurfaceClientSetSurfaceNotify failed e00002c7
-de.kevinmenden.genetikfa: 42726
+!!! 9a-stammbaum: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 36016
 === 9b-bayes (-visual example.bayes.xlr-carrier)
-de.kevinmenden.genetikfa: 43682
+!!! 9b-bayes: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 36701
 === 9c-kreuzung (-visual example.punnett.xlr)
-de.kevinmenden.genetikfa: 44420
+!!! 9c-kreuzung: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 37441
 === 9d-repeats (-visual example.repeats.fmr1)
-de.kevinmenden.genetikfa: 45161
+!!! 9d-repeats: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 38021
 === 9e-vergleich (-visual example.comparison.pws-as)
-de.kevinmenden.genetikfa: 45915
+!!! 9e-vergleich: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 39049
 === 9f-ablauf (-visual example.flow.diagnostics)
-de.kevinmenden.genetikfa: 47021
+!!! 9f-ablauf: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 39840
 === 9g-reader-visualisierung (-reader -visuals-panel example.pedigree.ad)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/F3200AB0-E3A6-4A2C-AAD0-F1714ED9E4BF/Library/Application Support/Books/demo-B38F668F-57DC-406D-A159-88339B92E20A/OEBPS/kap1.xhtml (existiert: true)
-IOSurfaceClientSetSurfaceNotify failed e00002c7
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/3DFC78E7-4D3C-457E-B6C6-2156D5BCD915/Library/Application Support/Books/demo-5ED579DC-58E6-4224-BCE1-94C918B17608/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 47773
+!!! 9g-reader-visualisierung: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 41078
 === 7-reader-dunkel (-reader)
-[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/F3200AB0-E3A6-4A2C-AAD0-F1714ED9E4BF/Library/Application Support/Books/demo-0506A565-8BE1-4BEC-B876-5D4BFDA0F6FD/OEBPS/kap1.xhtml (existiert: true)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/3DFC78E7-4D3C-457E-B6C6-2156D5BCD915/Library/Application Support/Books/demo-94C6869F-EEE3-406D-A0B3-BC9B5C509FCD/OEBPS/kap1.xhtml (existiert: true)
 [Reader] Skript bereit
 [Reader] Kapitel geladen: OEBPS/kap1.xhtml
 [Reader] Markierungen gesetzt: 2/2
-de.kevinmenden.genetikfa: 48372
+!!! 7-reader-dunkel: App läuft nicht mehr (abgestürzt?)
+de.kevinmenden.genetikfa: 42019

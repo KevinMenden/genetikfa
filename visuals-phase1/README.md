@@ -1,6 +1,6 @@
 # Screenshots: visuals-phase1
 
-Build 23.1, Commit 1a6f2b3
+Build 24.1, Commit 9d2da48
 
 ![ipad-1-heute](ipad-1-heute.png)
 ![ipad-2-bibliothek](ipad-2-bibliothek.png)
