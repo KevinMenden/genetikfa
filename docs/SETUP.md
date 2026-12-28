@@ -11,9 +11,9 @@ Alles passiert im Browser (developer.apple.com, appstoreconnect.apple.com, githu
 | `APPLE_TEAM_ID` | Schritt 1 | ja |
 | `ASC_KEY_ID` | Schritt 2 | ja |
 | `ASC_ISSUER_ID` | Schritt 2 | ja |
-| `ASC_KEY_P8` | Schritt 2, Inhalt der `.p8`-Datei | ja |
-| `DIST_CERT_P12_BASE64` | Schritt 4 | empfohlen |
-| `DIST_CERT_P12_PASSWORD` | Schritt 4 | empfohlen |
+| `ASC_API_KEY_P8` | Schritt 2, Inhalt der `.p8`-Datei | ja |
+| `DIST_CERT_P12_BASE64` | Schritt 4 | optional |
+| `DIST_CERT_P12_PASSWORD` | Schritt 4 | optional |
 | `ADHOC_ARTIFACT_PASSWORD` | Schritt 8 | nur für Plan B |
 
 ---
@@ -31,7 +31,7 @@ Alles passiert im Browser (developer.apple.com, appstoreconnect.apple.com, githu
    - Warum Admin: Signieren per Xcode (`-allowProvisioningUpdates`) scheitert mit „Cloud signing permission error“, wenn der Schlüssel nur „Developer“ oder „App Manager“ hat. Die Rolle lässt sich nachträglich nicht ändern.
 4. Die `.p8`-Datei **sofort herunterladen**, das geht nur einmal.
 5. Notieren: **Schlüssel-ID** → `ASC_KEY_ID`, **Aussteller-ID** (oben über der Liste) → `ASC_ISSUER_ID`.
-6. Der komplette Inhalt der `.p8`-Datei (inklusive `-----BEGIN PRIVATE KEY-----`) → `ASC_KEY_P8`.
+6. Der komplette Inhalt der `.p8`-Datei (inklusive `-----BEGIN PRIVATE KEY-----`) → `ASC_API_KEY_P8`.
 
 ## 3. Bundle-ID und App-Eintrag anlegen
 
@@ -40,9 +40,9 @@ Alles passiert im Browser (developer.apple.com, appstoreconnect.apple.com, githu
 2. https://appstoreconnect.apple.com › **Apps** › **+** › **Neue App**:
    Plattform iOS, Name (muss im App Store eindeutig sein; wenn „GenetikFA“ vergeben ist, z. B. „GenetikFA Lernen“, das ist nur der Store-Name), Sprache Deutsch, die Bundle-ID aus 1., SKU `genetikfa`, Zugriff „Voller Zugriff“.
 
-## 4. Distributionszertifikat per OpenSSL (empfohlen)
+## 4. Distributionszertifikat per OpenSSL (optional)
 
-Ohne eigenes Zertifikat legt Apple beim Cloud Signing in jedem CI-Lauf ein neues Zertifikat an, dessen privater Schlüssel danach verloren ist. Irgendwann ist Apples Höchstzahl erreicht. Ein einmal erzeugtes Zertifikat verhindert das.
+Normalerweise nicht nötig: Mit einem Admin-API-Schlüssel signiert Apple in der Cloud (so läuft es auch bei rohditor). Nur falls ein Lauf mit „maximum number of certificates“ scheitert, hier ein eigenes Zertifikat anlegen.
 
 ```bash
 mkdir -p ~/genetikfa-signing && cd ~/genetikfa-signing
@@ -66,17 +66,20 @@ base64 -w0 dist.p12 > dist.p12.b64     # macOS/BSD: base64 -i dist.p12 -o dist.p
 
 ## 5. GitHub Secrets eintragen
 
-Repo › **Settings** › **Secrets and variables** › **Actions** › **New repository secret**, für jede Zeile der Tabelle oben.
+Die Secrets liegen in einem **GitHub-Environment namens `testflight`** (wie im Repo rohditor). Nur die Upload-Jobs dürfen sie lesen.
+
+Repo › **Settings** › **Environments** › **New environment** › Name `testflight` › unter **Environment secrets** jede Zeile der Tabelle oben eintragen.
 
 Oder mit der GitHub-CLI:
 
 ```bash
-gh secret set APPLE_TEAM_ID  -R KevinMenden/genetikfa -b "ABCDE12345"
-gh secret set ASC_KEY_ID     -R KevinMenden/genetikfa -b "XXXXXXXXXX"
-gh secret set ASC_ISSUER_ID  -R KevinMenden/genetikfa -b "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-gh secret set ASC_KEY_P8     -R KevinMenden/genetikfa < AuthKey_XXXXXXXXXX.p8
-gh secret set DIST_CERT_P12_BASE64   -R KevinMenden/genetikfa < dist.p12.b64
-gh secret set DIST_CERT_P12_PASSWORD -R KevinMenden/genetikfa -b "$P12_PW"
+gh secret set APPLE_TEAM_ID  -R KevinMenden/genetikfa -e testflight -b "ABCDE12345"
+gh secret set ASC_KEY_ID     -R KevinMenden/genetikfa -e testflight -b "XXXXXXXXXX"
+gh secret set ASC_ISSUER_ID  -R KevinMenden/genetikfa -e testflight -b "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+gh secret set ASC_API_KEY_P8 -R KevinMenden/genetikfa -e testflight < AuthKey_XXXXXXXXXX.p8
+# optional:
+gh secret set DIST_CERT_P12_BASE64   -R KevinMenden/genetikfa -e testflight < dist.p12.b64
+gh secret set DIST_CERT_P12_PASSWORD -R KevinMenden/genetikfa -e testflight -b "$P12_PW"
 ```
 
 Secrets werden in Logs automatisch geschwärzt, auch im öffentlichen Repo.

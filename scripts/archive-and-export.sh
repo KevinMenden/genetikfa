@@ -2,16 +2,16 @@
 # Baut ein Archiv und exportiert es.
 #   testflight: signiert für den App Store und lädt direkt zu App Store Connect hoch
 #   adhoc:      signiert Ad Hoc (nur registrierte Geräte) und legt build/export/*.ipa ab
-# Benötigt: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, BUILD_NUMBER
+# Benötigt (GitHub-Environment "testflight"): APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_API_KEY_P8; dazu BUILD_NUMBER
 set -euo pipefail
 MODE="${1:?testflight oder adhoc}"
 
-for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 BUILD_NUMBER; do
+for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_API_KEY_P8 BUILD_NUMBER; do
   if [[ -z "${!v:-}" ]]; then echo "::error::Secret/Variable ${v} fehlt. Siehe docs/SETUP.md"; exit 1; fi
 done
 
 KEY_PATH="${RUNNER_TEMP}/AuthKey_${ASC_KEY_ID}.p8"
-printf '%s\n' "${ASC_KEY_P8}" > "${KEY_PATH}"
+(umask 077 && printf '%s\n' "${ASC_API_KEY_P8}" > "${KEY_PATH}")
 AUTH=(-allowProvisioningUpdates
       -authenticationKeyPath "${KEY_PATH}"
       -authenticationKeyID "${ASC_KEY_ID}"
@@ -31,7 +31,7 @@ test -d "${ARCHIVE}" || { echo "::error::Archiv fehlgeschlagen, siehe build/arch
 
 # 2) Export-Optionen
 if [[ "${MODE}" == "testflight" ]]; then
-  METHOD=app-store-connect; DEST=upload
+  METHOD=app-store-connect; DEST=export
 else
   METHOD=release-testing; DEST=export
 fi
@@ -51,9 +51,21 @@ cat > "${OPTIONS}" <<PLIST
 </plist>
 PLIST
 
-# 3) Export (bei testflight inklusive Upload)
+# 3) Export mit Cloud Signing
 xcodebuild -exportArchive -archivePath "${ARCHIVE}" \
   -exportOptionsPlist "${OPTIONS}" -exportPath build/export "${AUTH[@]}"
+ls -la build/export
+IPA=$(ls build/export/*.ipa | head -1)
+
+# 4) Signatur prüfen
+mkdir -p build/ipa-check && unzip -q -o "$IPA" -d build/ipa-check
+codesign --display --entitlements - --xml build/ipa-check/Payload/GenetikFA.app > build/entitlements.plist
+grep -q '<key>application-identifier</key>' build/entitlements.plist || { echo "::error::IPA ist nicht korrekt signiert"; exit 1; }
+
+# 5) Upload zu App Store Connect (wie im Repo rohditor bewährt)
+if [[ "${MODE}" == "testflight" ]]; then
+  API_PRIVATE_KEYS_DIR="$(dirname "${KEY_PATH}")" xcrun altool --upload-app --type ios --file "$IPA" \
+    --apiKey "${ASC_KEY_ID}" --apiIssuer "${ASC_ISSUER_ID}"
+fi
 
 rm -f "${KEY_PATH}"
-ls -la build/export || true
