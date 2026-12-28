@@ -1,6 +1,6 @@
 # Screenshots: main
 
-Build 15.1, Commit 02aa9ea
+Build 19.1, Commit c710cf4
 
 ![ipad-1-heute](ipad-1-heute.png)
 ![ipad-2-bibliothek](ipad-2-bibliothek.png)
