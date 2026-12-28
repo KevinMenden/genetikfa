@@ -22,6 +22,9 @@ struct RootView: View {
                 CardsView()
             }
             .badge(dueCount)
+            Tab("Visualisierungen", systemImage: "point.3.connected.trianglepath.dotted", value: AppTab.visuals) {
+                VisualsView()
+            }
             Tab("Daten", systemImage: "square.and.arrow.up.on.square", value: AppTab.data) {
                 DataView()
             }

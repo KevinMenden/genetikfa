@@ -49,6 +49,14 @@ shot 3-reader 20 -reader
 shot 4-notizen 12 -tab notes
 shot 5-karten 12 -tab cards
 shot 6-lernen 12 -review
+shot 8-visualisierungen 12 -tab visuals
+shot 9a-stammbaum 12 -visual example.pedigree.ad
+shot 9b-bayes 12 -visual example.bayes.xlr-carrier
+shot 9c-kreuzung 12 -visual example.punnett.xlr
+shot 9d-repeats 12 -visual example.repeats.fmr1
+shot 9e-vergleich 12 -visual example.comparison.pws-as
+shot 9f-ablauf 12 -visual example.flow.diagnostics
+shot 9g-reader-visualisierung 20 -reader -visuals-panel example.pedigree.ad
 xcrun simctl ui "$UDID" appearance dark
 shot 7-reader-dunkel 20 -reader
 xcrun simctl ui "$UDID" appearance light

@@ -10,6 +10,7 @@ struct DataView: View {
     @AppStorage(SettingsKeys.newCardsPerDay) private var newPerDay = 20
     @Query private var highlights: [Highlight]
     @Query private var cards: [Flashcard]
+    @Query private var visuals: [Visual]
     @State private var exportDocument: ExportDocument?
     @State private var exporting = false
     @State private var importing = false
@@ -31,7 +32,7 @@ struct DataView: View {
                 } header: {
                     Text("Sicherung")
                 } footer: {
-                    Text("Die App sichert den Lernstand automatisch täglich in der Dateien-App (Auf meinem iPad › GenetikFA › Sicherungen, letzte 30 Tage). Daten bleiben bei App-Updates erhalten. Der manuelle Export enthält \(highlights.count) Markierungen und Notizen, \(cards.count) Karteikarten und den Lernverlauf als JSON-Datei, z. B. für iCloud Drive oder das iPhone. Das Buch selbst ist nie enthalten. Beim Import wird zusammengeführt, nichts wird gelöscht.")
+                    Text("Die App sichert den Lernstand automatisch täglich in der Dateien-App (Auf meinem iPad › GenetikFA › Sicherungen, letzte 30 Tage). Daten bleiben bei App-Updates erhalten. Der manuelle Export enthält \(highlights.count) Markierungen und Notizen, \(cards.count) Karteikarten, \(visuals.count) Visualisierungen und den Lernverlauf als JSON-Datei, z. B. für iCloud Drive oder das iPhone. Das Buch selbst ist nie enthalten. Beim Import wird zusammengeführt, nichts wird gelöscht.")
                 }
 
                 Section("Prüfung") {

@@ -113,6 +113,8 @@ final class Flashcard {
     var firstReviewedAt: Date?
     var createdAt: Date
     var modifiedAt: Date
+    /// Karte zu einer Visualisierung (seit Schema 2)
+    var visualID: UUID?
 
     init(id: UUID = UUID(), bookID: UUID?, highlightID: UUID?, front: String, back: String) {
         self.id = id
@@ -167,19 +169,161 @@ final class ReviewEvent {
     var rating: Rating { Rating(rawValue: ratingRaw) ?? .good }
 }
 
+/// Gespeicherte Visualisierung (seit Schema 2). Die Beschreibung liegt als JSON (`VisualSpec`) vor,
+/// damit neue Bausteine ohne Schemaänderung möglich sind.
+@Model
+final class Visual {
+    @Attribute(.unique) var id: UUID
+    var title: String
+    /// Baustein, z. B. "pedigree" (für Filter und Symbole)
+    var kind: String
+    var specData: Data
+    var bookID: UUID?
+    var highlightID: UUID?
+    /// Kennung des eingebauten Beispiels, aus dem sie stammt
+    var exampleID: String?
+    var noteText: String = ""
+    var favorite: Bool = false
+    var createdAt: Date
+    var modifiedAt: Date
+
+    init(id: UUID = UUID(), spec: VisualSpec, bookID: UUID? = nil, highlightID: UUID? = nil, exampleID: String? = nil) {
+        self.id = id
+        self.title = spec.title
+        self.kind = spec.content.kind
+        self.specData = (try? spec.jsonData()) ?? Data()
+        self.bookID = bookID
+        self.highlightID = highlightID
+        self.exampleID = exampleID
+        self.createdAt = .now
+        self.modifiedAt = .now
+    }
+
+    /// nil, wenn die Daten nicht lesbar sind (dann bleiben sie trotzdem gespeichert)
+    var spec: VisualSpec? { try? VisualSpec.decode(specData) }
+
+    func update(spec: VisualSpec) {
+        guard let data = try? spec.jsonData() else { return }
+        specData = data
+        title = spec.title
+        kind = spec.content.kind
+        modifiedAt = .now
+    }
+
+    func touch() { modifiedAt = .now }
+}
+
 // MARK: - Schema-Versionen
 //
 // WICHTIG für Updates: Die Daten (Notizen, Karten, Lernstand) müssen jedes TestFlight-Update überleben.
 // Regeln für Änderungen an den Modellen stehen in CLAUDE.md ("Datenmodell ändern").
-// Kurz: Neue Eigenschaften immer mit Standardwert oder optional. Für alles andere eine neue
-// Schema-Version mit Migrationsstufe anlegen; dabei SchemaV1 mit eingefrorenen Kopien der Modelle füllen.
+// Kurz: Jede Änderung an den Modellen oben (auch neue Eigenschaften oder neue Modelle) bekommt eine
+// neue Schema-Version: Modelle der bisherigen Version als eingefrorene Kopien in ein eigenes enum,
+// neue Version mit den Modellen oben, Stufe im Migrationsplan, `CurrentSchema` umstellen.
+// `MigrationTests` prüft, dass eine Datenbank der alten Version mit allen Daten geöffnet wird.
+
+/// Schema 2 (v0.3): Visualisierungen. Verwendet die Modelle oben; bei der nächsten Änderung
+/// müssen sie wie bei SchemaV1 als Kopien eingefroren werden.
+enum SchemaV2: VersionedSchema {
+    static var versionIdentifier: Schema.Version { Schema.Version(2, 0, 0) }
+    static var models: [any PersistentModel.Type] {
+        [Book.self, Highlight.self, Flashcard.self, ReviewEvent.self, Visual.self]
+    }
+}
+
+/// Neueste Version, mit der die App die Datenbank öffnet
+typealias CurrentSchema = SchemaV2
+
+enum AppMigrationPlan: SchemaMigrationPlan {
+    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self] }
+    /// V1 → V2: neues Modell Visual, neue optionale Eigenschaft Flashcard.visualID
+    static var stages: [MigrationStage] { [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)] }
+}
+
+// MARK: - Eingefrorene Modelle von Schema 1 (Stand v0.2, nie mehr ändern)
 
 enum SchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
-    static var models: [any PersistentModel.Type] { [Book.self, Highlight.self, Flashcard.self, ReviewEvent.self] }
-}
+    static var models: [any PersistentModel.Type] {
+        [SchemaV1.Book.self, SchemaV1.Highlight.self, SchemaV1.Flashcard.self, SchemaV1.ReviewEvent.self]
+    }
 
-enum AppMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    @Model
+    final class Book {
+        @Attribute(.unique) var id: UUID
+        var title: String
+        var author: String?
+        var epubIdentifier: String?
+        var folderName: String
+        var packageData: Data
+        var addedAt: Date
+        var lastOpenedAt: Date?
+        var lastHref: String?
+        var lastProgression: Double
+
+        init(id: UUID, title: String, folderName: String, packageData: Data) {
+            self.id = id; self.title = title; self.folderName = folderName; self.packageData = packageData
+            self.addedAt = .now; self.lastProgression = 0
+        }
+    }
+
+    @Model
+    final class Highlight {
+        @Attribute(.unique) var id: UUID
+        var bookID: UUID
+        var href: String
+        var quote: String
+        var prefix: String
+        var suffix: String
+        var progression: Double
+        var chapterTitle: String
+        var color: String
+        var noteText: String
+        @Attribute(.externalStorage) var drawing: Data?
+        var createdAt: Date
+        var modifiedAt: Date
+
+        init(id: UUID, bookID: UUID, href: String, quote: String) {
+            self.id = id; self.bookID = bookID; self.href = href; self.quote = quote
+            self.prefix = ""; self.suffix = ""; self.progression = 0; self.chapterTitle = ""
+            self.color = "yellow"; self.noteText = ""; self.createdAt = .now; self.modifiedAt = .now
+        }
+    }
+
+    @Model
+    final class Flashcard {
+        @Attribute(.unique) var id: UUID
+        var bookID: UUID?
+        var highlightID: UUID?
+        var front: String
+        var back: String
+        var phaseRaw: Int
+        var stability: Double
+        var difficulty: Double
+        var due: Date
+        var lastReview: Date?
+        var reps: Int
+        var lapses: Int
+        var firstReviewedAt: Date?
+        var createdAt: Date
+        var modifiedAt: Date
+
+        init(id: UUID, front: String, back: String) {
+            self.id = id; self.front = front; self.back = back
+            self.phaseRaw = 0; self.stability = 0; self.difficulty = 0; self.due = .now
+            self.reps = 0; self.lapses = 0; self.createdAt = .now; self.modifiedAt = .now
+        }
+    }
+
+    @Model
+    final class ReviewEvent {
+        @Attribute(.unique) var id: UUID
+        var cardID: UUID
+        var ratingRaw: Int
+        var reviewedAt: Date
+
+        init(id: UUID, cardID: UUID, ratingRaw: Int, reviewedAt: Date) {
+            self.id = id; self.cardID = cardID; self.ratingRaw = ratingRaw; self.reviewedAt = reviewedAt
+        }
+    }
 }

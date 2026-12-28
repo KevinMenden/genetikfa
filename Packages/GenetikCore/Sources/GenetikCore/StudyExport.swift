@@ -13,15 +13,18 @@ public struct StudyExport: Codable, Equatable, Sendable {
     public var highlights: [HighlightRecord]
     public var cards: [CardRecord]
     public var reviews: [ReviewRecord]
+    /// Seit App 0.3; fehlt in älteren Exporten
+    public var visuals: [VisualRecord]?
 
     public init(exportedAt: Date, appVersion: String, books: [BookRef], highlights: [HighlightRecord],
-                cards: [CardRecord], reviews: [ReviewRecord]) {
+                cards: [CardRecord], reviews: [ReviewRecord], visuals: [VisualRecord]? = nil) {
         self.exportedAt = exportedAt
         self.appVersion = appVersion
         self.books = books
         self.highlights = highlights
         self.cards = cards
         self.reviews = reviews
+        self.visuals = visuals
     }
 
     public struct BookRef: Codable, Equatable, Sendable {
@@ -63,10 +66,33 @@ public struct StudyExport: Codable, Equatable, Sendable {
         public var memory: MemoryState
         public var createdAt: Date
         public var modifiedAt: Date
+        /// Seit App 0.3
+        public var visualID: UUID?
         public init(id: UUID, bookID: UUID?, highlightID: UUID?, front: String, back: String,
-                    memory: MemoryState, createdAt: Date, modifiedAt: Date) {
+                    memory: MemoryState, createdAt: Date, modifiedAt: Date, visualID: UUID? = nil) {
             self.id = id; self.bookID = bookID; self.highlightID = highlightID; self.front = front
             self.back = back; self.memory = memory; self.createdAt = createdAt; self.modifiedAt = modifiedAt
+            self.visualID = visualID
+        }
+    }
+
+    public struct VisualRecord: Codable, Equatable, Sendable {
+        public var id: UUID
+        public var title: String
+        /// Die Beschreibung als JSON-Text, unverändert (bleibt so auch für Bausteine neuerer Versionen erhalten)
+        public var spec: String
+        public var bookID: UUID?
+        public var highlightID: UUID?
+        public var exampleID: String?
+        public var noteText: String
+        public var favorite: Bool
+        public var createdAt: Date
+        public var modifiedAt: Date
+        public init(id: UUID, title: String, spec: String, bookID: UUID?, highlightID: UUID?, exampleID: String?,
+                    noteText: String, favorite: Bool, createdAt: Date, modifiedAt: Date) {
+            self.id = id; self.title = title; self.spec = spec; self.bookID = bookID; self.highlightID = highlightID
+            self.exampleID = exampleID; self.noteText = noteText; self.favorite = favorite
+            self.createdAt = createdAt; self.modifiedAt = modifiedAt
         }
     }
 

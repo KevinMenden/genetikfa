@@ -13,11 +13,13 @@ Notizen, Markierungen, Karteikarten und Lernverlauf müssen **jedes Update** üb
 
 ### Datenmodell ändern (SwiftData, `App/Sources/Model/Models.swift`)
 
-- **Erlaubt ohne Migration:** neue Eigenschaft mit Standardwert (`var x: Int = 0`) oder optional (`var y: String?`), neues Modell.
-- **Braucht eine neue Schema-Version:** Umbenennen (`@Attribute(originalName:)` reicht oft), Typ ändern, Eigenschaft entfernen, Daten umrechnen.
-  1. Aktuelle Modelle als eingefrorene Kopien in `enum SchemaV1 { @Model final class Book {…} … }` verschieben.
-  2. `SchemaV2` mit den neuen Modellen anlegen, `AppMigrationPlan.schemas` und `stages` ergänzen (`.lightweight` oder `.custom`).
-  3. `Store.open()` auf die neueste Version umstellen.
+- **Jede Änderung** an den Modellen (auch eine neue Eigenschaft oder ein neues Modell) ändert den Schema-Hash. Weil die App einen Migrationsplan nutzt, kann sie eine Datenbank mit unbekanntem Hash nicht öffnen. Deshalb immer eine neue Schema-Version:
+  1. Die Modelle der aktuellen Version als eingefrorene Kopien in ihr `enum SchemaVn { @Model final class Book {…} … }` legen (siehe `SchemaV1`).
+  2. `SchemaVn+1` mit den Modellen oben anlegen, `AppMigrationPlan.schemas` und `stages` ergänzen (`.lightweight` für neue optionale Felder/Modelle, `.custom` zum Umrechnen).
+  3. `CurrentSchema` umstellen.
+  4. `Tests/MigrationTests.swift` um einen Test „alte Version mit Daten → neue Version“ ergänzen.
+- Neue Eigenschaften optional oder mit Standardwert, damit `.lightweight` reicht. Umbenennen mit `@Attribute(originalName:)`.
+- Schema 1 = v0.2 (Buch, Markierung, Karte, Wiederholung). Schema 2 = v0.3 (+ `Visual`, `Flashcard.visualID`).
 - Vor jedem Release mit Modelländerung: Release-Notes erwähnen und einen manuellen Export empfehlen.
 
 ## Aufbau

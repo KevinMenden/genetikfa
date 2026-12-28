@@ -44,7 +44,7 @@ jobs:
   test:
     name: Test + Screenshots
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-intel' }}
-    timeout-minutes: 60
+    timeout-minutes: 75
     permissions:
       contents: write
     steps:

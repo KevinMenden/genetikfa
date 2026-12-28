@@ -12,6 +12,7 @@ enum ExportService {
         let highlights = try context.fetch(FetchDescriptor<Highlight>())
         let cards = try context.fetch(FetchDescriptor<Flashcard>())
         let reviews = try context.fetch(FetchDescriptor<ReviewEvent>())
+        let visuals = try context.fetch(FetchDescriptor<Visual>())
         return StudyExport(
             exportedAt: .now,
             appVersion: AppInfo.versionLabel,
@@ -22,9 +23,14 @@ enum ExportService {
             },
             cards: cards.map {
                 .init(id: $0.id, bookID: $0.bookID, highlightID: $0.highlightID, front: $0.front, back: $0.back,
-                      memory: $0.memory, createdAt: $0.createdAt, modifiedAt: $0.modifiedAt)
+                      memory: $0.memory, createdAt: $0.createdAt, modifiedAt: $0.modifiedAt, visualID: $0.visualID)
             },
-            reviews: reviews.map { .init(id: $0.id, cardID: $0.cardID, rating: $0.rating, reviewedAt: $0.reviewedAt) })
+            reviews: reviews.map { .init(id: $0.id, cardID: $0.cardID, rating: $0.rating, reviewedAt: $0.reviewedAt) },
+            visuals: visuals.map {
+                .init(id: $0.id, title: $0.title, spec: String(decoding: $0.specData, as: UTF8.self), bookID: $0.bookID,
+                      highlightID: $0.highlightID, exampleID: $0.exampleID, noteText: $0.noteText, favorite: $0.favorite,
+                      createdAt: $0.createdAt, modifiedAt: $0.modifiedAt)
+            })
     }
 
     struct ImportSummary {
@@ -85,6 +91,7 @@ enum ExportService {
             case .insert:
                 let c = Flashcard(id: r.id, bookID: r.bookID, highlightID: r.highlightID, front: r.front, back: r.back)
                 c.memory = r.memory
+                c.visualID = r.visualID
                 c.createdAt = r.createdAt
                 c.modifiedAt = r.modifiedAt
                 context.insert(c)
@@ -94,7 +101,38 @@ enum ExportService {
                 c.front = r.front
                 c.back = r.back
                 c.memory = r.memory
+                c.visualID = r.visualID ?? c.visualID
                 c.modifiedAt = r.modifiedAt
+                summary.updated += 1
+            case .skip:
+                summary.skipped += 1
+            }
+        }
+
+        let visuals = Dictionary(uniqueKeysWithValues: try context.fetch(FetchDescriptor<Visual>()).map { ($0.id, $0) })
+        for r in export.visuals ?? [] {
+            let existing = visuals[r.id]
+            switch MergeDecision.decide(existingModifiedAt: existing?.modifiedAt, incomingModifiedAt: r.modifiedAt) {
+            case .insert:
+                let v = Visual(id: r.id, spec: VisualSpec(title: r.title, summary: "", content: .unsupported(kind: "")),
+                               bookID: r.bookID, highlightID: r.highlightID, exampleID: r.exampleID)
+                v.specData = Data(r.spec.utf8)
+                v.kind = v.spec?.content.kind ?? ""
+                v.noteText = r.noteText
+                v.favorite = r.favorite
+                v.createdAt = r.createdAt
+                v.modifiedAt = r.modifiedAt
+                context.insert(v)
+                summary.inserted += 1
+            case .update:
+                guard let v = existing else { continue }
+                v.specData = Data(r.spec.utf8)
+                v.title = r.title
+                v.kind = v.spec?.content.kind ?? v.kind
+                v.highlightID = r.highlightID
+                v.noteText = r.noteText
+                v.favorite = r.favorite
+                v.modifiedAt = r.modifiedAt
                 summary.updated += 1
             case .skip:
                 summary.skipped += 1
