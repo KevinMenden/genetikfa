@@ -57,6 +57,11 @@ shot 9d-repeats 12 -visual example.repeats.fmr1
 shot 9e-vergleich 12 -visual example.comparison.pws-as
 shot 9f-ablauf 12 -visual example.flow.diagnostics
 shot 9g-reader-visualisierung 20 -reader -visuals-panel example.pedigree.ad
+shot 9h-chromosomen 12 -visual example.ideogram.t1122
+shot 9i-robertson 12 -visual example.ideogram.rob1421
+shot 9j-imprinting 12 -visual example.imprinting.pws-as
+shot 9k-acmg 12 -visual example.acmg.borderline
+shot 9l-region15q 12 -visual example.ideogram.15q
 xcrun simctl ui "$UDID" appearance dark
 shot 7-reader-dunkel 20 -reader
 xcrun simctl ui "$UDID" appearance light

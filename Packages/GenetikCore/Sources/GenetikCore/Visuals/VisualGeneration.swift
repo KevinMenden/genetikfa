@@ -11,7 +11,7 @@ public enum VisualGeneration {
     public static let maxTopicLength = 300
 
     public enum Kind: String, CaseIterable, Sendable {
-        case automatic, pedigree, bayes, punnett, repeatRanges, comparison, flowchart
+        case automatic, pedigree, bayes, punnett, repeatRanges, comparison, flowchart, ideogram, imprinting, acmg
         public var label: String {
             switch self {
             case .automatic: "Passend wählen"
@@ -21,6 +21,9 @@ public enum VisualGeneration {
             case .repeatRanges: "Repeat-Bereiche"
             case .comparison: "Vergleichstabelle"
             case .flowchart: "Ablaufdiagramm"
+            case .ideogram: "Chromosomen-Ideogramm"
+            case .imprinting: "Imprinting/UPD"
+            case .acmg: "ACMG-Klassifikation"
             }
         }
     }
@@ -69,6 +72,14 @@ public enum VisualGeneration {
     category: "normal","intermediate","reducedPenetrance","premutation","fullPenetrance","fullMutation", note optional.
     - "comparison": Vergleichstabelle. columns (2–4 Spaltenköpfe), rows mit label und cells (eine je Spalte, kurz).
     - "flowchart": Ablauf/Diagnostikpfad. nodes (id, text kurz, style: "start","step","decision","result"), edges (from, to, label optional).
+    - "ideogram": Chromosomen mit Banden (ISCN, GRCh38). chromosomes (z. B. ["15"]), regions (chromosome, from, to, label, \
+    kind: "deletion","duplication","imprinted","gene","other"; Banden wie "q11.2"), optional translocation \
+    (kind "reciprocal" oder "robertsonian", chromosomeA, breakpointA, chromosomeB, breakpointB; bei Robertson "q10"), sex "XX"/"XY". \
+    Die App berechnet Derivate und Karyotypformel selbst.
+    - "imprinting": region, genes (name, expressedFrom "maternal"/"paternal"), lossOfPaternal/lossOfMaternal (Krankheitsbild), \
+    mechanisms: Liste aus {type: "normal"|"deletion"|"upd"|"imprintingDefect"|"pointMutation", parent: "maternal"|"paternal", gene}. \
+    Bei "upd" ist parent der Elternteil, von dem beide Kopien stammen; bei "imprintingDefect" das Muster, das beide tragen. Die App leitet Expression und Methylierung ab.
+    - "acmg": variant (kurz, erfunden), criteria (Codes wie "PVS1","PS3","PM2_Supporting","BP4"), claimedClass (1–5). Die App klassifiziert selbst.
 
     Außerdem: title (kurz), summary (1–2 Sätze), keyPoints (2–4 prüfungsrelevante Merkpunkte). \
     Wenn du unsicher bist, schreibe das in summary. Erfinde keine Zahlen; nenne nur gut belegte Grenzwerte.
@@ -86,7 +97,19 @@ public enum VisualGeneration {
       "title":{"type":"string"},"summary":{"type":"string"},
       "keyPoints":{"type":"array","items":{"type":"string"}},
       "content":{"type":"object","required":["kind"],"properties":{
-        "kind":{"type":"string","enum":["pedigree","bayes","punnett","repeatRanges","comparison","flowchart"]},
+        "kind":{"type":"string","enum":["pedigree","bayes","punnett","repeatRanges","comparison","flowchart","ideogram","imprinting","acmg"]},
+        "ideogram":{"type":"object","properties":{
+          "chromosomes":{"type":"array","items":{"type":"string"}},
+          "regions":{"type":"array","items":{"type":"object","required":["chromosome","from","label"],"properties":{"chromosome":{"type":"string"},"from":{"type":"string"},"to":{"type":"string"},"label":{"type":"string"},"kind":{"type":"string","enum":["deletion","duplication","imprinted","gene","other"]}}}},
+          "translocation":{"type":"object","required":["kind","chromosomeA","breakpointA","chromosomeB","breakpointB"],"properties":{"kind":{"type":"string","enum":["reciprocal","robertsonian"]},"chromosomeA":{"type":"string"},"breakpointA":{"type":"string"},"chromosomeB":{"type":"string"},"breakpointB":{"type":"string"}}},
+          "sex":{"type":"string","enum":["XX","XY"]}}},
+        "imprinting":{"type":"object","required":["region","genes","mechanisms"],"properties":{
+          "region":{"type":"string"},
+          "genes":{"type":"array","items":{"type":"object","required":["name","expressedFrom"],"properties":{"name":{"type":"string"},"expressedFrom":{"type":"string","enum":["maternal","paternal"]}}}},
+          "lossOfPaternal":{"type":"string"},"lossOfMaternal":{"type":"string"},
+          "mechanisms":{"type":"array","items":{"type":"object","required":["type"],"properties":{"type":{"type":"string","enum":["normal","deletion","upd","imprintingDefect","pointMutation"]},"parent":{"type":"string","enum":["maternal","paternal"]},"gene":{"type":"string"}}}}}},
+        "acmg":{"type":"object","required":["variant","criteria"],"properties":{
+          "variant":{"type":"string"},"criteria":{"type":"array","items":{"type":"string"}},"claimedClass":{"type":"integer"}}},
         "pedigree":{"type":"object","required":["people"],"properties":{
           "people":{"type":"array","items":{"type":"object","required":["id","sex"],"properties":{
             "id":{"type":"string"},"sex":{"type":"string","enum":["male","female","unknown"]},

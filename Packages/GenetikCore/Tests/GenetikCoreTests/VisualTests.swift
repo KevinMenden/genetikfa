@@ -35,9 +35,9 @@ final class VisualSpecTests: XCTestCase {
     }
 
     func testUnknownKindIsKept() throws {
-        let json = #"{"title":"Neu","content":{"kind":"ideogram","ideogram":{}}}"#
+        let json = #"{"title":"Neu","content":{"kind":"zukunft","zukunft":{}}}"#
         let spec = try VisualSpec.decode(Data(json.utf8))
-        XCTAssertEqual(spec.content, .unsupported(kind: "ideogram"))
+        XCTAssertEqual(spec.content, .unsupported(kind: "zukunft"))
         XCTAssertEqual(spec.version, 1)
         XCTAssertFalse(spec.validate().isEmpty)
     }
@@ -287,5 +287,92 @@ final class QuizTests: XCTestCase {
             XCTAssertFalse(q.front.isEmpty, ex.id)
             XCTAssertFalse(q.back.isEmpty, ex.id)
         }
+    }
+}
+
+final class Phase2Tests: XCTestCase {
+    func testBandLookup() {
+        XCTAssertEqual(Cytobands.chromosomeNames.count, 24)
+        XCTAssertEqual(Cytobands.range("q11.2", on: "22"), 17_400_000...25_500_000)
+        XCTAssertEqual(Cytobands.range("22q11.21", on: "22"), 17_400_000...25_500_000, "feinere Bande fällt auf q11.2 zurück")
+        XCTAssertEqual(Cytobands.range("q11", on: "15"), 19_000_000...25_500_000)
+        XCTAssertEqual(Cytobands.centromere("15"), 19_000_000)
+        XCTAssertNil(Cytobands.range("q99", on: "15"))
+        XCTAssertEqual(Cytobands.length("1"), 248_956_422)
+    }
+
+    func testExamplesValid() {
+        for ex in VisualExamples.all { XCTAssertEqual(ex.spec.validate(), [], ex.id) }
+    }
+
+    func testReciprocalDerivatives() throws {
+        guard case .ideogram(let i) = VisualExamples.translocation1122.content else { return XCTFail() }
+        XCTAssertEqual(i.karyotype, "46,XX,t(11;22)(q23;q11.2)")
+        let d = i.derivatives()
+        XCTAssertEqual(d.map(\.name), ["der(11)", "der(22)"])
+        // Gesamtlänge bleibt erhalten (balanciert)
+        XCTAssertEqual(d.reduce(0) { $0 + $1.length }, Cytobands.length("11") + Cytobands.length("22"))
+        XCTAssertEqual(d[0].pieces.map(\.chromosome), ["11", "22"])
+        XCTAssertEqual(d[0].pieces[1].start, 17_400_000)
+        XCTAssertEqual(d[1].pieces.map(\.chromosome), ["22", "11"])
+        XCTAssertEqual(d[1].pieces[1].start, 110_600_000)
+    }
+
+    func testPArmTranslocation() {
+        let i = IdeogramSpec(chromosomes: [], translocation: .init(kind: .reciprocal, chromosomeA: "4", breakpointA: "p16", chromosomeB: "8", breakpointB: "p23"))
+        XCTAssertEqual(i.validate(), [])
+        let d = i.derivatives()
+        XCTAssertEqual(d[0].pieces.map(\.chromosome), ["8", "4"])
+        XCTAssertEqual(d.reduce(0) { $0 + $1.length }, Cytobands.length("4") + Cytobands.length("8"))
+        XCTAssertGreaterThan(d[0].centromereOffset, d[0].pieces[0].length)
+    }
+
+    func testRobertsonian() {
+        guard case .ideogram(let i) = VisualExamples.robertsonian1421.content else { return XCTFail() }
+        XCTAssertEqual(i.karyotype, "45,XX,der(14;21)(q10;q10)")
+        XCTAssertEqual(i.derivatives().count, 1)
+        var bad = i
+        bad.translocation?.chromosomeA = "1"
+        XCTAssertTrue(bad.validate().contains { $0.contains("akrozentrisch") })
+    }
+
+    func testImprintingOutcomes() {
+        guard case .imprinting(let s) = VisualExamples.imprintingPWSAS.content else { return XCTFail() }
+        XCTAssertEqual(s.outcome(.normal).phenotype, "unauffällig")
+        XCTAssertEqual(s.outcome(.deletion(.paternal)).phenotype, "Prader-Willi-Syndrom")
+        XCTAssertEqual(s.outcome(.upd(.maternal)).phenotype, "Prader-Willi-Syndrom")
+        XCTAssertEqual(s.outcome(.imprintingDefect(.maternal)).phenotype, "Prader-Willi-Syndrom")
+        XCTAssertEqual(s.outcome(.upd(.paternal)).phenotype, "Angelman-Syndrom")
+        let mut = s.outcome(.pointMutation(gene: "UBE3A"))
+        XCTAssertEqual(mut.phenotype, "Angelman-Syndrom")
+        XCTAssertEqual(mut.methylationPatterns.count, 2, "Methylierung bei UBE3A-Mutation normal")
+        XCTAssertEqual(s.outcome(.upd(.maternal)).methylationResult, "nur mütterliches Muster – auffällig")
+    }
+
+    func testACMGRules() {
+        XCTAssertEqual(ACMG.classify(["PVS1", "PS3"]).richards, .pathogenic)
+        XCTAssertEqual(ACMG.classify(["PVS1", "PM2_Supporting", "PP4"]).richards, .pathogenic)
+        let border = ACMG.classify(["PVS1", "PM2_Supporting"])
+        XCTAssertEqual(border.richards, .vus)
+        XCTAssertEqual(border.points, 9)
+        XCTAssertEqual(border.pointsCategory, .likelyPathogenic)
+        XCTAssertEqual(ACMG.classify(["PS1", "PM1"]).richards, .likelyPathogenic)
+        XCTAssertEqual(ACMG.classify(["PM1", "PM2", "PM5"]).richards, .likelyPathogenic)
+        XCTAssertEqual(ACMG.classify(["BA1"]).richards, .benign)
+        XCTAssertEqual(ACMG.classify(["BS1", "BP4"]).richards, .likelyBenign)
+        let conflict = ACMG.classify(["PVS1", "PS3", "BA1"])
+        XCTAssertEqual(conflict.richards, .vus)
+        XCTAssertTrue(conflict.conflicting)
+        XCTAssertNil(ACMG.parse("PX9"))
+        XCTAssertEqual(ACMG.parse("pp3_moderate")?.strength, .moderate)
+        XCTAssertFalse(ACMGSpec(variant: "v", criteria: ["PVS1", "PS3"], claimedClass: 4).validate().isEmpty)
+    }
+
+    func testPhase2QuizAndSchema() throws {
+        for id in ["example.ideogram.t1122", "example.imprinting.pws-as", "example.acmg.borderline"] {
+            let q = VisualQuiz.question(for: VisualExamples.example(id: id)!.spec)
+            XCTAssertFalse(q.back.isEmpty, id)
+        }
+        XCTAssertNoThrow(try JSONSerialization.jsonObject(with: Data(VisualGeneration.jsonSchema.utf8)))
     }
 }

@@ -63,6 +63,9 @@ public enum VisualContent: Hashable, Sendable {
     case flowchart(Flowchart)
     case comparison(ComparisonTable)
     case repeatRanges(RepeatRanges)
+    case ideogram(IdeogramSpec)
+    case imprinting(ImprintingScheme)
+    case acmg(ACMGSpec)
     /// Unbekannter Baustein aus einer neueren App-Version: bleibt erhalten, wird als "nicht unterstützt" angezeigt.
     case unsupported(kind: String)
 
@@ -74,6 +77,9 @@ public enum VisualContent: Hashable, Sendable {
         case .flowchart: "flowchart"
         case .comparison: "comparison"
         case .repeatRanges: "repeatRanges"
+        case .ideogram: "ideogram"
+        case .imprinting: "imprinting"
+        case .acmg: "acmg"
         case .unsupported(let k): k
         }
     }
@@ -86,6 +92,9 @@ public enum VisualContent: Hashable, Sendable {
         case .flowchart: "Ablauf"
         case .comparison: "Vergleich"
         case .repeatRanges: "Repeat-Bereiche"
+        case .ideogram: "Chromosomen"
+        case .imprinting: "Imprinting/UPD"
+        case .acmg: "ACMG-Klassifikation"
         case .unsupported: "Unbekannt"
         }
     }
@@ -98,6 +107,9 @@ public enum VisualContent: Hashable, Sendable {
         case .flowchart(let f): f.validate()
         case .comparison(let c): c.validate()
         case .repeatRanges(let r): r.validate()
+        case .ideogram(let i): i.validate()
+        case .imprinting(let i): i.validate()
+        case .acmg(let a): a.validate()
         case .unsupported(let k): ["Baustein „\(k)“ wird von dieser App-Version nicht unterstützt."]
         }
     }
@@ -105,7 +117,7 @@ public enum VisualContent: Hashable, Sendable {
 
 extension VisualContent: Codable {
     enum CodingKeys: String, CodingKey {
-        case kind, pedigree, bayes, punnett, flowchart, comparison, repeatRanges
+        case kind, pedigree, bayes, punnett, flowchart, comparison, repeatRanges, ideogram, imprinting, acmg
     }
 
     public init(from decoder: Decoder) throws {
@@ -118,6 +130,9 @@ extension VisualContent: Codable {
         case "flowchart": self = .flowchart(try c.decode(Flowchart.self, forKey: .flowchart))
         case "comparison": self = .comparison(try c.decode(ComparisonTable.self, forKey: .comparison))
         case "repeatRanges": self = .repeatRanges(try c.decode(RepeatRanges.self, forKey: .repeatRanges))
+        case "ideogram": self = .ideogram(try c.decode(IdeogramSpec.self, forKey: .ideogram))
+        case "imprinting": self = .imprinting(try c.decode(ImprintingScheme.self, forKey: .imprinting))
+        case "acmg": self = .acmg(try c.decode(ACMGSpec.self, forKey: .acmg))
         default: self = .unsupported(kind: kind)
         }
     }
@@ -132,6 +147,9 @@ extension VisualContent: Codable {
         case .flowchart(let v): try c.encode(v, forKey: .flowchart)
         case .comparison(let v): try c.encode(v, forKey: .comparison)
         case .repeatRanges(let v): try c.encode(v, forKey: .repeatRanges)
+        case .ideogram(let v): try c.encode(v, forKey: .ideogram)
+        case .imprinting(let v): try c.encode(v, forKey: .imprinting)
+        case .acmg(let v): try c.encode(v, forKey: .acmg)
         case .unsupported: break
         }
     }
