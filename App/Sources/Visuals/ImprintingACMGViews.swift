@@ -201,31 +201,33 @@ struct ACMGView: View {
 /// Punkteskala −10 … +12 mit Klassengrenzen
 struct PointsScale: View {
     let points: Int
-    private let range = -10...12
+    private static let lower = -10, upper = 12
 
     var body: some View {
         GeometryReader { geo in
-            let w = geo.size.width
-            let span = CGFloat(range.upperBound - range.lowerBound)
-            func x(_ v: Int) -> CGFloat { w * CGFloat(min(max(v, range.lowerBound), range.upperBound) - range.lowerBound) / span }
-            ZStack(alignment: .leading) {
-                segment(-10, -7, .benign, x)
-                segment(-6, -1, .likelyBenign, x)
-                segment(0, 5, .vus, x)
-                segment(6, 9, .likelyPathogenic, x)
-                segment(10, 12, .pathogenic, x)
+            ZStack(alignment: .topLeading) {
+                segment(-10, -7, .benign, geo.size.width)
+                segment(-6, -1, .likelyBenign, geo.size.width)
+                segment(0, 5, .vus, geo.size.width)
+                segment(6, 9, .likelyPathogenic, geo.size.width)
+                segment(10, 12, .pathogenic, geo.size.width)
                 Image(systemName: "arrowtriangle.down.fill")
                     .font(.caption)
-                    .position(x: x(points), y: 2)
+                    .position(x: Self.x(points, geo.size.width), y: 2)
             }
         }
         .frame(height: 22)
     }
 
-    private func segment(_ a: Int, _ b: Int, _ c: ACMG.Category, _ x: (Int) -> CGFloat) -> some View {
+    static func x(_ v: Int, _ w: CGFloat) -> CGFloat {
+        let clamped = min(max(v, lower), upper + 1)
+        return w * CGFloat(clamped - lower) / CGFloat(upper + 1 - lower)
+    }
+
+    private func segment(_ a: Int, _ b: Int, _ c: ACMG.Category, _ w: CGFloat) -> some View {
         Rectangle()
             .fill(ACMGView.color(c).opacity(0.6))
-            .frame(width: max(x(b + 1) - x(a) - 2, 2), height: 8)
-            .offset(x: x(a), y: 6)
+            .frame(width: max(Self.x(b + 1, w) - Self.x(a, w) - 2, 2), height: 8)
+            .offset(x: Self.x(a, w), y: 6)
     }
 }

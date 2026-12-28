@@ -185,6 +185,9 @@ public struct IdeogramSpec: Codable, Hashable, Sendable {
         /// true: von `end` nach `start` gezeichnet (umgedreht angesetzt)
         public var reversed: Bool
         public var length: Int { end - start }
+        public init(chromosome: String, start: Int, end: Int, reversed: Bool) {
+            self.chromosome = chromosome; self.start = start; self.end = end; self.reversed = reversed
+        }
     }
 
     public struct Derivative: Hashable, Sendable {
