@@ -36,6 +36,8 @@ public enum VisualGeneration {
             case .emptyTopic: "Bitte ein Thema eingeben."
             case .topicTooLong: "Das Thema ist zu lang (höchstens \(VisualGeneration.maxTopicLength) Zeichen). Bitte nur ein Stichwort oder eine kurze Frage, keine Buchzitate."
             case .noKey: "Kein OpenRouter-Schlüssel hinterlegt (Heute › Zahnrad › KI)."
+            case .http(404, let msg) where msg.localizedCaseInsensitiveContains("endpoint"):
+                "Für dieses Modell gibt es bei OpenRouter gerade keinen passenden Anbieter. Bitte die Schreibweise prüfen (z. B. „mistralai/…“), die Datenschutz-Einstellungen im OpenRouter-Konto (openrouter.ai/settings/privacy) ansehen oder ein anderes Modell wählen. (\(msg))"
             case .http(let code, let msg): "OpenRouter meldet Fehler \(code): \(msg)"
             case .noContent: "Das Modell hat keine Antwort geliefert."
             case .invalidJSON(let msg): "Die Antwort war kein gültiges Format: \(msg)"
@@ -163,17 +165,50 @@ public enum VisualGeneration {
         return m
     }
 
-    public static func requestBody(model: String, messages: [Message]) throws -> Data {
-        let schema = try JSONSerialization.jsonObject(with: Data(jsonSchema.utf8))
-        let body: [String: Any] = [
+    /// Wie streng OpenRouter Anbieter auswählt. Nicht jedes Modell hat Anbieter, die strukturierte
+    /// Ausgabe und „keine Datenspeicherung“ zugleich können; dann wird schrittweise gelockert.
+    /// Die App prüft die Antwort in jedem Fall selbst.
+    public enum Routing: Int, CaseIterable, Sendable {
+        /// JSON-Schema erzwungen, nur Anbieter ohne Datenspeicherung
+        case strict
+        /// JSON ohne Schema, nur Anbieter ohne Datenspeicherung
+        case relaxed
+        /// Keine Vorgaben (Anbieter darf Anfragen speichern; gesendet wird nur das Thema)
+        case open
+
+        public var note: String? {
+            switch self {
+            case .strict: nil
+            case .relaxed: "Modell ohne Schema-Unterstützung: Format nur per Anweisung."
+            case .open: "Für dieses Modell gab es keinen Anbieter ohne Datenspeicherung; gesendet wurde nur das Thema."
+            }
+        }
+    }
+
+    public static func requestBody(model: String, messages: [Message], routing: Routing = .strict) throws -> Data {
+        var body: [String: Any] = [
             "model": model,
             "messages": messages.map { ["role": $0.role, "content": $0.content] },
             "temperature": 0.2,
-            "response_format": ["type": "json_schema",
-                                "json_schema": ["name": "visual_spec", "strict": false, "schema": schema]],
-            "provider": ["require_parameters": true, "data_collection": "deny"],
         ]
+        switch routing {
+        case .strict:
+            let schema = try JSONSerialization.jsonObject(with: Data(jsonSchema.utf8))
+            body["response_format"] = ["type": "json_schema",
+                                       "json_schema": ["name": "visual_spec", "strict": false, "schema": schema]]
+            body["provider"] = ["require_parameters": true, "data_collection": "deny"]
+        case .relaxed:
+            body["provider"] = ["data_collection": "deny"]
+        case .open:
+            break
+        }
         return try JSONSerialization.data(withJSONObject: body, options: [.sortedKeys])
+    }
+
+    /// OpenRouter fand keinen Anbieter für die gewünschten Parameter → nächste Stufe versuchen
+    public static func isNoEndpoint(_ error: Error) -> Bool {
+        guard case .http(let code, let msg)? = error as? GenerationError else { return false }
+        return code == 404 && msg.localizedCaseInsensitiveContains("endpoint")
     }
 
     public static func request(apiKey: String, body: Data) -> URLRequest {

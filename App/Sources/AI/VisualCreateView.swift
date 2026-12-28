@@ -68,6 +68,9 @@ struct VisualCreateView: View {
                         VisualSheet(spec: result.spec)
                             .padding(.vertical, 8)
                         Text("Kosten: \(AISettings.formatUSD(result.cost))").font(.caption).foregroundStyle(.secondary)
+                        if let note = result.note {
+                            Text(note).font(.caption).foregroundStyle(.secondary)
+                        }
                     } header: {
                         Text("Vorschau")
                     }
