@@ -47,7 +47,7 @@ class StudyActionsTest {
     private val anchor = TextAnchor("OEBPS/kap1.xhtml", "Wiederholungsrisiko von 50 Prozent", "ein ", " für", 0.3)
 
     @Test fun highlightLifecycleKeepsCards() = runTest {
-        val t0 = Instant.parse("2027-01-10T10:00:00Z")
+        val t0 = Instant.parse("2020-01-10T10:00:00Z") // in der Vergangenheit, Änderungen danach sind neuer
         val h = actions.createHighlight(bookId, anchor, "1.1 Autosomal-dominanter Erbgang", "yellow", t0)
         actions.setNote(h.id, "Merksatz")
         actions.setColor(h.id, "green")
