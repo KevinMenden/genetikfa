@@ -176,8 +176,7 @@ private fun ReaderContent(container: AppContainer, book: BookEntity, initialHigh
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     AndroidView(factory = { controller.webView }, modifier = Modifier.fillMaxSize())
                     Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)) {
-                        AnimatedVisibility(controller.selection != null, enter = slideInVertically { it } + fadeIn(),
-                            exit = slideOutVertically { it } + fadeOut()) {
+                        SlideIn(controller.selection != null) {
                             SelectionBar(
                                 onColor = { createHighlight(it) },
                                 onNote = { createHighlight("yellow") { h -> editingWithInk = false; editing = h.id } },
@@ -261,3 +260,11 @@ private fun ChapterBar(controller: ReaderController, pkg: EPUBPackage) {
     )
 }
 
+
+/** Von unten einblenden (eigene Funktion, damit nicht die Row-Variante von AnimatedVisibility greift) */
+@Composable
+private fun SlideIn(visible: Boolean, content: @Composable () -> Unit) {
+    AnimatedVisibility(visible, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
+        content()
+    }
+}
