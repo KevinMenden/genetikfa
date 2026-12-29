@@ -19,7 +19,10 @@ fun signingValue(env: String, prop: String): String? = System.getenv(env) ?: key
 
 android {
     namespace = "de.kevinmenden.genetikfa"
-    compileSdk = 37
+    // Compose 1.13 verlangt Android 37.1 (Minor-API-Level)
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         // NIE ändern: neue applicationId = neue App = leere Daten (wie die Bundle-ID unter iOS)
