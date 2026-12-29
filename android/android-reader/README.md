@@ -1,6 +1,6 @@
 # Android: android-reader
 
-Lauf 20, Commit bc41099
+Lauf 22, Commit b1556ce
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
