@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "purpose": "Gemeinsame Testfälle für die Themenauswahl. Python-Referenz und Android-App müssen sie bestehen.",
+  "cases": [
+    {"query": "Bayes bei Duchenne", "topics": ["bayes-risiko", "dmd-bmd"], "firstOrpha": 98896},
+    {"query": "Mukoviszidose Stammbaum", "topics": ["mukoviszidose"], "firstOrpha": 586},
+    {"query": "PWS durch UPD", "topics": ["imprinting-pws-as"], "firstOrpha": 739},
+    {"query": "Was ist Gaucher?", "topics": ["lysosomal"], "firstOrpha": 355},
+    {"query": "Stammbaum Marfan-Syndrom", "topics": ["marfan"], "firstOrpha": 558},
+    {"query": "Kreuzungsschema Hämophilie A", "topics": ["haemophilie"], "firstOrpha": 98878},
+    {"query": "Robertson-Translokation 14;21", "topics": ["translokationen"], "firstOrpha": null},
+    {"query": "ACMG PVS1", "topics": ["acmg"], "firstOrpha": null},
+    {"query": "Lynch MLH1", "topics": ["lynch"], "firstOrpha": 144},
+    {"query": "Wie backe ich Brot?", "topics": [], "firstOrpha": null, "noContext": true}
+  ]
+}

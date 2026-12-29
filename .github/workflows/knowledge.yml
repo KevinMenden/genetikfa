@@ -1,0 +1,20 @@
+name: Knowledge
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["Knowledge/**", ".github/workflows/knowledge.yml"]
+  pull_request:
+    paths: ["Knowledge/**", ".github/workflows/knowledge.yml"]
+
+jobs:
+  check:
+    name: Wissensbasis prüfen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 Knowledge/scripts/check_knowledge.py
+      - run: python3 -m unittest discover -s Knowledge/scripts -v
