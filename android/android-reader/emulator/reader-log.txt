@@ -1,0 +1,17 @@
+--------- beginning of main
+12-29 13:20:40.774  1559  2482 W chromium: [1229/132040.771105:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 13:20:40.774  1559  2482 W chromium: 
+12-29 13:20:49.264  2479  2845 I chromium: [1229/132049.251174:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 13:20:49.266  2479  2845 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 13:20:50.182  2479  2887 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-29 13:20:50.331  2479  2887 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.kevinmenden.genetikfa.debug/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-29 13:20:50.331  2479  2887 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-29 13:20:50.331  2479  2887 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.kevinmenden.genetikfa.debug/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-29 13:20:50.331  2479  2887 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-29 13:20:51.891  2859  2893 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-29 13:20:51.891  2859  2893 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-29 13:20:52.240  2479  2479 D Reader  : Kapitel geladen: OEBPS/kap1.xhtml
+12-29 13:20:52.263  2859  2978 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:20:52.271  2859  2978 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+12-29 13:20:52.388  2479  2479 D Reader  : Skript bereit
+12-29 13:20:52.681  2479  2479 D Reader  : Markierungen gesetzt: 2/2
