@@ -1,0 +1,124 @@
+package de.kevinmenden.genetikfa.core
+
+import kotlinx.serialization.Serializable
+import java.time.Instant
+
+/**
+ * Austauschformat für Notizen, Markierungen, Karteikarten und Lernstand, identisch mit
+ * `StudyExport.swift`. Das Buch selbst ist nie enthalten. Nur abwärtskompatibel erweitern:
+ * neue Felder optional, bei inkompatiblen Änderungen [CURRENT_VERSION] erhöhen.
+ */
+@Serializable
+data class StudyExport(
+    val format: String = FORMAT,
+    val version: Int = CURRENT_VERSION,
+    @Serializable(with = InstantIso8601::class) val exportedAt: Instant,
+    val appVersion: String,
+    val books: List<BookRef>,
+    val highlights: List<HighlightRecord>,
+    val cards: List<CardRecord>,
+    val reviews: List<ReviewRecord>,
+    /** Seit App 0.3; fehlt in älteren Exporten */
+    val visuals: List<VisualRecord>? = null,
+) {
+    @Serializable
+    data class BookRef(
+        val id: String,
+        val title: String,
+        val author: String? = null,
+        /** dc:identifier aus dem EPUB, um das Buch nach Neuimport wiederzufinden */
+        val epubIdentifier: String? = null,
+    )
+
+    @Serializable
+    data class HighlightRecord(
+        val id: String,
+        val bookID: String,
+        val anchor: TextAnchor,
+        val chapterTitle: String,
+        val color: String,
+        val noteText: String,
+        /** PencilKit-Zeichnung aus iOS (Base64), auf Android nicht darstellbar, wird aber erhalten */
+        val drawing: String? = null,
+        @Serializable(with = InstantIso8601::class) val createdAt: Instant,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+    )
+
+    @Serializable
+    data class CardRecord(
+        val id: String,
+        val bookID: String? = null,
+        val highlightID: String? = null,
+        val front: String,
+        val back: String,
+        val memory: MemoryState,
+        @Serializable(with = InstantIso8601::class) val createdAt: Instant,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+        /** Seit App 0.3 */
+        val visualID: String? = null,
+    )
+
+    @Serializable
+    data class VisualRecord(
+        val id: String,
+        val title: String,
+        /** Die Beschreibung als JSON-Text, unverändert (bleibt so auch für unbekannte Bausteine erhalten) */
+        val spec: String,
+        val bookID: String? = null,
+        val highlightID: String? = null,
+        val exampleID: String? = null,
+        val noteText: String,
+        val favorite: Boolean,
+        @Serializable(with = InstantIso8601::class) val createdAt: Instant,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+    )
+
+    @Serializable
+    data class ReviewRecord(
+        val id: String,
+        val cardID: String,
+        val rating: Rating,
+        @Serializable(with = InstantIso8601::class) val reviewedAt: Instant,
+    )
+
+    fun toJson(): String = GenetikJson.encodeToString(serializer(), this)
+
+    companion object {
+        const val FORMAT = "genetikfa-export"
+        const val CURRENT_VERSION = 1
+
+        fun fromJson(text: String): StudyExport {
+            val export = try {
+                GenetikJson.decodeFromString(serializer(), text)
+            } catch (e: kotlinx.serialization.SerializationException) {
+                throw ImportException.WrongFormat()
+            } catch (e: IllegalArgumentException) {
+                throw ImportException.WrongFormat()
+            }
+            if (export.format != FORMAT) throw ImportException.WrongFormat()
+            if (export.version > CURRENT_VERSION) throw ImportException.NewerVersion(export.version)
+            return export
+        }
+    }
+}
+
+sealed class ImportException(message: String) : Exception(message) {
+    class WrongFormat : ImportException("Die Datei ist kein GenetikFA-Export.")
+    class NewerVersion(val version: Int) :
+        ImportException("Die Datei stammt aus einer neueren App-Version (Format $version). Bitte die App aktualisieren.")
+}
+
+/** Import: unbekannte Einträge hinzufügen, bekannte nur überschreiben, wenn der importierte Stand neuer ist. */
+enum class MergeDecision {
+    INSERT, UPDATE, SKIP;
+
+    companion object {
+        fun decide(existingModifiedAt: Instant?, incomingModifiedAt: Instant): MergeDecision = when {
+            existingModifiedAt == null -> INSERT
+            // Auf Sekunden vergleichen: der Export speichert nur Sekunden, die Datenbank Millisekunden
+            incomingModifiedAt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)
+                .isAfter(existingModifiedAt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)) -> UPDATE
+            else -> SKIP
+        }
+    }
+}

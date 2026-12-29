@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 und älter -->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="file" path="Sicherungen" />
+    <include domain="sharedpref" path="settings.xml" />
+    <exclude domain="sharedpref" path="secure.xml" />
+</full-backup-content>

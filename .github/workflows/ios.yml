@@ -1,10 +1,29 @@
 name: iOS
 
 on:
+  # Nur bei Änderungen, die iOS betreffen (seit Ende 2026 liegt der Schwerpunkt auf Android)
   push:
     branches: ["**"]
     tags: ["v*"]
+    paths:
+      - "App/**"
+      - "Packages/**"
+      - "Config/**"
+      - "Tests/ReaderJS/**"
+      - "Tests/MigrationTests.swift"
+      - "project.yml"
+      - "scripts/**"
+      - ".github/workflows/ios.yml"
   pull_request:
+    paths:
+      - "App/**"
+      - "Packages/**"
+      - "Config/**"
+      - "Tests/ReaderJS/**"
+      - "Tests/MigrationTests.swift"
+      - "project.yml"
+      - "scripts/**"
+      - ".github/workflows/ios.yml"
   workflow_dispatch:
     inputs:
       distribution:

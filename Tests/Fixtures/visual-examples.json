@@ -1,0 +1,1586 @@
+[
+  {
+    "assessments" : [
+      {
+        "mode" : "AD",
+        "reasons" : [
+          "Keine Widersprüche im Stammbaum."
+        ],
+        "verdict" : "passt"
+      },
+      {
+        "mode" : "AR",
+        "reasons" : [
+          "II-1 ist betroffen; dann müsste der gesunde Elternteil I-2 Anlageträger sein (Pseudodominanz).",
+          "II-4 ist betroffen; dann müsste der gesunde Elternteil I-2 Anlageträger sein (Pseudodominanz).",
+          "III-1 ist betroffen; dann müsste der gesunde Elternteil II-2 Anlageträger sein (Pseudodominanz).",
+          "III-3 ist betroffen; dann müsste der gesunde Elternteil II-5 Anlageträger sein (Pseudodominanz).",
+          "Betroffene in 3 Generationen; autosomal-rezessiv tritt meist nur in einer Geschwisterschaft auf."
+        ],
+        "verdict" : "unwahrscheinlich"
+      },
+      {
+        "mode" : "XLD",
+        "reasons" : [
+          "Sohn II-1 ist betroffen, nur der Vater ist betroffen (Vater-Sohn-Weitergabe).",
+          "Tochter II-3 eines betroffenen Vaters ist gesund (er gibt sein X an alle Töchter).",
+          "Sohn III-1 ist betroffen, nur der Vater ist betroffen (Vater-Sohn-Weitergabe).",
+          "Tochter III-2 eines betroffenen Vaters ist gesund (er gibt sein X an alle Töchter)."
+        ],
+        "verdict" : "ausgeschlossen"
+      },
+      {
+        "mode" : "XLR",
+        "reasons" : [
+          "Tochter III-3 ist betroffen, ihr Vater II-5 nicht.",
+          "Sohn III-4 einer betroffenen Mutter ist gesund.",
+          "II-1 ist betroffen wie sein Vater; X-chromosomal geht das nur über die Mutter I-2, die dann Anlageträgerin sein müsste.",
+          "III-1 ist betroffen wie sein Vater; X-chromosomal geht das nur über die Mutter II-2, die dann Anlageträgerin sein müsste."
+        ],
+        "verdict" : "ausgeschlossen"
+      },
+      {
+        "mode" : "MT",
+        "reasons" : [
+          "Weitergabe vom Vater I-1 an II-1: Mitochondrien werden nur mütterlich vererbt.",
+          "Weitergabe vom Vater I-1 an II-4: Mitochondrien werden nur mütterlich vererbt.",
+          "Weitergabe vom Vater II-1 an III-1: Mitochondrien werden nur mütterlich vererbt.",
+          "II-1 ist betroffen, die Mutter I-2 nicht (nur bei geringer Heteroplasmie der Mutter).",
+          "II-4 ist betroffen, die Mutter I-2 nicht (nur bei geringer Heteroplasmie der Mutter).",
+          "III-1 ist betroffen, die Mutter II-2 nicht (nur bei geringer Heteroplasmie der Mutter)."
+        ],
+        "verdict" : "ausgeschlossen"
+      }
+    ],
+    "couples" : [
+      {
+        "children" : [
+          "II-1",
+          "II-3",
+          "II-4"
+        ],
+        "left" : "I-1",
+        "right" : "I-2"
+      },
+      {
+        "children" : [
+          "III-1",
+          "III-2"
+        ],
+        "left" : "II-1",
+        "right" : "II-2"
+      },
+      {
+        "children" : [
+          "III-3",
+          "III-4"
+        ],
+        "left" : "II-5",
+        "right" : "II-4"
+      }
+    ],
+    "id" : "example.pedigree.ad",
+    "layout" : {
+      "I-1" : [
+        0,
+        1
+      ],
+      "I-2" : [
+        0,
+        2
+      ],
+      "II-1" : [
+        1,
+        0
+      ],
+      "II-2" : [
+        1,
+        1
+      ],
+      "II-3" : [
+        1,
+        2
+      ],
+      "II-4" : [
+        1,
+        3
+      ],
+      "II-5" : [
+        1,
+        4
+      ],
+      "III-1" : [
+        2,
+        0
+      ],
+      "III-2" : [
+        2,
+        1
+      ],
+      "III-3" : [
+        2,
+        3
+      ],
+      "III-4" : [
+        2,
+        4
+      ]
+    },
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Passt: Autosomal-dominant.\nAusgeschlossen: X-chromosomal-dominant, X-chromosomal-rezessiv, Mitochondrial.\nDargestellt: Autosomal-dominant.",
+      "front" : "Welcher Erbgang passt zu diesem Stammbaum? Begründe."
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "pedigree",
+        "pedigree" : {
+          "claimedMode" : "AD",
+          "partners" : [
+
+          ],
+          "people" : [
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "id" : "I-1",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "id" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-1",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "id" : "II-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-3",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-4",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "id" : "II-5",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-1",
+              "id" : "III-1",
+              "mother" : "II-2",
+              "proband" : true,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-1",
+              "id" : "III-2",
+              "mother" : "II-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-5",
+              "id" : "III-3",
+              "mother" : "II-4",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-5",
+              "id" : "III-4",
+              "mother" : "II-4",
+              "proband" : false,
+              "sex" : "male"
+            }
+          ]
+        }
+      },
+      "keyPoints" : [
+        "Wiederholungsrisiko für Kinder Betroffener: 50 %",
+        "Vater-Sohn-Weitergabe schließt X-chromosomal aus",
+        "Fallstricke: reduzierte Penetranz, variable Expressivität, Neumutation, Keimzellmosaik"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Betroffene in jeder Generation, Männer und Frauen gleich häufig, Vater-Sohn-Weitergabe möglich.",
+      "title" : "Autosomal-dominanter Erbgang",
+      "version" : 1
+    }
+  },
+  {
+    "assessments" : [
+      {
+        "mode" : "AD",
+        "reasons" : [
+          "II-1 ist betroffen, beide Eltern nicht (nur mit Neumutation oder reduzierter Penetranz).",
+          "III-1 ist betroffen, beide Eltern nicht (nur mit Neumutation oder reduzierter Penetranz)."
+        ],
+        "verdict" : "unwahrscheinlich"
+      },
+      {
+        "mode" : "AR",
+        "reasons" : [
+          "Keine Widersprüche im Stammbaum."
+        ],
+        "verdict" : "passt"
+      },
+      {
+        "mode" : "XLD",
+        "reasons" : [
+          "II-1 ist betroffen, beide Eltern nicht (nur mit Neumutation).",
+          "III-1 ist betroffen, beide Eltern nicht (nur mit Neumutation)."
+        ],
+        "verdict" : "unwahrscheinlich"
+      },
+      {
+        "mode" : "XLR",
+        "reasons" : [
+          "Keine Widersprüche im Stammbaum."
+        ],
+        "verdict" : "passt"
+      },
+      {
+        "mode" : "MT",
+        "reasons" : [
+          "II-1 ist betroffen, die Mutter I-2 nicht (nur bei geringer Heteroplasmie der Mutter).",
+          "III-1 ist betroffen, die Mutter II-2 nicht (nur bei geringer Heteroplasmie der Mutter)."
+        ],
+        "verdict" : "unwahrscheinlich"
+      }
+    ],
+    "couples" : [
+      {
+        "children" : [
+          "II-1",
+          "II-2",
+          "II-4"
+        ],
+        "left" : "I-1",
+        "right" : "I-2"
+      },
+      {
+        "children" : [
+          "III-1",
+          "III-2",
+          "III-3"
+        ],
+        "left" : "II-3",
+        "right" : "II-2"
+      }
+    ],
+    "id" : "example.pedigree.xlr",
+    "layout" : {
+      "I-1" : [
+        0,
+        1
+      ],
+      "I-2" : [
+        0,
+        2
+      ],
+      "II-1" : [
+        1,
+        0
+      ],
+      "II-2" : [
+        1,
+        1
+      ],
+      "II-3" : [
+        1,
+        2
+      ],
+      "II-4" : [
+        1,
+        3
+      ],
+      "III-1" : [
+        2,
+        0.5
+      ],
+      "III-2" : [
+        2,
+        1.5
+      ],
+      "III-3" : [
+        2,
+        2.5
+      ]
+    },
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Passt: Autosomal-rezessiv, X-chromosomal-rezessiv.\nDargestellt: X-chromosomal-rezessiv.",
+      "front" : "Welcher Erbgang passt zu diesem Stammbaum? Begründe."
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "pedigree",
+        "pedigree" : {
+          "claimedMode" : "XLR",
+          "partners" : [
+
+          ],
+          "people" : [
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "id" : "I-1",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : true,
+              "deceased" : false,
+              "id" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-1",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : true,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-2",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "id" : "II-3",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-4",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-3",
+              "id" : "III-1",
+              "mother" : "II-2",
+              "proband" : true,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-3",
+              "id" : "III-2",
+              "mother" : "II-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "II-3",
+              "id" : "III-3",
+              "mother" : "II-2",
+              "proband" : false,
+              "sex" : "male"
+            }
+          ]
+        }
+      },
+      "keyPoints" : [
+        "Söhne einer Anlageträgerin: 50 % betroffen; Töchter: 50 % Anlageträgerinnen",
+        "Alle Töchter eines betroffenen Mannes sind Anlageträgerinnen, alle Söhne gesund",
+        "Isolierter Fall: Mutter ist nur mit einer Wahrscheinlichkeit Anlageträgerin (Bayes, Neumutationsrate)"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Fast nur Männer betroffen, Weitergabe über gesunde Anlageträgerinnen, keine Vater-Sohn-Weitergabe.",
+      "title" : "X-chromosomal-rezessiver Erbgang",
+      "version" : 1
+    }
+  },
+  {
+    "assessments" : [
+      {
+        "mode" : "AD",
+        "reasons" : [
+          "II-1 ist betroffen, beide Eltern nicht (nur mit Neumutation oder reduzierter Penetranz).",
+          "II-3 ist betroffen, beide Eltern nicht (nur mit Neumutation oder reduzierter Penetranz)."
+        ],
+        "verdict" : "unwahrscheinlich"
+      },
+      {
+        "mode" : "AR",
+        "reasons" : [
+          "Keine Widersprüche im Stammbaum."
+        ],
+        "verdict" : "passt"
+      },
+      {
+        "mode" : "XLD",
+        "reasons" : [
+          "II-1 ist betroffen, beide Eltern nicht (nur mit Neumutation).",
+          "II-3 ist betroffen, beide Eltern nicht (nur mit Neumutation)."
+        ],
+        "verdict" : "unwahrscheinlich"
+      },
+      {
+        "mode" : "XLR",
+        "reasons" : [
+          "Tochter II-1 ist betroffen, ihr Vater I-1 nicht."
+        ],
+        "verdict" : "ausgeschlossen"
+      },
+      {
+        "mode" : "MT",
+        "reasons" : [
+          "II-1 ist betroffen, die Mutter I-2 nicht (nur bei geringer Heteroplasmie der Mutter).",
+          "II-3 ist betroffen, die Mutter I-2 nicht (nur bei geringer Heteroplasmie der Mutter)."
+        ],
+        "verdict" : "unwahrscheinlich"
+      }
+    ],
+    "couples" : [
+      {
+        "children" : [
+          "II-1",
+          "II-2",
+          "II-3",
+          "II-4"
+        ],
+        "left" : "I-1",
+        "right" : "I-2"
+      }
+    ],
+    "id" : "example.pedigree.ar",
+    "layout" : {
+      "I-1" : [
+        0,
+        1
+      ],
+      "I-2" : [
+        0,
+        2
+      ],
+      "II-1" : [
+        1,
+        0
+      ],
+      "II-2" : [
+        1,
+        1
+      ],
+      "II-3" : [
+        1,
+        2
+      ],
+      "II-4" : [
+        1,
+        3
+      ]
+    },
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Passt: Autosomal-rezessiv.\nAusgeschlossen: X-chromosomal-rezessiv.\nDargestellt: Autosomal-rezessiv.",
+      "front" : "Welcher Erbgang passt zu diesem Stammbaum? Begründe."
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "pedigree",
+        "pedigree" : {
+          "claimedMode" : "AR",
+          "partners" : [
+
+          ],
+          "people" : [
+            {
+              "affected" : false,
+              "carrier" : true,
+              "deceased" : false,
+              "id" : "I-1",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : true,
+              "deceased" : false,
+              "id" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-1",
+              "mother" : "I-2",
+              "proband" : true,
+              "sex" : "female"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-2",
+              "label" : "2/3 Anlageträger",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : true,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-3",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "male"
+            },
+            {
+              "affected" : false,
+              "carrier" : false,
+              "deceased" : false,
+              "father" : "I-1",
+              "id" : "II-4",
+              "label" : "2/3 Anlageträgerin",
+              "mother" : "I-2",
+              "proband" : false,
+              "sex" : "female"
+            }
+          ]
+        }
+      },
+      "keyPoints" : [
+        "Wiederholungsrisiko für weitere Kinder: 25 %",
+        "Gesunde Geschwister Betroffener sind mit 2/3 Anlageträger",
+        "Risiko für Kinder eines gesunden Geschwisters: 2/3 × Trägerfrequenz × 1/4"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Gesunde Eltern (Anlageträger), Betroffene meist nur in einer Geschwisterschaft, Blutsverwandtschaft erhöht das Risiko.",
+      "title" : "Autosomal-rezessiver Erbgang",
+      "version" : 1
+    }
+  },
+  {
+    "id" : "example.bayes.xlr-carrier",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "A posteriori „Anlageträgerin“: 1/5 (20 %)\nRisiko, dass ein weiterer Sohn betroffen ist: 1/10 (10 %)",
+      "front" : "Schwester eines betroffenen Mannes (Mutter obligate Anlageträgerin) mit zwei gesunden Söhnen\nWie hoch ist die A-posteriori-Wahrscheinlichkeit?"
+    },
+    "result" : {
+      "combined" : [
+        "1/4",
+        "1"
+      ],
+      "followUp" : "1/10",
+      "joint" : [
+        "1/8",
+        "1/2"
+      ],
+      "percent" : [
+        "20 %",
+        "80 %"
+      ],
+      "posterior" : [
+        "1/5",
+        "4/5"
+      ]
+    },
+    "spec" : {
+      "content" : {
+        "bayes" : {
+          "followUp" : {
+            "factors" : [
+              "1/2",
+              "0"
+            ],
+            "label" : "Risiko, dass ein weiterer Sohn betroffen ist"
+          },
+          "hypotheses" : [
+            {
+              "label" : "Anlageträgerin",
+              "prior" : "1/2"
+            },
+            {
+              "label" : "keine Anlageträgerin",
+              "prior" : "1/2"
+            }
+          ],
+          "observations" : [
+            {
+              "label" : "1. Sohn gesund",
+              "likelihoods" : [
+                "1/2",
+                "1"
+              ]
+            },
+            {
+              "label" : "2. Sohn gesund",
+              "likelihoods" : [
+                "1/2",
+                "1"
+              ]
+            }
+          ],
+          "question" : "Schwester eines betroffenen Mannes (Mutter obligate Anlageträgerin) mit zwei gesunden Söhnen"
+        },
+        "kind" : "bayes"
+      },
+      "keyPoints" : [
+        "A priori 1/2, nach zwei gesunden Söhnen 1/5",
+        "Gesunde Söhne senken das Risiko, gesunde Töchter nicht",
+        "Folgerisiko für einen weiteren Sohn: 1/5 × 1/2 = 1/10"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Die Mutter eines betroffenen Bruders hat zwei gesunde Söhne. Wie wahrscheinlich ist ihre Schwester Anlageträgerin?",
+      "title" : "Bayes: Anlageträgerin bei X-rezessiv?",
+      "version" : 1
+    }
+  },
+  {
+    "grid" : [
+      [
+        {
+          "genotype" : "XAXA",
+          "phenotype" : "unaffected",
+          "sex" : "female"
+        },
+        {
+          "genotype" : "XAY",
+          "phenotype" : "unaffected",
+          "sex" : "male"
+        }
+      ],
+      [
+        {
+          "genotype" : "XaXA",
+          "phenotype" : "carrier",
+          "sex" : "female"
+        },
+        {
+          "genotype" : "XaY",
+          "phenotype" : "affected",
+          "sex" : "male"
+        }
+      ]
+    ],
+    "id" : "example.punnett.xlr",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Söhne: 1/2 betroffen, 1/2 gesund\nTöchter: 1/2 Anlageträger, 1/2 gesund",
+      "front" : "Kreuzung XAXa × XAY (X-chromosomal-rezessiv): Welche Anteile erwartest du?"
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "punnett",
+        "punnett" : {
+          "father" : [
+            "XA",
+            "Y"
+          ],
+          "mode" : "XLR",
+          "mother" : [
+            "XA",
+            "Xa"
+          ],
+          "mutantAllele" : "Xa"
+        }
+      },
+      "keyPoints" : [
+
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "X-chromosomal-rezessiv: die Hälfte der Söhne betroffen, die Hälfte der Töchter Anlageträgerinnen.",
+      "title" : "Kreuzung: Anlageträgerin × gesunder Mann",
+      "version" : 1
+    }
+  },
+  {
+    "grid" : [
+      [
+        {
+          "genotype" : "AA",
+          "phenotype" : "unaffected",
+          "sex" : "unknown"
+        },
+        {
+          "genotype" : "Aa",
+          "phenotype" : "carrier",
+          "sex" : "unknown"
+        }
+      ],
+      [
+        {
+          "genotype" : "aA",
+          "phenotype" : "carrier",
+          "sex" : "unknown"
+        },
+        {
+          "genotype" : "aa",
+          "phenotype" : "affected",
+          "sex" : "unknown"
+        }
+      ]
+    ],
+    "id" : "example.punnett.ar",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Kinder: 1/4 betroffen, 1/2 Anlageträger, 1/4 gesund",
+      "front" : "Kreuzung Aa × Aa (Autosomal-rezessiv): Welche Anteile erwartest du?"
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "punnett",
+        "punnett" : {
+          "father" : [
+            "A",
+            "a"
+          ],
+          "mode" : "AR",
+          "mother" : [
+            "A",
+            "a"
+          ],
+          "mutantAllele" : "a"
+        }
+      },
+      "keyPoints" : [
+
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Autosomal-rezessiv: 1/4 betroffen, 1/2 Anlageträger, 1/4 gesund ohne Anlage.",
+      "title" : "Kreuzung: zwei Anlageträger",
+      "version" : 1
+    }
+  },
+  {
+    "id" : "example.repeats.htt",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "0–26: normal\n27–35: Grauzone\n36–39: reduzierte Penetranz\n≥ 40: volle Penetranz",
+      "front" : "HTT (CAG): Welche Repeat-Bereiche gibt es?"
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "repeatRanges",
+        "repeatRanges" : {
+          "disease" : "Chorea Huntington",
+          "gene" : "HTT",
+          "markers" : [
+
+          ],
+          "ranges" : [
+            {
+              "category" : "normal",
+              "max" : 26,
+              "min" : 0
+            },
+            {
+              "category" : "intermediate",
+              "max" : 35,
+              "min" : 27,
+              "note" : "nicht erkrankt, Expansion bei Kindern möglich"
+            },
+            {
+              "category" : "reducedPenetrance",
+              "max" : 39,
+              "min" : 36
+            },
+            {
+              "category" : "fullPenetrance",
+              "min" : 40
+            }
+          ],
+          "repeatUnit" : "CAG"
+        }
+      },
+      "keyPoints" : [
+        "Prädiktive Testung nur nach Beratung und Bedenkzeit (GenDG)",
+        "Juvenile Form meist > 60 Repeats, oft väterlich vererbt"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Je länger der Repeat, desto früher der Beginn. Instabil vor allem bei väterlicher Weitergabe (Antizipation).",
+      "title" : "Chorea Huntington: CAG-Repeats",
+      "version" : 1
+    }
+  },
+  {
+    "id" : "example.repeats.fmr1",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "0–44: normal\n45–54: Grauzone\n55–200: Prämutation\n≥ 201: Vollmutation",
+      "front" : "FMR1 (CGG): Welche Repeat-Bereiche gibt es?"
+    },
+    "spec" : {
+      "content" : {
+        "kind" : "repeatRanges",
+        "repeatRanges" : {
+          "disease" : "Fragiles-X-Syndrom",
+          "gene" : "FMR1",
+          "markers" : [
+
+          ],
+          "ranges" : [
+            {
+              "category" : "normal",
+              "max" : 44,
+              "min" : 0
+            },
+            {
+              "category" : "intermediate",
+              "max" : 54,
+              "min" : 45
+            },
+            {
+              "category" : "premutation",
+              "max" : 200,
+              "min" : 55,
+              "note" : "FXTAS, FXPOI"
+            },
+            {
+              "category" : "fullMutation",
+              "min" : 201
+            }
+          ],
+          "repeatUnit" : "CGG"
+        }
+      },
+      "keyPoints" : [
+        "Expansionsrisiko steigt mit der Prämutationslänge",
+        "AGG-Unterbrechungen stabilisieren",
+        "Prämutation: FXPOI bei Frauen, FXTAS vor allem bei Männern"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Prämutationen expandieren bei Weitergabe durch die Mutter zur Vollmutation; Vollmutation führt zur Methylierung und Abschaltung.",
+      "title" : "Fragiles-X: CGG-Repeats in FMR1",
+      "version" : 1
+    }
+  },
+  {
+    "id" : "example.comparison.pws-as",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Fehlende Expression: väterliche Allele (u. a. SNRPN, SNORD116) | mütterliches UBE3A\nDeletion: väterlich, ca. 70 % | mütterlich, ca. 70 %\nUniparentale Disomie: mütterliche UPD 15, ca. 25 % | väterliche UPD 15, selten\nImprintingdefekt: selten | selten\nPunktmutation: — | UBE3A, ca. 10 %\nErster Test: Methylierungsanalyse | Methylierungsanalyse",
+      "front" : "Vergleiche: Prader-Willi-Syndrom vs. Angelman-Syndrom"
+    },
+    "spec" : {
+      "content" : {
+        "comparison" : {
+          "columns" : [
+            "Prader-Willi-Syndrom",
+            "Angelman-Syndrom"
+          ],
+          "rows" : [
+            {
+              "cells" : [
+                "väterliche Allele (u. a. SNRPN, SNORD116)",
+                "mütterliches UBE3A"
+              ],
+              "label" : "Fehlende Expression"
+            },
+            {
+              "cells" : [
+                "väterlich, ca. 70 %",
+                "mütterlich, ca. 70 %"
+              ],
+              "label" : "Deletion"
+            },
+            {
+              "cells" : [
+                "mütterliche UPD 15, ca. 25 %",
+                "väterliche UPD 15, selten"
+              ],
+              "label" : "Uniparentale Disomie"
+            },
+            {
+              "cells" : [
+                "selten",
+                "selten"
+              ],
+              "label" : "Imprintingdefekt"
+            },
+            {
+              "cells" : [
+                "—",
+                "UBE3A, ca. 10 %"
+              ],
+              "label" : "Punktmutation"
+            },
+            {
+              "cells" : [
+                "Methylierungsanalyse",
+                "Methylierungsanalyse"
+              ],
+              "label" : "Erster Test"
+            }
+          ]
+        },
+        "kind" : "comparison"
+      },
+      "keyPoints" : [
+        "Methylierungstest erkennt Deletion, UPD und Imprintingdefekt, nicht aber UBE3A-Mutationen"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Gleiche Region 15q11–q13, aber unterschiedlich geprägte Gene: entscheidend ist, welches Elternteil fehlt.",
+      "title" : "Prader-Willi vs. Angelman",
+      "version" : 1
+    }
+  },
+  {
+    "id" : "example.flow.diagnostics",
+    "levels" : [
+      [
+        "start"
+      ],
+      [
+        "klinik"
+      ],
+      [
+        "verdacht"
+      ],
+      [
+        "gezielt",
+        "breit"
+      ],
+      [
+        "befund"
+      ]
+    ],
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Grobes Schema; im Detail richtet es sich nach Klinik und Leitlinie.",
+      "front" : "Stufendiagnostik bei Entwicklungsverzögerung: Was sind die Kernpunkte?"
+    },
+    "spec" : {
+      "content" : {
+        "flowchart" : {
+          "edges" : [
+            {
+              "from" : "start",
+              "to" : "klinik"
+            },
+            {
+              "from" : "klinik",
+              "to" : "verdacht"
+            },
+            {
+              "from" : "verdacht",
+              "label" : "ja",
+              "to" : "gezielt"
+            },
+            {
+              "from" : "verdacht",
+              "label" : "nein",
+              "to" : "breit"
+            },
+            {
+              "from" : "gezielt",
+              "to" : "befund"
+            },
+            {
+              "from" : "breit",
+              "to" : "befund"
+            }
+          ],
+          "nodes" : [
+            {
+              "id" : "start",
+              "style" : "start",
+              "text" : "Entwicklungsverzögerung"
+            },
+            {
+              "id" : "klinik",
+              "style" : "step",
+              "text" : "Anamnese, Stammbaum, Untersuchung"
+            },
+            {
+              "id" : "verdacht",
+              "style" : "decision",
+              "text" : "Konkreter Verdacht?"
+            },
+            {
+              "id" : "gezielt",
+              "style" : "step",
+              "text" : "Gezielter Test (z. B. Methylierung, FMR1)"
+            },
+            {
+              "id" : "breit",
+              "style" : "step",
+              "text" : "Chromosomale Microarray-Analyse / Exom"
+            },
+            {
+              "id" : "befund",
+              "style" : "result",
+              "text" : "Befund, Beratung, Familie"
+            }
+          ]
+        },
+        "kind" : "flowchart"
+      },
+      "keyPoints" : [
+
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Grobes Schema; im Detail richtet es sich nach Klinik und Leitlinie.",
+      "title" : "Stufendiagnostik bei Entwicklungsverzögerung",
+      "version" : 1
+    }
+  },
+  {
+    "id" : "example.imprinting.pws-as",
+    "outcomes" : [
+      {
+        "active" : {
+          "MAGEL2" : 1,
+          "SNORD116" : 1,
+          "SNRPN" : 1,
+          "UBE3A" : 1
+        },
+        "label" : "Normal",
+        "methylation" : "beide Muster (normal)",
+        "phenotype" : "unauffällig",
+        "risk" : "–"
+      },
+      {
+        "active" : {
+          "MAGEL2" : 0,
+          "SNORD116" : 0,
+          "SNRPN" : 0,
+          "UBE3A" : 1
+        },
+        "label" : "Deletion auf dem väterlichen Chromosom",
+        "methylation" : "nur mütterliches Muster – auffällig",
+        "phenotype" : "Prader-Willi-Syndrom",
+        "risk" : "gering (meist neu entstanden); höher bei elterlicher Translokation"
+      },
+      {
+        "active" : {
+          "MAGEL2" : 0,
+          "SNORD116" : 0,
+          "SNRPN" : 0,
+          "UBE3A" : 2
+        },
+        "label" : "Mütterliche UPD",
+        "methylation" : "nur mütterliches Muster – auffällig",
+        "phenotype" : "Prader-Willi-Syndrom",
+        "risk" : "gering (< 1 %); bei Robertson-Translokation eines Elternteils erhöht"
+      },
+      {
+        "active" : {
+          "MAGEL2" : 0,
+          "SNORD116" : 0,
+          "SNRPN" : 0,
+          "UBE3A" : 2
+        },
+        "label" : "Imprintingdefekt: beide mit mütterlichem Muster",
+        "methylation" : "nur mütterliches Muster – auffällig",
+        "phenotype" : "Prader-Willi-Syndrom",
+        "risk" : "bis 50 % bei Deletion des Imprintingzentrums, sonst gering"
+      },
+      {
+        "active" : {
+          "MAGEL2" : 1,
+          "SNORD116" : 1,
+          "SNRPN" : 1,
+          "UBE3A" : 0
+        },
+        "label" : "Deletion auf dem mütterlichen Chromosom",
+        "methylation" : "nur väterliches Muster – auffällig",
+        "phenotype" : "Angelman-Syndrom",
+        "risk" : "gering (meist neu entstanden); höher bei elterlicher Translokation"
+      },
+      {
+        "active" : {
+          "MAGEL2" : 2,
+          "SNORD116" : 2,
+          "SNRPN" : 2,
+          "UBE3A" : 0
+        },
+        "label" : "Väterliche UPD",
+        "methylation" : "nur väterliches Muster – auffällig",
+        "phenotype" : "Angelman-Syndrom",
+        "risk" : "gering (< 1 %); bei Robertson-Translokation eines Elternteils erhöht"
+      },
+      {
+        "active" : {
+          "MAGEL2" : 1,
+          "SNORD116" : 1,
+          "SNRPN" : 1,
+          "UBE3A" : 0
+        },
+        "label" : "Mutation in UBE3A",
+        "methylation" : "beide Muster (normal)",
+        "phenotype" : "Angelman-Syndrom",
+        "risk" : "bis 50 %, wenn die Mutter Anlageträgerin ist"
+      }
+    ],
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Normal: unauffällig; Methylierung: beide Muster (normal)\nDeletion auf dem väterlichen Chromosom: Prader-Willi-Syndrom; Methylierung: nur mütterliches Muster – auffällig\nMütterliche UPD: Prader-Willi-Syndrom; Methylierung: nur mütterliches Muster – auffällig\nImprintingdefekt: beide mit mütterlichem Muster: Prader-Willi-Syndrom; Methylierung: nur mütterliches Muster – auffällig\nDeletion auf dem mütterlichen Chromosom: Angelman-Syndrom; Methylierung: nur väterliches Muster – auffällig\nVäterliche UPD: Angelman-Syndrom; Methylierung: nur väterliches Muster – auffällig\nMutation in UBE3A: Angelman-Syndrom; Methylierung: beide Muster (normal)",
+      "front" : "15q11–q13: Was folgt aus den einzelnen Mechanismen?"
+    },
+    "spec" : {
+      "content" : {
+        "imprinting" : {
+          "genes" : [
+            {
+              "expressedFrom" : "paternal",
+              "name" : "SNRPN"
+            },
+            {
+              "expressedFrom" : "paternal",
+              "name" : "SNORD116"
+            },
+            {
+              "expressedFrom" : "paternal",
+              "name" : "MAGEL2"
+            },
+            {
+              "expressedFrom" : "maternal",
+              "name" : "UBE3A"
+            }
+          ],
+          "lossOfMaternal" : "Angelman-Syndrom",
+          "lossOfPaternal" : "Prader-Willi-Syndrom",
+          "mechanisms" : [
+            {
+              "type" : "normal"
+            },
+            {
+              "parent" : "paternal",
+              "type" : "deletion"
+            },
+            {
+              "parent" : "maternal",
+              "type" : "upd"
+            },
+            {
+              "parent" : "maternal",
+              "type" : "imprintingDefect"
+            },
+            {
+              "parent" : "maternal",
+              "type" : "deletion"
+            },
+            {
+              "parent" : "paternal",
+              "type" : "upd"
+            },
+            {
+              "gene" : "UBE3A",
+              "type" : "pointMutation"
+            }
+          ],
+          "region" : "15q11–q13"
+        },
+        "kind" : "imprinting"
+      },
+      "keyPoints" : [
+        "Methylierungsanalyse erfasst Deletion, UPD und Imprintingdefekt, nicht UBE3A-Mutationen",
+        "Zur Klärung des Mechanismus: Deletionsnachweis, Mikrosatelliten (UPD), Imprintingzentrum",
+        "Wiederholungsrisiko hängt vom Mechanismus ab"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Welche Gene in der Region aktiv sind, hängt davon ab, von welchem Elternteil das Chromosom stammt. Fällt die väterliche Expression aus, entsteht PWS, fällt mütterliches UBE3A aus, AS.",
+      "title" : "Imprinting 15q11–q13: PWS und AS",
+      "version" : 1
+    }
+  },
+  {
+    "derivatives" : [
+
+    ],
+    "id" : "example.ideogram.15q",
+    "karyotype" : null,
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "PWS/AS-Region: 15q11.2–q13",
+      "front" : "Welche Regionen sind markiert, und was bedeuten sie?"
+    },
+    "spans" : [
+      [
+        20500000,
+        33400000
+      ]
+    ],
+    "spec" : {
+      "content" : {
+        "ideogram" : {
+          "chromosomes" : [
+            "15"
+          ],
+          "regions" : [
+            {
+              "chromosome" : "15",
+              "from" : "q11.2",
+              "kind" : "imprinted",
+              "label" : "PWS/AS-Region",
+              "to" : "q13"
+            }
+          ]
+        },
+        "kind" : "ideogram"
+      },
+      "keyPoints" : [
+        "Deletion meist zwischen wiederholten Abschnitten (segmentale Duplikationen)",
+        "Größe ca. 5–6 Mb, im Array sichtbar"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Die geprägte Region liegt proximal auf dem langen Arm, typische Deletionen umfassen 15q11.2–q13.",
+      "title" : "Chromosom 15: PWS/AS-Region",
+      "version" : 1
+    }
+  },
+  {
+    "derivatives" : [
+      {
+        "centromereOffset" : 34709983,
+        "name" : "der(14;21)(q10;q10)",
+        "pieces" : [
+          {
+            "chromosome" : "21",
+            "end" : 46709983,
+            "reversed" : true,
+            "start" : 12000000
+          },
+          {
+            "chromosome" : "14",
+            "end" : 107043718,
+            "reversed" : false,
+            "start" : 17200000
+          }
+        ]
+      }
+    ],
+    "id" : "example.ideogram.rob1421",
+    "karyotype" : "45,XX,der(14;21)(q10;q10)",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "45,XX,der(14;21)(q10;q10)\nDerivate: der(14;21)(q10;q10)",
+      "front" : "Welche Karyotypformel hat der balancierte Träger, und welche Derivate entstehen?"
+    },
+    "spans" : [
+
+    ],
+    "spec" : {
+      "content" : {
+        "ideogram" : {
+          "chromosomes" : [
+            "14",
+            "21"
+          ],
+          "regions" : [
+
+          ],
+          "sex" : "XX",
+          "translocation" : {
+            "breakpointA" : "q10",
+            "breakpointB" : "q10",
+            "chromosomeA" : "14",
+            "chromosomeB" : "21",
+            "kind" : "robertsonian"
+          }
+        },
+        "kind" : "ideogram"
+      },
+      "keyPoints" : [
+        "Erhöhtes Risiko für Translokationstrisomie 21 bei Kindern",
+        "Empirisch höher bei mütterlicher Trägerschaft als bei väterlicher",
+        "Auch Risiko für UPD 14 bzw. UPD 15 bei rob(13;15) usw."
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Zwei akrozentrische Chromosomen verschmelzen an den Zentromeren; die kurzen Arme gehen ohne Folgen verloren. Träger haben 45 Chromosomen.",
+      "title" : "Robertson-Translokation 14;21",
+      "version" : 1
+    }
+  },
+  {
+    "derivatives" : [
+      {
+        "centromereOffset" : 53400000,
+        "name" : "der(11)",
+        "pieces" : [
+          {
+            "chromosome" : "11",
+            "end" : 110600000,
+            "reversed" : false,
+            "start" : 0
+          },
+          {
+            "chromosome" : "22",
+            "end" : 50818468,
+            "reversed" : false,
+            "start" : 17400000
+          }
+        ]
+      },
+      {
+        "centromereOffset" : 15000000,
+        "name" : "der(22)",
+        "pieces" : [
+          {
+            "chromosome" : "22",
+            "end" : 17400000,
+            "reversed" : false,
+            "start" : 0
+          },
+          {
+            "chromosome" : "11",
+            "end" : 135086622,
+            "reversed" : false,
+            "start" : 110600000
+          }
+        ]
+      }
+    ],
+    "id" : "example.ideogram.t1122",
+    "karyotype" : "46,XX,t(11;22)(q23;q11.2)",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "46,XX,t(11;22)(q23;q11.2)\nDerivate: der(11), der(22)",
+      "front" : "Welche Karyotypformel hat der balancierte Träger, und welche Derivate entstehen?"
+    },
+    "spans" : [
+
+    ],
+    "spec" : {
+      "content" : {
+        "ideogram" : {
+          "chromosomes" : [
+            "11",
+            "22"
+          ],
+          "regions" : [
+
+          ],
+          "sex" : "XX",
+          "translocation" : {
+            "breakpointA" : "q23",
+            "breakpointB" : "q11.2",
+            "chromosomeA" : "11",
+            "chromosomeB" : "22",
+            "kind" : "reciprocal"
+          }
+        },
+        "kind" : "ideogram"
+      },
+      "keyPoints" : [
+        "Emanuel-Syndrom: zusätzliches der(22)",
+        "Segregation im Quadrivalent: alternierend, adjazent 1/2, 3:1"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Die häufigste wiederkehrende reziproke Translokation. Balancierte Träger sind gesund; durch 3:1-Fehlverteilung kann das Emanuel-Syndrom entstehen.",
+      "title" : "Reziproke Translokation t(11;22)",
+      "version" : 1
+    }
+  },
+  {
+    "acmg" : {
+      "conflicting" : false,
+      "points" : 10,
+      "pointsCategory" : "Pathogen",
+      "richards" : "Pathogen",
+      "rule" : "PVS + (≥1 PS oder ≥2 PM oder PM+PP oder ≥2 PP)"
+    },
+    "id" : "example.acmg.frameshift",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Pathogen (Klasse 5), Regel: PVS + (≥1 PS oder ≥2 PM oder PM+PP oder ≥2 PP). Punkte: 10 → Pathogen",
+      "front" : "Gen X c.1234del p.(Leu412Cysfs*8) mit PVS1, PM2_Supporting, PP4: Welche Klasse?"
+    },
+    "spec" : {
+      "content" : {
+        "acmg" : {
+          "criteria" : [
+            "PVS1",
+            "PM2_Supporting",
+            "PP4"
+          ],
+          "variant" : "Gen X c.1234del p.(Leu412Cysfs*8)"
+        },
+        "kind" : "acmg"
+      },
+      "keyPoints" : [
+        "PVS1 nur, wenn Funktionsverlust der bekannte Mechanismus ist (und NMD zu erwarten)",
+        "PM2 laut ClinGen nur noch unterstützend"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Erfundenes Beispiel: Leserasterverschiebung in einem Gen, bei dem Funktionsverlust die Erkrankung verursacht, in Datenbanken nicht gefunden, sehr typischer Phänotyp.",
+      "title" : "ACMG: Frameshift-Variante",
+      "version" : 1
+    }
+  },
+  {
+    "acmg" : {
+      "conflicting" : false,
+      "points" : 9,
+      "pointsCategory" : "Wahrscheinlich pathogen",
+      "richards" : "Unklare Signifikanz (VUS)",
+      "rule" : "keine Kombinationsregel erfüllt"
+    },
+    "id" : "example.acmg.borderline",
+    "problems" : [
+
+    ],
+    "quiz" : {
+      "back" : "Unklare Signifikanz (VUS) (Klasse 3), Regel: keine Kombinationsregel erfüllt. Punkte: 9 → Wahrscheinlich pathogen",
+      "front" : "Gen Y c.567+1G>A mit PVS1, PM2_Supporting: Welche Klasse?"
+    },
+    "spec" : {
+      "content" : {
+        "acmg" : {
+          "criteria" : [
+            "PVS1",
+            "PM2_Supporting"
+          ],
+          "variant" : "Gen Y c.567+1G>A"
+        },
+        "kind" : "acmg"
+      },
+      "keyPoints" : [
+        "Punktesystem (Tavtigian 2020) löst Lücken der Kombinationsregeln",
+        "Im Befund begründen, welches System verwendet wurde"
+      ],
+      "source" : {
+        "kind" : "example"
+      },
+      "summary" : "Erfundenes Beispiel: PVS1 und PM2 (unterstützend). Nach den Kombinationsregeln von 2015 VUS, nach dem Punktesystem wahrscheinlich pathogen.",
+      "title" : "ACMG: Grenzfall Regeln vs. Punkte",
+      "version" : 1
+    }
+  }
+]

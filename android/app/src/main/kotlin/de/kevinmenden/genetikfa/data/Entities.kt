@@ -1,0 +1,94 @@
+package de.kevinmenden.genetikfa.data
+
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+/*
+ * Datenbank der App. OBERSTE REGEL: Lernstand darf nie verloren gehen.
+ * Jede Änderung hier (neue Spalte, neue Tabelle) braucht eine neue Datenbankversion,
+ * eine Migration in AppDatabase und einen Test in MigrationTest. Siehe CLAUDE.md.
+ * Kennungen sind UUID-Texte in Großbuchstaben (wie in der iOS-App und im Exportformat).
+ */
+
+@Entity(tableName = "books", indices = [Index("epubIdentifier")])
+data class BookEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val author: String?,
+    /** dc:identifier aus dem EPUB */
+    val epubIdentifier: String?,
+    /** Ordnername unter files/books */
+    val folderName: String,
+    /** JSON von EPUBPackage */
+    val packageJson: String,
+    val addedAt: Long,
+    val lastOpenedAt: Long?,
+    val lastHref: String?,
+    val lastProgression: Double,
+)
+
+@Entity(tableName = "highlights", indices = [Index("bookId")])
+data class HighlightEntity(
+    @PrimaryKey val id: String,
+    val bookId: String,
+    val href: String,
+    val quote: String,
+    val prefix: String,
+    val suffix: String,
+    val progression: Double,
+    val chapterTitle: String,
+    /** yellow, green, blue, pink */
+    val color: String,
+    val noteText: String,
+    /** Handschrift als plattformneutrale Striche (JSON), siehe #15 */
+    val strokesJson: String?,
+    /** PencilKit-Zeichnung aus einem iOS-Export (Base64), wird nur aufbewahrt */
+    val iosDrawing: String?,
+    val createdAt: Long,
+    val modifiedAt: Long,
+)
+
+@Entity(tableName = "cards", indices = [Index("due"), Index("highlightId"), Index("visualId")])
+data class CardEntity(
+    @PrimaryKey val id: String,
+    val bookId: String?,
+    val highlightId: String?,
+    val visualId: String?,
+    val front: String,
+    val back: String,
+    /** CardPhase.value */
+    val phase: Int,
+    val stability: Double,
+    val difficulty: Double,
+    val due: Long,
+    val lastReview: Long?,
+    val reps: Int,
+    val lapses: Int,
+    val createdAt: Long,
+    val modifiedAt: Long,
+)
+
+@Entity(tableName = "reviews", indices = [Index("cardId"), Index("reviewedAt")])
+data class ReviewEntity(
+    @PrimaryKey val id: String,
+    val cardId: String,
+    /** Rating.value (1–4) */
+    val rating: Int,
+    val reviewedAt: Long,
+)
+
+@Entity(tableName = "visuals", indices = [Index("highlightId")])
+data class VisualEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    /** VisualSpec als JSON-Text, unverändert gespeichert (auch für unbekannte Bausteine) */
+    val specJson: String,
+    val bookId: String?,
+    val highlightId: String?,
+    val exampleId: String?,
+    val noteText: String,
+    val favorite: Boolean,
+    val createdAt: Long,
+    val modifiedAt: Long,
+)
