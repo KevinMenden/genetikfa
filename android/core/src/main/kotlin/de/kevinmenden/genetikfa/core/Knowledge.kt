@@ -183,8 +183,10 @@ class Knowledge(
             "Stütze dich darauf. Wenn dein eigenes Wissen davon abweicht, folge dem Referenzwissen und erwähne die Abweichung in summary. " +
             "Nenne Zahlen und Grenzwerte nur, wenn sie im Referenzwissen stehen oder sehr gut belegt sind."
 
-        private val NON_WORD = Pattern.compile("[^\\w*]+", Pattern.UNICODE_CHARACTER_CLASS)
-        private val GENE_TOKEN = Pattern.compile("\\b[A-Z][A-Z0-9]{2,9}\\b", Pattern.UNICODE_CHARACTER_CLASS).toRegex()
+        // Wie Pythons Unicode-\w, ohne UNICODE_CHARACTER_CLASS (gibt es unter Android nicht)
+        private const val WORD = "\\p{L}\\p{N}_"
+        private val NON_WORD = Pattern.compile("[^$WORD*]+")
+        private val GENE_TOKEN = Regex("(?<![$WORD])[A-Z][A-Z0-9]{2,9}(?![$WORD])")
 
         /** Wie `norm` in Python: Kleinbuchstaben, ß → ss, Satzzeichen zu Leerzeichen, mit Leerzeichen am Rand */
         fun norm(s: String): String {
