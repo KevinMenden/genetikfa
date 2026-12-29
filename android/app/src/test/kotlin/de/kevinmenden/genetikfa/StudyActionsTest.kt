@@ -1,0 +1,125 @@
+package de.kevinmenden.genetikfa
+
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import de.kevinmenden.genetikfa.core.CardPhase
+import de.kevinmenden.genetikfa.core.Ink
+import de.kevinmenden.genetikfa.core.InkStroke
+import de.kevinmenden.genetikfa.core.Rating
+import de.kevinmenden.genetikfa.core.StudyExport
+import de.kevinmenden.genetikfa.core.TextAnchor
+import de.kevinmenden.genetikfa.data.AppDatabase
+import de.kevinmenden.genetikfa.data.BookStore
+import de.kevinmenden.genetikfa.data.CardEntity
+import de.kevinmenden.genetikfa.data.ReviewQueue
+import de.kevinmenden.genetikfa.data.StudyActions
+import de.kevinmenden.genetikfa.data.StudyRepository
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.time.Instant
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [35], application = android.app.Application::class) // ohne Startarbeit der App
+class StudyActionsTest {
+    private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+    private lateinit var db: AppDatabase
+    private lateinit var actions: StudyActions
+    private lateinit var bookId: String
+
+    @Before fun setUp() = runTest {
+        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
+        actions = StudyActions(db)
+        bookId = BookStore(context, db).ensureDemoBook().id
+    }
+
+    @After fun tearDown() = db.close()
+
+    private val anchor = TextAnchor("OEBPS/kap1.xhtml", "Wiederholungsrisiko von 50 Prozent", "ein ", " für", 0.3)
+
+    @Test fun highlightLifecycleKeepsCards() = runTest {
+        val t0 = Instant.parse("2027-01-10T10:00:00Z")
+        val h = actions.createHighlight(bookId, anchor, "1.1 Autosomal-dominanter Erbgang", "yellow", t0)
+        actions.setNote(h.id, "Merksatz")
+        actions.setColor(h.id, "green")
+        val ink = Ink(strokes = listOf(InkStroke.of(InkStroke.PEN, "#000000", 0.004f, listOf(0.1f, 0.1f, 0.5f, 0.2f, 0.2f, 0.6f))))
+        actions.setInk(h.id, ink)
+        val saved = db.highlights().get(h.id)!!
+        assertEquals("Merksatz", saved.noteText)
+        assertEquals("green", saved.color)
+        assertEquals(ink, Ink.fromJson(saved.strokesJson))
+        assertTrue(saved.modifiedAt > t0.toEpochMilli())
+
+        // leere Handschrift wird entfernt
+        actions.setInk(h.id, Ink())
+        assertNull(db.highlights().get(h.id)!!.strokesJson)
+
+        val card = actions.saveCard(null, " Risiko AD? ", "50 %", bookId, h.id)
+        assertEquals("Risiko AD?", card.front)
+        assertEquals(CardPhase.NEW.value, card.phase)
+        assertEquals(listOf(card.id), db.cards().observeForHighlight(h.id).first().map { it.id })
+
+        actions.deleteHighlight(h.id)
+        assertNull(db.highlights().get(h.id))
+        val kept = db.cards().get(card.id)
+        assertNotNull("Karte bleibt erhalten", kept)
+        assertNull(kept!!.highlightId)
+    }
+
+    @Test fun reviewSchedulesAndLogs() = runTest {
+        val now = Instant.parse("2027-01-10T10:00:00Z")
+        val card = actions.saveCard(null, "F", "A", null, null, now)
+        val after = actions.review(card, Rating.GOOD, now)
+        assertTrue(after.due > now.toEpochMilli())
+        assertEquals(1, after.reps)
+        val reviews = db.reviews().all()
+        assertEquals(1, reviews.size)
+        assertEquals(Rating.GOOD.value, reviews.single().rating)
+        assertEquals(card.id, db.reviews().observeFirstReviews().first().single().cardId)
+    }
+
+    @Test fun queueLimitsNewCardsPerDay() {
+        val day = Instant.parse("2027-01-10T00:00:00Z").toEpochMilli()
+        val now = day + 10 * 3_600_000L
+        fun card(id: String, phase: CardPhase, due: Long, created: Long = day) = CardEntity(id, null, null, null, id, id,
+            phase.value, 1.0, 5.0, due, null, 0, 0, created, created)
+        val cards = listOf(
+            card("due", CardPhase.REVIEW, now - 1000),
+            card("later", CardPhase.LEARNING, now + 600_000),
+            card("tomorrow", CardPhase.REVIEW, day + 30 * 3_600_000L),
+            card("n1", CardPhase.NEW, now, created = day - 2),
+            card("n2", CardPhase.NEW, now, created = day - 1),
+            card("n3", CardPhase.NEW, now, created = day),
+            card("introduced", CardPhase.LEARNING, now + 60_000),
+        )
+        val q = ReviewQueue(cards, mapOf("introduced" to day + 3_600_000L), newPerDay = 2, now = now, startOfDay = day)
+        assertEquals(listOf("due"), q.dueReviews.map { it.id })
+        assertEquals("Limit 2, eine schon heute eingeführt", listOf("n1"), q.newToday.map { it.id })
+        assertEquals(listOf("introduced", "later"), q.learningSoon.map { it.id })
+        assertEquals("due", q.next!!.id)
+        assertEquals(2, q.remaining)
+    }
+
+    @Test fun exportCarriesHandwriting() = runTest {
+        val h = actions.createHighlight(bookId, anchor, "K", "yellow")
+        val ink = Ink(strokes = listOf(InkStroke.of(InkStroke.HIGHLIGHTER, "#FFCC00", 0.03f, listOf(0.1f, 0.1f, 1f))))
+        actions.setInk(h.id, ink)
+        val json = StudyRepository(db, "test").export().toJson()
+        assertTrue(json.contains("\"strokes\""))
+
+        val other = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
+        BookStore(context, other).ensureDemoBook()
+        StudyRepository(other, "test").import(StudyExport.fromJson(json))
+        assertEquals(ink, Ink.fromJson(other.highlights().get(h.id)!!.strokesJson))
+        other.close()
+    }
+}

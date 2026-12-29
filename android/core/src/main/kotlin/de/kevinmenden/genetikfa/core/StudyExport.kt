@@ -42,6 +42,8 @@ data class StudyExport(
         val drawing: String? = null,
         @Serializable(with = InstantIso8601::class) val createdAt: Instant,
         @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+        /** Handschrift von Android (S Pen), optional. Ältere Versionen ignorieren das Feld. */
+        val strokes: Ink? = null,
     )
 
     @Serializable

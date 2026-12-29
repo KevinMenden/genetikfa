@@ -5,7 +5,14 @@ import androidx.compose.ui.test.onRoot
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import de.kevinmenden.genetikfa.ui.cards.ReviewScreen
+import de.kevinmenden.genetikfa.ui.ink.InkEditor
+import de.kevinmenden.genetikfa.ui.notes.HighlightEditor
+import de.kevinmenden.genetikfa.ui.theme.HighlightColors
+import androidx.compose.runtime.Composable
 import de.kevinmenden.genetikfa.data.AppDatabase
 import de.kevinmenden.genetikfa.data.DemoData
 import de.kevinmenden.genetikfa.ui.RootScreen
@@ -58,4 +65,26 @@ class ScreenshotTest {
 
     @Config(qualifiers = PHONE)
     @Test fun phoneToday() = shot("phone-1-heute", Tab.TODAY)
+
+    /** Ganzer Bildschirm inklusive Dialoge und Blätter */
+    @OptIn(ExperimentalRoborazziApi::class)
+    private fun screen(name: String, content: @Composable () -> Unit) {
+        compose.setContent { GenetikTheme(dark = false) { content() } }
+        compose.waitForIdle()
+        captureScreenRoboImage("build/outputs/roborazzi/$name.png")
+    }
+
+    @Test fun review() = screen("tablet-8-lernen") { ReviewScreen(container, onClose = {}, startRevealed = true) }
+
+    @Test fun highlightEditor() = screen("tablet-9-markierung") {
+        HighlightEditor(container, "DEMO-HL-0", onDismiss = {}, onShowInBook = {})
+    }
+
+    @Test fun handwriting() = screen("tablet-10-handschrift") {
+        InkEditor(DemoData.demoInk(), "Wiederholungsrisiko von 50 Prozent", HighlightColors.yellow, withFinger = false,
+            onWithFingerChange = {}, onDone = {})
+    }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phoneReview() = screen("phone-2-lernen") { ReviewScreen(container, onClose = {}) }
 }

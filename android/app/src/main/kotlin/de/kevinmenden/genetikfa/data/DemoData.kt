@@ -2,6 +2,8 @@ package de.kevinmenden.genetikfa.data
 
 import de.kevinmenden.genetikfa.core.DemoBook
 import de.kevinmenden.genetikfa.core.FSRS
+import de.kevinmenden.genetikfa.core.Ink
+import de.kevinmenden.genetikfa.core.InkStroke
 import de.kevinmenden.genetikfa.core.MemoryState
 import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.TextAnchor
@@ -11,6 +13,25 @@ import java.time.Instant
 
 /** Demo-Daten für Screenshots und zum Ausprobieren (nur das eingebaute Beispielbuch, keine echten Daten). */
 object DemoData {
+    /** Kleine handgezeichnete Stammbaumskizze für die Demo (Quadrat, Kreis, Kind, Textmarker) */
+    fun demoInk(): Ink {
+        fun pts(vararg xy: Pair<Float, Float>) = xy.flatMap { (x, y) -> listOf(x, y, 0.6f) }
+        fun circle(cx: Float, cy: Float, r: Float) = (0..36).flatMap { k ->
+            val a = k / 36.0 * 2 * Math.PI
+            listOf((cx + r * Math.cos(a)).toFloat(), (cy + r * Math.sin(a)).toFloat(), 0.5f + 0.3f * (k % 6) / 6f)
+        }
+        val pen = "#1C1C1E"
+        return Ink(strokes = listOf(
+            InkStroke.of(InkStroke.HIGHLIGHTER, "#FFCC00", 0.03f, pts(0.08f to 0.34f, 0.46f to 0.34f)),
+            InkStroke.of(InkStroke.PEN, pen, 0.0045f, pts(0.1f to 0.08f, 0.18f to 0.08f, 0.18f to 0.16f, 0.1f to 0.16f, 0.1f to 0.08f)),
+            InkStroke.of(InkStroke.PEN, pen, 0.0045f, circle(0.32f, 0.12f, 0.04f)),
+            InkStroke.of(InkStroke.PEN, pen, 0.0045f, pts(0.18f to 0.12f, 0.28f to 0.12f)),
+            InkStroke.of(InkStroke.PEN, pen, 0.0045f, pts(0.23f to 0.12f, 0.23f to 0.2f)),
+            InkStroke.of(InkStroke.PEN, "#C62828", 0.0045f, pts(0.19f to 0.2f, 0.27f to 0.2f, 0.27f to 0.28f, 0.19f to 0.28f, 0.19f to 0.2f)),
+            InkStroke.of(InkStroke.PEN, "#0A62C9", 0.004f, pts(0.32f to 0.24f, 0.36f to 0.29f, 0.4f to 0.22f, 0.44f to 0.29f, 0.48f to 0.24f)),
+        ))
+    }
+
     suspend fun seed(db: AppDatabase, books: BookStore, now: Instant = Instant.now()) {
         val book = books.ensureDemoBook()
         if (db.cards().all().isNotEmpty()) return
@@ -26,7 +47,7 @@ object DemoData {
                 id = "DEMO-HL-$i", bookId = book.id, href = a.href, quote = a.quote, prefix = a.prefix, suffix = a.suffix,
                 progression = a.progression, chapterTitle = DemoBook.TITLE.let { chapter },
                 color = listOf("yellow", "green", "blue")[i], noteText = if (i == 0) "Gilt unabhängig vom Geschlecht." else "",
-                strokesJson = null, iosDrawing = null, createdAt = t - i * 3_600_000L, modifiedAt = t - i * 3_600_000L))
+                strokesJson = if (i == 0) demoInk().toJson() else null, iosDrawing = null, createdAt = t - i * 3_600_000L, modifiedAt = t - i * 3_600_000L))
         }
         val fsrs = FSRS()
         val cards = listOf(

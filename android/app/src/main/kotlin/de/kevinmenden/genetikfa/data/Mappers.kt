@@ -1,6 +1,7 @@
 package de.kevinmenden.genetikfa.data
 
 import de.kevinmenden.genetikfa.core.CardPhase
+import de.kevinmenden.genetikfa.core.Ink
 import de.kevinmenden.genetikfa.core.MemoryState
 import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.StudyExport
@@ -25,6 +26,7 @@ fun BookEntity.toRecord() = StudyExport.BookRef(id, title, author, epubIdentifie
 
 fun HighlightEntity.toRecord() = StudyExport.HighlightRecord(
     id, bookId, anchor, chapterTitle, color, noteText, iosDrawing, createdAt.instant(), modifiedAt.instant(),
+    strokes = Ink.fromJson(strokesJson)?.takeUnless { it.isEmpty },
 )
 
 fun CardEntity.toRecord() = StudyExport.CardRecord(
@@ -39,10 +41,11 @@ fun VisualEntity.toRecord() = StudyExport.VisualRecord(
 
 // Import
 
+/** Handschrift aus dem Export hat Vorrang; fehlt sie (z. B. Export von iOS), bleibt die vorhandene erhalten. */
 fun StudyExport.HighlightRecord.toEntity(bookId: String, keepStrokes: String?) = HighlightEntity(
     id = id, bookId = bookId, href = anchor.href, quote = anchor.quote, prefix = anchor.prefix, suffix = anchor.suffix,
     progression = anchor.progression, chapterTitle = chapterTitle, color = color, noteText = noteText,
-    strokesJson = keepStrokes, iosDrawing = drawing, createdAt = createdAt.toEpochMilli(), modifiedAt = modifiedAt.toEpochMilli(),
+    strokesJson = strokes?.toJson() ?: keepStrokes, iosDrawing = drawing, createdAt = createdAt.toEpochMilli(), modifiedAt = modifiedAt.toEpochMilli(),
 )
 
 fun StudyExport.CardRecord.toEntity(bookId: String?) = CardEntity(

@@ -1,5 +1,7 @@
 import Foundation
 
+// ERZEUGT aus Shared/reader.js und Shared/reader.css mit scripts/sync_reader.py. Nicht hier bearbeiten.
+
 /// JavaScript und CSS, die in jede Kapitelseite eingespielt werden.
 enum ReaderScript {
     static let css = """
@@ -36,8 +38,16 @@ enum ReaderScript {
     static let js = #"""
     (function () {
       if (window.gfa) { return; }
+      // iOS: WKScriptMessageHandler „gfa“, Android: addJavascriptInterface „GFAAndroid“ (nimmt nur Text)
       const post = (type, body) => {
-        try { window.webkit.messageHandlers.gfa.postMessage(Object.assign({ type: type }, body || {})); } catch (e) {}
+        const msg = Object.assign({ type: type }, body || {});
+        try {
+          if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.gfa) {
+            window.webkit.messageHandlers.gfa.postMessage(msg);
+          } else if (window.GFAAndroid) {
+            window.GFAAndroid.postMessage(JSON.stringify(msg));
+          }
+        } catch (e) {}
       };
       // Viele EPUBs haben keinen Viewport, dann rendert WebKit in Desktopbreite (winzige Schrift auf dem iPhone)
       if (!document.querySelector('meta[name="viewport"]')) {

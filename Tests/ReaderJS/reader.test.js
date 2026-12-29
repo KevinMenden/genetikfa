@@ -1,4 +1,4 @@
-// Testet Auswahl und Markierungen des Readers in jsdom: node reader.test.js <reader.js>
+// Testet Auswahl und Markierungen des Readers in jsdom: node reader.test.js <reader.js> [ios|android]
 const assert = require('assert');
 const fs = require('fs');
 const { JSDOM } = require('jsdom');
@@ -7,7 +7,13 @@ const src = fs.readFileSync(process.argv[2], 'utf8');
 const body = '<h1>Titel</h1><p>Jedes Kind hat ein Risiko von <strong>50 Prozent</strong>, unabhängig vom Geschlecht.</p><p>Risiko 50 Prozent bei AD.</p>';
 const dom = new JSDOM(`<html><head></head><body>${body}</body></html>`, { runScripts: 'outside-only' });
 const msgs = [];
-dom.window.webkit = { messageHandlers: { gfa: { postMessage: m => msgs.push(m) } } };
+const platform = process.argv[3] || 'ios';
+if (platform === 'android') {
+  // Android-Brücke nimmt nur Text entgegen
+  dom.window.GFAAndroid = { postMessage: s => { assert.strictEqual(typeof s, 'string'); msgs.push(JSON.parse(s)); } };
+} else {
+  dom.window.webkit = { messageHandlers: { gfa: { postMessage: m => msgs.push(m) } } };
+}
 dom.window.scrollTo = () => {};
 dom.window.eval(src);
 const doc = dom.window.document;
@@ -40,5 +46,5 @@ setTimeout(() => {
 
   dom.window.gfa.setHighlights([]);
   assert.strictEqual(doc.body.innerHTML.replace(/<style>.*<\/style>/, ''), body, 'Markierungen spurlos entfernt');
-  console.log('Reader-JS: alle Tests bestanden');
+  console.log('Reader-JS (' + platform + '): alle Tests bestanden');
 }, 300);

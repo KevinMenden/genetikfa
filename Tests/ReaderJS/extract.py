@@ -1,5 +1,5 @@
-# Zieht das Reader-JavaScript aus ReaderScript.swift, damit es mit Node getestet werden kann.
+# Baut das Reader-JavaScript aus Shared/ für die Tests mit Node (CSS als Platzhalter).
+# Aufruf: python3 Tests/ReaderJS/extract.py Shared/reader.js reader.js
 import sys
-src = open(sys.argv[1], encoding="utf-8").read()
-js = src.split('static let js = #"""', 1)[1].split('"""#', 1)[0]
+js = open(sys.argv[1], encoding="utf-8").read()
 open(sys.argv[2], "w", encoding="utf-8").write(js.replace("__CSS__", '"/* css */"'))
