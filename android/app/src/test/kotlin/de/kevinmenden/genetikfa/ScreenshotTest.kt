@@ -24,6 +24,10 @@ import org.robolectric.annotation.GraphicsMode
  * Tablet = Galaxy Tab S10 FE quer (10,9 Zoll, 2304 x 1440), Handy zum Vergleich.
  * Aufnehmen: ./gradlew :app:recordRoborazziDebug, Bilder unter app/build/outputs/roborazzi
  */
+/** 2304 x 1440 Pixel bei ca. 274 dpi ≈ 1344 x 840 dp */
+private const val TABLET = "w1344dp-h840dp-land-xhdpi"
+private const val PHONE = "w411dp-h891dp-port-xxhdpi"
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = TABLET)
@@ -54,10 +58,4 @@ class ScreenshotTest {
 
     @Config(qualifiers = PHONE)
     @Test fun phoneToday() = shot("phone-1-heute", Tab.TODAY)
-
-    companion object {
-        /** 2304 x 1440 Pixel bei ca. 274 dpi ≈ 1344 x 840 dp */
-        const val TABLET = "w1344dp-h840dp-land-xhdpi"
-        const val PHONE = "w411dp-h891dp-port-xxhdpi"
-    }
 }
