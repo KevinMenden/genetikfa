@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35])
+@Config(sdk = [35], application = android.app.Application::class) // ohne Startarbeit der App
 class DatabaseTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
 

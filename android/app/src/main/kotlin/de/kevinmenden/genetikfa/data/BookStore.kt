@@ -8,6 +8,8 @@ import de.kevinmenden.genetikfa.core.EPUBReader
 import de.kevinmenden.genetikfa.core.GenetikJson
 import de.kevinmenden.genetikfa.core.newId
 import java.io.File
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Bücher liegen entpackt unter files/books/<Ordner>. Das EPUB selbst kommt nur über die Dateiauswahl
@@ -44,12 +46,17 @@ class BookStore(private val context: Context, private val db: AppDatabase) {
     }
 
     /** Legt das eingebaute Beispielbuch an, falls es fehlt. */
-    suspend fun ensureDemoBook(): BookEntity {
+    suspend fun ensureDemoBook(): BookEntity = demoLock.withLock {
         db.books().byIdentifier(DemoBook.IDENTIFIER)?.let { return it }
-        val folderName = "demo"
-        val dir = File(booksDir, folderName).apply { deleteRecursively() }
+        // Erst in einen eigenen Ordner schreiben, damit sich zwei Aufrufe nie gegenseitig die Dateien löschen
+        val folderName = "demo-${newId()}"
+        val dir = File(booksDir, folderName)
         DemoBook.write(dir)
-        return save(EPUBReader.parse(dir), folderName)
+        save(EPUBReader.parse(dir), folderName)
+    }
+
+    private companion object {
+        val demoLock = Mutex()
     }
 
     private suspend fun save(pkg: EPUBPackage, folderName: String): BookEntity {

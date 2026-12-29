@@ -30,7 +30,7 @@ private const val PHONE = "w411dp-h891dp-port-xxhdpi"
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = TABLET)
+@Config(sdk = [35], qualifiers = TABLET, application = android.app.Application::class) // ohne Startarbeit der App
 class ScreenshotTest {
     @get:Rule val compose = createComposeRule()
     private lateinit var container: AppContainer
