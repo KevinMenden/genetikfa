@@ -28,6 +28,7 @@ Notizen, Markierungen, Karteikarten und Lernverlauf müssen **jedes Update** üb
   `docker run --rm -v "$PWD/Packages/GenetikCore":/pkg -w /pkg swift:6.1-noble swift test`
 - `App/Sources`: SwiftUI. Reader = WKWebView + eingespieltes JS (`Reader/ReaderScript.swift`), Markierungen über Text-Zitat-Anker.
 - `Tests/ReaderJS`: jsdom-Tests für das Reader-JS.
+- `Knowledge/`: plattformneutrales Referenzwissen für die KI (Themenliste, eigene Themennotizen, Orphanet-Daten CC BY 4.0, erlaubte Seiten für die Websuche). Siehe `Knowledge/README.md`. Prüfen: `python3 Knowledge/scripts/check_knowledge.py`. Nur Quellen mit passender Lizenz einbauen (Repo ist öffentlich); GeneReviews, OMIM und AWMF nur verlinken.
 - App-Target in Swift-5-Sprachmodus (weniger Concurrency-Hürden), Package in Swift 6.
 
 ## CI
