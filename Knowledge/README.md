@@ -1,0 +1,52 @@
+# Knowledge – Referenzwissen für die KI
+
+Plattformneutrale Wissensbasis (JSON und Markdown, UTF-8, ohne Kommentare). Die Android-App kopiert diesen Ordner beim Build in ihre Assets. Ziel: Die KI erfindet medizinische Fakten nicht selbst, sondern bekommt zum Thema passendes, geprüftes Wissen mitgeschickt.
+
+## Inhalt
+
+| Datei | Inhalt |
+|---|---|
+| `topics.json` | Prüfungsthemen (Gliederung nach den Weiterbildungsinhalten Facharzt Humangenetik), je Thema Stichwörter, Orphanet-Codes und ggf. eine Notiz |
+| `notes/<id>.md` | Eigene deutsche Themennotizen mit Kopf (`id`, `title`, `status`, `sources`) |
+| `orphanet/diseases.json` | 8.494 Erkrankungen aus Orphanet: deutsche Namen und Definitionen, Erbgang, Beginn, Prävalenz, Gene, OMIM-Nummern |
+| `trusted-sites.json` | Seiten, die die spätere Websuche („Tiefer gehen“) verwenden darf |
+| `context-cases.json` | Gemeinsame Testfälle für die Themenauswahl (Python und Android) |
+| `scripts/` | `build_orphanet.py` (Orphanet neu erzeugen), `build_context.py` (Referenz für den Prompt), `check_knowledge.py` (Prüfung), Tests |
+
+Jede JSON-Datei hat ein ganzzahliges Feld `version`. Wird das Format inkompatibel geändert, steigt die Version.
+
+## Themennotizen
+
+- `status: entwurf` = von Claude geschrieben, noch nicht fachlich gegengelesen. `status: geprueft` = von der Nutzerin bestätigt. Die App kann den Status anzeigen.
+- Höchstens 6.000 Zeichen, weil die Notiz vollständig in den Prompt geht.
+- Keine Texte aus dem Lehrbuch (Schaaf/Zschocke) und keine wörtlichen Übernahmen aus GeneReviews, AWMF-Leitlinien oder anderen geschützten Quellen. Quellen werden nur verlinkt.
+- Neue Notiz: Datei anlegen, in `topics.json` bei `note` eintragen, `python3 Knowledge/scripts/check_knowledge.py` ausführen.
+
+## Auswahl für den Prompt
+
+Referenz ist `scripts/build_context.py`; die App setzt dasselbe um und muss `context-cases.json` bestehen.
+
+1. Text normalisieren: Kleinbuchstaben, `ß` → `ss`, alle Nicht-Wort-Zeichen zu Leerzeichen.
+2. Themen bewerten: Stichwort als ganzes Wort enthalten = 3 Punkte (bis 4 Zeichen: 2), Titelwort (über 4 Zeichen, nicht generisch) = 2 Punkte. Ab 2 Punkten zählt ein Thema, höchstens 2 Themen.
+3. Erkrankungen: zuerst direkt genannte (Name oder Synonym ab 5 Zeichen, längster Treffer zuerst; Gensymbol in Großbuchstaben), dann ein einzelnes Wort, das einen Krankheitsnamen anführt (kürzester Name), dann die Orphanet-Codes der Themen. Höchstens 4.
+4. Baustein: Anweisung, Notizen, je Erkrankung Erbgang, Beginn, Prävalenz, bis zu 8 ursächliche Gene, Definition. Höchstens 9.000 Zeichen.
+5. Der Baustein wird als eigene Nachricht nach dem System-Prompt und vor dem Thema gesendet. Gibt es keinen Treffer, wird nichts mitgeschickt.
+
+Ausprobieren: `python3 Knowledge/scripts/build_context.py "Bayes bei Duchenne"`
+
+## Orphanet aktualisieren
+
+```
+python3 Knowledge/scripts/build_orphanet.py --download /tmp/orphadata
+python3 -m unittest discover -s Knowledge/scripts
+```
+
+Orphanet erscheint etwa zweimal im Jahr neu. Codes in `topics.json`, die es nicht mehr gibt, meldet die Prüfung.
+
+## Lizenzen und Quellenangaben
+
+Diese Angaben muss die App in den Einstellungen anzeigen (maschinenlesbar in `orphanet/diseases.json` unter `license.attribution`).
+
+- **Orphanet:** Orphadata: Free access data from Orphanet. © INSERM 1999. Verfügbar unter https://www.orphadata.com. Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Für GenetikFA gekürzt und in ein eigenes Format umgewandelt; die Datenversion steht in `diseases.json` unter `source.release`. Orphanet-Daten ersetzen keine ärztliche Beurteilung.
+- **Themennotizen und Themenliste:** eigene Texte für GenetikFA. Die Gliederung folgt den Weiterbildungsinhalten der (Muster-)Weiterbildungsordnung der Bundesärztekammer; Wortlaut nicht übernommen.
+- Bewusst **nicht** eingebaut, nur verlinkt oder später über die Websuche gelesen: GeneReviews (nur nichtkommerzielle Nutzung, keine Änderungen), OMIM (Lizenz nötig), AWMF-Leitlinien (urheberrechtlich geschützt).

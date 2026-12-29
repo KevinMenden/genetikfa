@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "purpose": "Domains, die die Websuche („Tiefer gehen“) verwenden darf. Für OpenRouter web_search als allowed_domains.",
+  "sites": [
+    {"domain": "ncbi.nlm.nih.gov", "name": "NCBI (GeneReviews, MedGen, ClinVar)", "language": "en"},
+    {"domain": "pubmed.ncbi.nlm.nih.gov", "name": "PubMed", "language": "en"},
+    {"domain": "pmc.ncbi.nlm.nih.gov", "name": "PubMed Central", "language": "en"},
+    {"domain": "orpha.net", "name": "Orphanet", "language": "de"},
+    {"domain": "medlineplus.gov", "name": "MedlinePlus Genetics", "language": "en"},
+    {"domain": "clinicalgenome.org", "name": "ClinGen", "language": "en"},
+    {"domain": "omim.org", "name": "OMIM", "language": "en"},
+    {"domain": "register.awmf.org", "name": "AWMF-Leitlinien", "language": "de"},
+    {"domain": "gfhev.de", "name": "Deutsche Gesellschaft für Humangenetik", "language": "de"},
+    {"domain": "gesetze-im-internet.de", "name": "Gesetze im Internet (GenDG)", "language": "de"},
+    {"domain": "rki.de", "name": "Robert Koch-Institut (Gendiagnostik-Kommission)", "language": "de"},
+    {"domain": "g-ba.de", "name": "Gemeinsamer Bundesausschuss", "language": "de"},
+    {"domain": "konsortium-familiaerer-brustkrebs.de", "name": "Deutsches Konsortium Familiärer Brust- und Eierstockkrebs", "language": "de"},
+    {"domain": "hgvs-nomenclature.org", "name": "HGVS-Nomenklatur", "language": "en"},
+    {"domain": "cpicpgx.org", "name": "CPIC (Pharmakogenetik)", "language": "en"},
+    {"domain": "ema.europa.eu", "name": "Europäische Arzneimittel-Agentur", "language": "en"}
+  ]
+}

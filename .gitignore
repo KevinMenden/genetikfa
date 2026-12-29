@@ -17,3 +17,6 @@ App/Info.plist
 Packages/*/.build/
 Package.resolved
 Tests/ReaderJS/node_modules/
+
+# Python
+__pycache__/
