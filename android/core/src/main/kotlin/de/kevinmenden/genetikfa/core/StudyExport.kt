@@ -115,7 +115,9 @@ enum class MergeDecision {
     companion object {
         fun decide(existingModifiedAt: Instant?, incomingModifiedAt: Instant): MergeDecision = when {
             existingModifiedAt == null -> INSERT
-            incomingModifiedAt.isAfter(existingModifiedAt) -> UPDATE
+            // Auf Sekunden vergleichen: der Export speichert nur Sekunden, die Datenbank Millisekunden
+            incomingModifiedAt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)
+                .isAfter(existingModifiedAt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)) -> UPDATE
             else -> SKIP
         }
     }

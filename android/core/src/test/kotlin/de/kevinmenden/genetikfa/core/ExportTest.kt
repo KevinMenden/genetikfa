@@ -40,6 +40,8 @@ class ExportTest {
         assertEquals(MergeDecision.INSERT, MergeDecision.decide(null, a))
         assertEquals(MergeDecision.UPDATE, MergeDecision.decide(a, b))
         assertEquals(MergeDecision.SKIP, MergeDecision.decide(b, a))
+        // Datenbank hat Millisekunden, Export nur Sekunden: gleicher Stand wird nicht als neuer gewertet
+        assertEquals(MergeDecision.SKIP, MergeDecision.decide(a, a.plusMillis(250)))
     }
 
     @Test fun anchorPicksOccurrenceByContext() {
