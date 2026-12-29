@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: Cloud-Backup und Geräteumzug. Datenbank, Bücher, Einstellungen und Sicherungen
+     werden übertragen; der OpenRouter-Schlüssel (Datei „secure“) nie. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="file" path="Sicherungen" />
+        <include domain="sharedpref" path="settings.xml" />
+        <exclude domain="sharedpref" path="secure.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="file" path="." />
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="secure.xml" />
+    </device-transfer>
+</data-extraction-rules>

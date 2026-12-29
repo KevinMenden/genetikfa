@@ -1,0 +1,59 @@
+package de.kevinmenden.genetikfa.data
+
+import de.kevinmenden.genetikfa.core.CardPhase
+import de.kevinmenden.genetikfa.core.MemoryState
+import de.kevinmenden.genetikfa.core.Rating
+import de.kevinmenden.genetikfa.core.StudyExport
+import de.kevinmenden.genetikfa.core.TextAnchor
+import java.time.Instant
+
+internal fun Long.instant(): Instant = Instant.ofEpochMilli(this)
+
+val HighlightEntity.anchor get() = TextAnchor(href, quote, prefix, suffix, progression)
+
+val CardEntity.memory: MemoryState
+    get() = MemoryState(CardPhase.of(phase), stability, difficulty, due.instant(), lastReview?.instant(), reps, lapses)
+
+fun CardEntity.withMemory(m: MemoryState, now: Instant) = copy(
+    phase = m.phase.value, stability = m.stability, difficulty = m.difficulty, due = m.due.toEpochMilli(),
+    lastReview = m.lastReview?.toEpochMilli(), reps = m.reps, lapses = m.lapses, modifiedAt = now.toEpochMilli(),
+)
+
+// Export
+
+fun BookEntity.toRecord() = StudyExport.BookRef(id, title, author, epubIdentifier)
+
+fun HighlightEntity.toRecord() = StudyExport.HighlightRecord(
+    id, bookId, anchor, chapterTitle, color, noteText, iosDrawing, createdAt.instant(), modifiedAt.instant(),
+)
+
+fun CardEntity.toRecord() = StudyExport.CardRecord(
+    id, bookId, highlightId, front, back, memory, createdAt.instant(), modifiedAt.instant(), visualId,
+)
+
+fun ReviewEntity.toRecord() = StudyExport.ReviewRecord(id, cardId, Rating.of(rating), reviewedAt.instant())
+
+fun VisualEntity.toRecord() = StudyExport.VisualRecord(
+    id, title, specJson, bookId, highlightId, exampleId, noteText, favorite, createdAt.instant(), modifiedAt.instant(),
+)
+
+// Import
+
+fun StudyExport.HighlightRecord.toEntity(bookId: String, keepStrokes: String?) = HighlightEntity(
+    id = id, bookId = bookId, href = anchor.href, quote = anchor.quote, prefix = anchor.prefix, suffix = anchor.suffix,
+    progression = anchor.progression, chapterTitle = chapterTitle, color = color, noteText = noteText,
+    strokesJson = keepStrokes, iosDrawing = drawing, createdAt = createdAt.toEpochMilli(), modifiedAt = modifiedAt.toEpochMilli(),
+)
+
+fun StudyExport.CardRecord.toEntity(bookId: String?) = CardEntity(
+    id = id, bookId = bookId, highlightId = highlightID, visualId = visualID, front = front, back = back,
+    phase = memory.phase.value, stability = memory.stability, difficulty = memory.difficulty, due = memory.due.toEpochMilli(),
+    lastReview = memory.lastReview?.toEpochMilli(), reps = memory.reps, lapses = memory.lapses,
+    createdAt = createdAt.toEpochMilli(), modifiedAt = modifiedAt.toEpochMilli(),
+)
+
+fun StudyExport.ReviewRecord.toEntity() = ReviewEntity(id, cardID, rating.value, reviewedAt.toEpochMilli())
+
+fun StudyExport.VisualRecord.toEntity(bookId: String?) = VisualEntity(
+    id, title, spec, bookId, highlightID, exampleID, noteText, favorite, createdAt.toEpochMilli(), modifiedAt.toEpochMilli(),
+)

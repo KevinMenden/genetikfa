@@ -1,5 +1,7 @@
 # GenetikFA – Hinweise für die Weiterentwicklung
 
+**Seit Ende 2026 ist Android die Hauptplattform** (Galaxy Tab S10 FE, Abschnitt „Android“ unten, Anleitung in `docs/ANDROID.md`). Die iOS-Version bleibt im Repo, bekommt aber keine neuen Funktionen.
+
 Lern-App (SwiftUI, iPad + iPhone) für die Facharztprüfung Humangenetik. Kein Mac: gebaut wird nur über GitHub Actions, verteilt über TestFlight. Neue Funktionen wünscht sich die Nutzerin; sie kommen als TestFlight-Update zu ihr.
 
 ## Oberste Regel: Lernstand darf nie verloren gehen
@@ -41,3 +43,14 @@ Notizen, Markierungen, Karteikarten und Lernverlauf müssen **jedes Update** üb
 - Oberfläche und Texte auf Deutsch.
 - Buchinhalt (EPUB) nie ins Repo, in Builds, Logs oder Screenshots. Für Screenshots nur das eingebaute Beispielbuch.
 - Keine echten Patientendaten.
+
+## Android (`android/`)
+
+- Kotlin, Jetpack Compose, Material 3, Room. AGP mit eingebautem Kotlin (kein `kotlin-android`-Plugin). Versionen in `android/gradle/libs.versions.toml`.
+- **applicationId `de.kevinmenden.genetikfa` nie ändern. Signaturschlüssel nie wechseln** (sonst lässt sich kein Update installieren, nur Neuinstallation mit leeren Daten). Debug-Builds haben `.debug` und eigene Daten.
+- `android/core`: reine Kotlin-Portierung von `GenetikCore` (FSRS, Export, EPUB, Visualisierungen, KI-Anfrage). Eigenständiger Build (`includeBuild`), ohne Android SDK testbar.
+- Gemeinsame Testdaten in `Tests/Fixtures`, erzeugt von den Swift-Tests (`GENETIKFA_WRITE_FIXTURES=1 swift test`), geprüft von `FixtureTest.kt`. Wer Logik auf einer Seite ändert, ändert sie auf beiden oder bewusst nur auf Android und erzeugt die Daten neu.
+- Datenbank ändern: Entität anpassen, `version` in `AppDatabase` erhöhen, `Migration` in `AppDatabase.MIGRATIONS` ergänzen (nie `fallbackToDestructiveMigration`), neues Schema aus `app/schemas` einchecken (CI legt es auch in `ci-screenshots` ab und schlägt fehl, wenn es fehlt), Test in `DatabaseTest.kt` ergänzen.
+- Zeiten in der Datenbank als Epoch-Millisekunden, im Export ISO 8601 wie bei iOS.
+- Screenshots: Roborazzi unter Robolectric (`ScreenshotTest.kt`), Tablet quer 1344 x 840 dp.
+- CI: `.github/workflows/android.yml` (ubuntu). Run workflow erstellt ein GitHub Release mit signierter APK, `versionCode` = Laufnummer. Der iOS-Workflow läuft nur noch bei Änderungen an iOS-Dateien.

@@ -1,0 +1,74 @@
+{
+  "appVersion" : "0.4.0 (1)",
+  "books" : [
+    {
+      "author" : "GenetikFA",
+      "epubIdentifier" : "urn:genetikfa:demo-book:1",
+      "id" : "11111111-1111-4111-8111-111111111111",
+      "title" : "Beispielkapitel Humangenetik"
+    }
+  ],
+  "cards" : [
+    {
+      "back" : "50 %",
+      "bookID" : "11111111-1111-4111-8111-111111111111",
+      "createdAt" : "2027-01-15T08:00:00Z",
+      "front" : "Risiko AD?",
+      "highlightID" : "22222222-2222-4222-8222-222222222222",
+      "id" : "33333333-3333-4333-8333-333333333333",
+      "memory" : {
+        "difficulty" : 5.282434422319005,
+        "due" : "2027-01-18T08:00:00Z",
+        "lapses" : 0,
+        "lastReview" : "2027-01-15T08:00:00Z",
+        "phase" : 2,
+        "reps" : 1,
+        "stability" : 3.173
+      },
+      "modifiedAt" : "2027-01-15T08:00:00Z",
+      "visualID" : "44444444-4444-4444-8444-444444444444"
+    }
+  ],
+  "exportedAt" : "2027-01-15T08:00:00Z",
+  "format" : "genetikfa-export",
+  "highlights" : [
+    {
+      "anchor" : {
+        "href" : "OEBPS/kap1.xhtml",
+        "prefix" : "Wiederholungsrisiko von ",
+        "progression" : 0.3,
+        "quote" : "50 Prozent",
+        "suffix" : ", unabhängig"
+      },
+      "bookID" : "11111111-1111-4111-8111-111111111111",
+      "chapterTitle" : "1 Mendel'sche Erbgänge",
+      "color" : "yellow",
+      "createdAt" : "2027-01-15T08:00:00Z",
+      "id" : "22222222-2222-4222-8222-222222222222",
+      "modifiedAt" : "2027-01-15T08:00:00Z",
+      "noteText" : "Merken!"
+    }
+  ],
+  "reviews" : [
+    {
+      "cardID" : "33333333-3333-4333-8333-333333333333",
+      "id" : "55555555-5555-4555-8555-555555555555",
+      "rating" : 3,
+      "reviewedAt" : "2027-01-15T08:00:00Z"
+    }
+  ],
+  "version" : 1,
+  "visuals" : [
+    {
+      "createdAt" : "2027-01-15T08:00:00Z",
+      "exampleID" : "example.bayes.xlr-carrier",
+      "favorite" : true,
+      "highlightID" : "22222222-2222-4222-8222-222222222222",
+      "id" : "44444444-4444-4444-8444-444444444444",
+      "modifiedAt" : "2027-01-15T08:00:00Z",
+      "noteText" : "",
+      "spec" : "{\"content\":{\"bayes\":{\"followUp\":{\"factors\":[\"1\\/2\",\"0\"],\"label\":\"Risiko, dass ein weiterer Sohn betroffen ist\"},\"hypotheses\":[{\"label\":\"Anlageträgerin\",\"prior\":\"1\\/2\"},{\"label\":\"keine Anlageträgerin\",\"prior\":\"1\\/2\"}],\"observations\":[{\"label\":\"1. Sohn gesund\",\"likelihoods\":[\"1\\/2\",\"1\"]},{\"label\":\"2. Sohn gesund\",\"likelihoods\":[\"1\\/2\",\"1\"]}],\"question\":\"Schwester eines betroffenen Mannes (Mutter obligate Anlageträgerin) mit zwei gesunden Söhnen\"},\"kind\":\"bayes\"},\"keyPoints\":[\"A priori 1\\/2, nach zwei gesunden Söhnen 1\\/5\",\"Gesunde Söhne senken das Risiko, gesunde Töchter nicht\",\"Folgerisiko für einen weiteren Sohn: 1\\/5 × 1\\/2 = 1\\/10\"],\"source\":{\"kind\":\"example\"},\"summary\":\"Die Mutter eines betroffenen Bruders hat zwei gesunde Söhne. Wie wahrscheinlich ist ihre Schwester Anlageträgerin?\",\"title\":\"Bayes: Anlageträgerin bei X-rezessiv?\",\"version\":1}",
+      "title" : "Bayes"
+    }
+  ]
+}

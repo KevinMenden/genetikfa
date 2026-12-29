@@ -17,3 +17,4 @@ App/Info.plist
 Packages/*/.build/
 Package.resolved
 Tests/ReaderJS/node_modules/
+.build-docker/
