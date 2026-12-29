@@ -69,9 +69,15 @@ object VisualGeneration {
 
     @Serializable data class Message(val role: String, val content: String)
 
-    /** Nachrichten für einen ersten Versuch; bei einer Korrektur werden Antwort und Fehler angehängt */
-    fun messages(topic: String, kind: Kind, previous: Pair<String, List<String>>? = null): List<Message> {
-        val m = mutableListOf(Message("system", systemPrompt), Message("user", userPrompt(topic, kind)))
+    /**
+     * Nachrichten für einen ersten Versuch; bei einer Korrektur werden Antwort und Fehler angehängt.
+     * [context] ist das Referenzwissen aus `Knowledge/` (siehe [de.kevinmenden.genetikfa.core.Knowledge]).
+     * Es steht als eigener Abschnitt nach dem System-Prompt in derselben Systemnachricht, weil nicht
+     * jeder Anbieter mehrere Systemnachrichten annimmt. Buchtext wird nie gesendet.
+     */
+    fun messages(topic: String, kind: Kind, previous: Pair<String, List<String>>? = null, context: String? = null): List<Message> {
+        val system = if (context.isNullOrBlank()) systemPrompt else "$systemPrompt\n\n# Referenzwissen\n\n$context"
+        val m = mutableListOf(Message("system", system), Message("user", userPrompt(topic, kind)))
         if (previous != null) {
             m += Message("assistant", previous.first)
             m += Message("user", "Die App hat Fehler gefunden: " + previous.second.joinToString(" ") +
