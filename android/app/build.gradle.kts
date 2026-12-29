@@ -75,8 +75,9 @@ android {
     }
 
     sourceSets {
-        // Room-Schemata für Migrationstests (Robolectric)
-        getByName("test").assets.srcDir(file("schemas"))
+        // Room-Schemata für Migrationstests: Robolectric liest die Assets der Debug-Variante
+        // (Test-Assets werden für Unit-Tests nicht zusammengeführt). Nur in Debug-Builds, nie im Release.
+        getByName("debug").assets.srcDir(file("schemas"))
         // Eingebautes Wissen (Knowledge/ im Repo), sobald vorhanden
         getByName("main").assets.srcDir(rootProject.file("../Knowledge"))
     }
