@@ -45,6 +45,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.kevinmenden.genetikfa.AppContainer
+import de.kevinmenden.genetikfa.ui.visuals.decodedSpec
+import de.kevinmenden.genetikfa.ui.visuals.render.VisualRenderer
+import kotlinx.coroutines.flow.flowOf
 import de.kevinmenden.genetikfa.core.CardPhase
 import de.kevinmenden.genetikfa.core.IntervalFormatter
 import de.kevinmenden.genetikfa.core.Rating
@@ -84,6 +87,9 @@ fun ReviewScreen(container: AppContainer, onClose: () -> Unit, startRevealed: Bo
     val queue = if (list == null || first == null) null else
         ReviewQueue(list, first.associate { it.cardId to it.firstReviewedAt }, container.settings.newCardsPerDay, now, startOfDay)
     val card = queue?.next
+    val visualFlow = remember(card?.visualId) { card?.visualId?.let { container.db.visuals().observe(it) } ?: flowOf(null) }
+    val visualEntity by visualFlow.collectAsStateWithLifecycle(null)
+    val visualSpec = remember(visualEntity?.specJson) { visualEntity?.decodedSpec() }
 
     // Neue Karte: Rückseite wieder verdecken
     LaunchedEffect(card?.id) { if (!startRevealed) revealed = false }
@@ -113,6 +119,8 @@ fun ReviewScreen(container: AppContainer, onClose: () -> Unit, startRevealed: Bo
                                 fontWeight = FontWeight.Bold)
                         }
                         Text(card.front, style = MaterialTheme.typography.headlineSmall)
+                        // Karte aus einer Visualisierung: Zeichnung mit verdeckten Lösungen, beim Aufdecken vollständig
+                        visualSpec?.let { VisualRenderer(it.content, hideAnswers = !revealed) }
                         if (revealed) {
                             HorizontalDivider()
                             Text(card.back, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal))

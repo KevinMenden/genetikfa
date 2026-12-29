@@ -137,11 +137,13 @@ fun DataScreen(container: AppContainer, onDismiss: () -> Unit) {
                             }
                         }) { Text("Jetzt sichern") }
                     }
+                    AiSettingsCard(container) { scope.launch { snackbar.showSnackbar(it) } }
                     SoftCard(Modifier.fillMaxWidth()) {
                         CardTitle("Über", Icons.Outlined.Info)
                         Text("GenetikFA ${container.appVersion}")
                         Text("Chromosomenbanden: ideogram.js (CC0), NCBI. KI-Inhalte können fachlich falsch sein, die Quelle wird immer angezeigt.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        KnowledgeAttribution(container)
                     }
                 }
             }

@@ -60,14 +60,17 @@ object DemoData {
             var m = MemoryState.new(now)
             if (i % 2 == 1) m = fsrs.schedule(m, Rating.GOOD, now.minus(Duration.ofDays(4)))
             db.cards().upsert(CardEntity(
-                id = "DEMO-CARD-$i", bookId = book.id, highlightId = if (i < 3) "DEMO-HL-$i" else null, visualId = null,
+                id = "DEMO-CARD-$i", bookId = book.id, highlightId = if (i < 3) "DEMO-HL-$i" else null,
+                visualId = if (front.startsWith("A-posteriori")) "DEMO-VIS-example.bayes.xlr-carrier" else null,
                 front = front, back = back, phase = m.phase.value, stability = m.stability, difficulty = m.difficulty,
                 due = m.due.toEpochMilli(), lastReview = m.lastReview?.toEpochMilli(), reps = m.reps, lapses = m.lapses,
                 createdAt = t, modifiedAt = t))
         }
         for (ex in VisualExamples.all.take(4)) {
             db.visuals().upsert(VisualEntity(
-                id = "DEMO-VIS-${ex.id}", title = ex.spec.title, specJson = ex.spec.toJson(), bookId = null, highlightId = null,
+                id = "DEMO-VIS-${ex.id}", title = ex.spec.title, specJson = ex.spec.toJson(),
+                // Der AD-Stammbaum hängt an der ersten Markierung im Beispielbuch
+                bookId = if (ex.id == "example.pedigree.ad") book.id else null, highlightId = if (ex.id == "example.pedigree.ad") "DEMO-HL-0" else null,
                 exampleId = ex.id, noteText = "", favorite = ex.id.contains("bayes"), createdAt = t, modifiedAt = t))
         }
     }

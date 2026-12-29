@@ -42,4 +42,9 @@ start --es tab today;  shot emu-3-heute
 start --es tab notes;  shot emu-4-notizen
 start --ez review true; shot emu-5-lernen
 
+# 4. Visualisierungen: im Reader neben dem Buch und in der Galerie
+start --es open demo-book --es visual example:example.pedigree.ad; shot emu-6-reader-stammbaum 6
+start --es tab visuals --es visual example:example.ideogram.t1122; shot emu-7-ideogramm
+start --es tab visuals --es visual example:example.acmg.frameshift; shot emu-8-acmg
+
 exit $STATUS

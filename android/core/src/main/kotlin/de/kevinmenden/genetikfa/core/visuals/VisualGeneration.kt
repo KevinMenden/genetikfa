@@ -177,6 +177,51 @@ object VisualGeneration {
     }
 }
 
+/**
+ * Ablauf einer Erzeugung wie in der iOS-App: bei „keine Anbieter“ schrittweise lockern (zählt nicht als Versuch),
+ * höchstens zwei Antworten, beim zweiten Mal mit den gefundenen Fehlern als Korrekturauftrag.
+ * [send] schickt den Anfragetext ab (blockierend) und wirft bei HTTP-Fehlern; [onReply] verbucht die Kosten.
+ */
+class VisualGenerator(
+    private val send: (body: String) -> VisualGeneration.Reply,
+    private val onReply: (VisualGeneration.Reply) -> Unit = {},
+    private val now: () -> Instant = Instant::now,
+) {
+    data class Result(val spec: VisualSpec, val problems: List<String>, val cost: Double, val note: String?, val usedContext: Boolean)
+
+    fun generate(rawTopic: String, kind: VisualGeneration.Kind, model: String, context: String? = null): Result {
+        val topic = VisualGeneration.checkTopic(rawTopic)
+        var messages = VisualGeneration.messages(topic, kind, context = context)
+        var total = 0.0
+        var last: Pair<VisualSpec, List<String>>? = null
+        var routing = VisualGeneration.Routing.STRICT
+        var attempt = 0
+        while (attempt < 2) {
+            val reply = try {
+                send(VisualGeneration.requestBody(model, messages, routing))
+            } catch (e: Exception) {
+                if (!VisualGeneration.isNoEndpoint(e)) throw e
+                routing = routing.next ?: throw e
+                continue
+            }
+            attempt += 1
+            total += maxOf(reply.cost ?: 0.0, 0.0)
+            onReply(reply)
+            try {
+                val parsed = VisualGeneration.parseSpec(reply.content, reply.model ?: model, now())
+                last = parsed
+                if (parsed.second.isEmpty() || attempt == 2) break
+                messages = VisualGeneration.messages(topic, kind, previous = reply.content to parsed.second, context = context)
+            } catch (e: VisualGeneration.GenerationException) {
+                if (attempt == 2) throw e
+                messages = VisualGeneration.messages(topic, kind, previous = reply.content to listOf(e.message ?: "Fehler"), context = context)
+            }
+        }
+        val (spec, problems) = last ?: throw VisualGeneration.GenerationException.NoContent()
+        return Result(spec, problems, total, routing.note, !context.isNullOrBlank())
+    }
+}
+
 /** Monatliche Kosten zählen, damit ein Limit greifen kann */
 @Serializable
 data class SpendingLedger(val month: String = "", val total: Double = 0.0, val requests: Int = 0) {

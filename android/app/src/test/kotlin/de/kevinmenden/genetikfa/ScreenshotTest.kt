@@ -87,4 +87,21 @@ class ScreenshotTest {
 
     @Config(qualifiers = PHONE)
     @Test fun phoneReview() = screen("phone-2-lernen") { ReviewScreen(container, onClose = {}) }
+
+    @Test fun visualDetail() = screen("tablet-11-visualisierung") {
+        RootScreen(container, initialTab = Tab.VISUALS, initialVisual = "saved:DEMO-VIS-example.pedigree.ad")
+    }
+
+    @Test fun visualPractice() = screen("tablet-12-ideogramm") {
+        RootScreen(container, initialTab = Tab.VISUALS, initialVisual = "example:example.ideogram.t1122")
+    }
+
+    @Test fun visualCreate() = screen("tablet-13-ki") {
+        RootScreen(container, initialTab = Tab.VISUALS, initiallyCreatingVisual = true)
+    }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phoneVisual() = screen("phone-3-visualisierung") {
+        RootScreen(container, initialTab = Tab.VISUALS, initialVisual = "example:example.acmg.frameshift")
+    }
 }

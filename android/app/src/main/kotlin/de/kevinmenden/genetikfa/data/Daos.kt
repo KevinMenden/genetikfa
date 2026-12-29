@@ -107,6 +107,13 @@ interface VisualDao {
     @Query("SELECT * FROM visuals WHERE id = :id")
     suspend fun get(id: String): VisualEntity?
 
+    @Query("SELECT * FROM visuals WHERE id = :id")
+    fun observe(id: String): Flow<VisualEntity?>
+
+    /** Zum Buch gehörend: direkt oder über eine Markierung im Buch */
+    @Query("SELECT * FROM visuals WHERE bookId = :bookId OR highlightId IN (SELECT id FROM highlights WHERE bookId = :bookId) ORDER BY favorite DESC, modifiedAt DESC")
+    fun observeForBook(bookId: String): Flow<List<VisualEntity>>
+
     @Upsert suspend fun upsert(visual: VisualEntity)
     @Delete suspend fun delete(visual: VisualEntity)
 }
