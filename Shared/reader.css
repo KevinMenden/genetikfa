@@ -1,0 +1,29 @@
+/* Reader-Stil für iOS und Android, siehe reader.js */
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: var(--gfa-scale, 100%); }
+body {
+  font-family: var(--gfa-font, ui-serif, "New York", Georgia, serif);
+  line-height: 1.6;
+  max-width: 42em;
+  margin: 0 auto !important;
+  padding: 28px 28px 160px !important;
+  -webkit-user-select: text;
+  word-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+img, svg, video { max-width: 100% !important; height: auto !important; }
+table { max-width: 100%; display: block; overflow-x: auto; }
+@media (prefers-color-scheme: dark) {
+  html, body { background: #1c1c1e !important; color: #e8e8ea !important; }
+  a { color: #64d2ff !important; }
+  * { border-color: #444 !important; }
+}
+mark.gfa-hl { color: inherit; border-radius: 3px; padding: 0 1px; cursor: pointer; }
+mark.gfa-yellow { background: rgba(255, 204, 0, 0.42); }
+mark.gfa-green  { background: rgba(52, 199, 89, 0.35); }
+mark.gfa-blue   { background: rgba(10, 132, 255, 0.30); }
+mark.gfa-pink   { background: rgba(255, 55, 135, 0.30); }
+mark.gfa-note   { border-bottom: 2px dotted currentColor; }
+mark.gfa-flash  { animation: gfaflash 1.6s ease-out; }
+@keyframes gfaflash { 0%, 40% { box-shadow: 0 0 0 4px rgba(255, 159, 10, 0.8); } 100% { box-shadow: none; } }

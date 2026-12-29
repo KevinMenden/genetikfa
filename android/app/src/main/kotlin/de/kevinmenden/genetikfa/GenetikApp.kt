@@ -5,6 +5,7 @@ import android.content.Context
 import de.kevinmenden.genetikfa.data.AppDatabase
 import de.kevinmenden.genetikfa.data.BackupService
 import de.kevinmenden.genetikfa.data.BookStore
+import de.kevinmenden.genetikfa.data.StudyActions
 import de.kevinmenden.genetikfa.data.StudyRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,8 +18,11 @@ class AppContainer(context: Context, val db: AppDatabase) {
     val appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
     val books = BookStore(context, db)
     val study = StudyRepository(db, appVersion)
+    val actions = StudyActions(db)
     val backup = BackupService(context, study)
     val settings = Settings(context)
+    /** Nur für CI: Reader meldet über eine Datei, dass Markierungen gesetzt sind */
+    var ciSignals = false
 }
 
 class Settings(context: Context) {
@@ -32,6 +36,21 @@ class Settings(context: Context) {
     var newCardsPerDay: Int
         get() = prefs.getInt("newCardsPerDay", 20)
         set(v) = prefs.edit().putInt("newCardsPerDay", v).apply()
+
+    /** Schriftgröße im Reader in Prozent */
+    var readerTextZoom: Int
+        get() = prefs.getInt("readerTextZoom", 100)
+        set(v) = prefs.edit().putInt("readerTextZoom", v).apply()
+
+    /** serif, sans oder publisher */
+    var readerFont: String
+        get() = prefs.getString("readerFont", "serif") ?: "serif"
+        set(v) = prefs.edit().putString("readerFont", v).apply()
+
+    /** Mit dem Finger zeichnen (sonst nur mit dem Stift, der Finger scrollt) */
+    var inkWithFinger: Boolean
+        get() = prefs.getBoolean("inkWithFinger", false)
+        set(v) = prefs.edit().putBoolean("inkWithFinger", v).apply()
 }
 
 class GenetikApp : Application() {

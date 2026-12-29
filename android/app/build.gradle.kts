@@ -80,6 +80,8 @@ android {
         getByName("debug").assets.srcDir(file("schemas"))
         // Eingebautes Wissen (Knowledge/ im Repo), sobald vorhanden
         getByName("main").assets.srcDir(rootProject.file("../Knowledge"))
+        // Reader-Skript und -Stil, gemeinsam mit iOS (Shared/reader.js, Shared/reader.css)
+        getByName("main").assets.srcDir(rootProject.file("../Shared"))
     }
 }
 

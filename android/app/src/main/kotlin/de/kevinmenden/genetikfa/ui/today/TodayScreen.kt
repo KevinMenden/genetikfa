@@ -46,7 +46,8 @@ private val german = Locale.GERMANY
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab) -> Unit) {
+fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab) -> Unit, onStartReview: () -> Unit,
+                onOpenBook: (String) -> Unit) {
     val now = remember { System.currentTimeMillis() }
     val startOfDay = remember { LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() }
     val db = container.db
@@ -95,7 +96,7 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     } else {
                         Text(if (dueCount == 0) "Alles erledigt" else "$dueCount fällig", style = MaterialTheme.typography.headlineMedium)
-                        Button(onClick = { onOpenTab(Tab.CARDS) }, enabled = dueCount > 0) { Text("Jetzt lernen") }
+                        Button(onClick = onStartReview) { Text(if (dueCount > 0) "Jetzt lernen" else "Lernen") }
                     }
                 }
             }
@@ -107,7 +108,7 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
                     else {
                         Text(book.title, style = MaterialTheme.typography.titleLarge)
                         book.author?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                        FilledTonalButton(onClick = { onOpenTab(Tab.LIBRARY) }) { Text("Zur Bibliothek") }
+                        FilledTonalButton(onClick = { onOpenBook(book.id) }) { Text("Weiterlesen") }
                     }
                 }
             }

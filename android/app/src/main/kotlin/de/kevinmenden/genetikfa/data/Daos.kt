@@ -20,6 +20,15 @@ interface BookDao {
     @Query("SELECT * FROM books WHERE epubIdentifier = :identifier LIMIT 1")
     suspend fun byIdentifier(identifier: String): BookEntity?
 
+    @Query("SELECT * FROM books WHERE id = :id")
+    fun observe(id: String): Flow<BookEntity?>
+
+    @Query("UPDATE books SET lastHref = :href, lastProgression = :progression, lastOpenedAt = :now WHERE id = :id")
+    suspend fun updateProgress(id: String, href: String, progression: Double, now: Long)
+
+    @Query("UPDATE books SET lastOpenedAt = :now WHERE id = :id")
+    suspend fun markOpened(id: String, now: Long)
+
     @Upsert suspend fun upsert(book: BookEntity)
     @Delete suspend fun delete(book: BookEntity)
 }
@@ -37,6 +46,9 @@ interface HighlightDao {
 
     @Query("SELECT * FROM highlights WHERE id = :id")
     suspend fun get(id: String): HighlightEntity?
+
+    @Query("SELECT * FROM highlights WHERE id = :id")
+    fun observe(id: String): Flow<HighlightEntity?>
 
     @Upsert suspend fun upsert(highlight: HighlightEntity)
     @Delete suspend fun delete(highlight: HighlightEntity)
@@ -59,6 +71,9 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE id = :id")
     suspend fun get(id: String): CardEntity?
 
+    @Query("SELECT * FROM cards WHERE highlightId = :highlightId ORDER BY createdAt")
+    fun observeForHighlight(highlightId: String): Flow<List<CardEntity>>
+
     @Upsert suspend fun upsert(card: CardEntity)
     @Delete suspend fun delete(card: CardEntity)
 }
@@ -73,6 +88,10 @@ interface ReviewDao {
 
     @Query("SELECT * FROM reviews WHERE id = :id")
     suspend fun get(id: String): ReviewEntity?
+
+    /** Erste Wiederholung je Karte (für das Tageslimit neuer Karten) */
+    @Query("SELECT cardId, MIN(reviewedAt) AS firstReviewedAt FROM reviews GROUP BY cardId")
+    fun observeFirstReviews(): Flow<List<FirstReview>>
 
     @Upsert suspend fun upsert(review: ReviewEntity)
 }
@@ -91,3 +110,5 @@ interface VisualDao {
     @Upsert suspend fun upsert(visual: VisualEntity)
     @Delete suspend fun delete(visual: VisualEntity)
 }
+
+data class FirstReview(val cardId: String, val firstReviewedAt: Long)

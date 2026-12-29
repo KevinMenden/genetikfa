@@ -17,7 +17,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -48,7 +48,7 @@ import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LibraryScreen(container: AppContainer) {
+fun LibraryScreen(container: AppContainer, onOpenBook: (String) -> Unit) {
     val books by remember { container.db.books().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -68,13 +68,13 @@ fun LibraryScreen(container: AppContainer) {
         },
     ) { padding ->
         if (books.isEmpty()) {
-            EmptyState(Icons.Outlined.MenuBook, "Noch keine Bücher", "Importiere ein DRM-freies EPUB. Es bleibt nur auf diesem Gerät.",
+            EmptyState(Icons.AutoMirrored.Outlined.MenuBook, "Noch keine Bücher", "Importiere ein DRM-freies EPUB. Es bleibt nur auf diesem Gerät.",
                 Modifier.padding(padding))
         } else {
             LazyVerticalGrid(GridCells.Adaptive(180.dp), Modifier.padding(padding), contentPadding = PaddingValues(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(20.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
                 items(books, key = { it.id }) { book ->
-                    BookTile(book) { scope.launch { snackbar.showSnackbar("Der Reader kommt mit dem nächsten Update.") } }
+                    BookTile(book) { onOpenBook(book.id) }
                 }
             }
         }
