@@ -96,7 +96,7 @@ fun VisualsScreen(
             IconButton(onClick = { creating = true }) { Icon(Icons.Outlined.AutoAwesome, "Mit KI erstellen") }
         })
     }) { p ->
-        Gallery(entries, selected, Modifier.padding(p)) { selected = it.key }
+        Gallery(entries, selected, Modifier.padding(p)) { selected = it.item.key }
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
