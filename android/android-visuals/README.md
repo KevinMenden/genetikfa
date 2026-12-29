@@ -1,6 +1,6 @@
 # Android: android-visuals
 
-Lauf 28, Commit 020c746
+Lauf 30, Commit 16524ad
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
