@@ -125,7 +125,7 @@ class FSRS(
     private fun clampD(d: Double) = min(max(d, 1.0), 10.0)
 
     /** Berechnet den neuen Zustand nach einer Wiederholung. */
-    fun review(state: MemoryState, rating g: Rating, now: Instant): MemoryState {
+    fun review(state: MemoryState, g: Rating, now: Instant): MemoryState {
         var stability: Double
         val difficulty: Double
         if (state.phase == CardPhase.NEW) {

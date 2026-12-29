@@ -19,7 +19,7 @@ fun signingValue(env: String, prop: String): String? = System.getenv(env) ?: key
 
 android {
     namespace = "de.kevinmenden.genetikfa"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         // NIE ändern: neue applicationId = neue App = leere Daten (wie die Bundle-ID unter iOS)

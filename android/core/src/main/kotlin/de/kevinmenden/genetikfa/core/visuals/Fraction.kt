@@ -19,13 +19,18 @@ import kotlin.math.max
  * Im JSON als Text „1/9“; gelesen werden auch Zahlen wie 0.25 und Prozentangaben „25%“.
  */
 @Serializable(with = Fraction.Serializer::class)
-class Fraction private constructor(val numerator: Long, val denominator: Long) : Comparable<Fraction> {
+class Fraction private constructor(
+    val numerator: Long,
+    val denominator: Long,
+    // Nur damit `Fraction(a, b)` auch innerhalb der Klasse über `invoke` läuft und immer gekürzt wird
+    @Suppress("UNUSED_PARAMETER") reduced: Unit,
+) : Comparable<Fraction> {
     companion object {
         operator fun invoke(numerator: Long, denominator: Long = 1): Fraction {
             require(denominator != 0L) { "Nenner 0" }
             val sign = if (denominator < 0) -1 else 1
             val d = max(gcd(abs(numerator), abs(denominator)), 1)
-            return Fraction(sign * numerator / d, sign * denominator / d)
+            return Fraction(sign * numerator / d, sign * denominator / d, Unit)
         }
         operator fun invoke(numerator: Int, denominator: Int = 1) = invoke(numerator.toLong(), denominator.toLong())
 

@@ -44,7 +44,7 @@ data class VisualSpec(
         const val CURRENT_VERSION = 1
 
         /** Kompakt wie Swifts JSONEncoder (für gespeicherte Beschreibungen) */
-        private val compact = Json(GenetikJson) { prettyPrint = false }
+        private val compact = Json(GenetikJson) { prettyPrint = false; prettyPrintIndent = "    " }
 
         fun decode(text: String): VisualSpec = GenetikJson.decodeFromString(Serializer, text)
     }
