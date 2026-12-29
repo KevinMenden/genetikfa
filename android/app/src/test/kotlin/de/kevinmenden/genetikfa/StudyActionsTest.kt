@@ -9,6 +9,7 @@ import de.kevinmenden.genetikfa.core.InkStroke
 import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.TextAnchor
+import de.kevinmenden.genetikfa.core.visuals.VisualExamples
 import de.kevinmenden.genetikfa.data.AppDatabase
 import de.kevinmenden.genetikfa.data.BookStore
 import de.kevinmenden.genetikfa.data.CardEntity
@@ -121,5 +122,37 @@ class StudyActionsTest {
         StudyRepository(other, "test").import(StudyExport.fromJson(json))
         assertEquals(ink, Ink.fromJson(other.highlights().get(h.id)!!.strokesJson))
         other.close()
+    }
+
+    @Test fun visualLifecycleKeepsCardsAndHighlights() = runTest {
+        val example = VisualExamples.all.first { it.id == "example.bayes.xlr-carrier" }
+        val v = actions.saveVisual(example.spec, exampleId = example.id)
+        val h = actions.createHighlight(bookId, anchor, "1.1", "yellow")
+        actions.linkVisual(v.id, h)
+        actions.setVisualFavorite(v.id, true)
+        actions.setVisualNote(v.id, "Bayes immer mit Tabelle")
+        val linked = db.visuals().get(v.id)!!
+        assertEquals(h.id, linked.highlightId)
+        assertEquals(bookId, linked.bookId)
+        assertTrue(linked.favorite)
+        assertEquals("Bayes immer mit Tabelle", linked.noteText)
+        assertEquals(1, db.visuals().observeForBook(bookId).first().size)
+
+        val card = actions.cardFromVisual(linked)!!
+        assertEquals(v.id, db.cards().get(card.id)!!.visualId)
+        assertTrue("Antwort von der App berechnet: ${card.back}", card.back.contains("/"))
+
+        // Markierung löschen: Visualisierung bleibt, Verweis weg
+        actions.deleteHighlight(h.id)
+        assertNull(db.visuals().get(v.id)!!.highlightId)
+        // Visualisierung löschen: Karte bleibt, Verweis weg
+        actions.deleteVisual(v.id)
+        assertNull(db.visuals().get(v.id))
+        assertNull(db.cards().get(card.id)!!.visualId)
+
+        // Export enthält gespeicherte Visualisierungen unverändert
+        val again = actions.saveVisual(example.spec)
+        val export = StudyRepository(db, "test").export()
+        assertEquals(again.specJson, export.visuals!!.single { it.id == again.id }.spec)
     }
 }

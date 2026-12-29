@@ -7,6 +7,8 @@ import de.kevinmenden.genetikfa.core.MemoryState
 import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.TextAnchor
 import de.kevinmenden.genetikfa.core.newId
+import de.kevinmenden.genetikfa.core.visuals.VisualQuiz
+import de.kevinmenden.genetikfa.core.visuals.VisualSpec
 import java.time.Instant
 
 /** Alles, was die Oberfläche am Lernstand ändert. Löscht nie mehr als ausdrücklich verlangt. */
@@ -42,7 +44,53 @@ class StudyActions(private val db: AppDatabase, private val fsrs: FSRS = FSRS())
         for (c in db.cards().all().filter { it.highlightId == id }) {
             db.cards().upsert(c.copy(highlightId = null, modifiedAt = now.toEpochMilli()))
         }
+        for (v in db.visuals().all().filter { it.highlightId == id }) {
+            db.visuals().upsert(v.copy(highlightId = null, modifiedAt = now.toEpochMilli()))
+        }
         db.highlights().delete(h)
+    }
+
+    // Visualisierungen
+
+    /** Speichert eine neue Visualisierung (Beispiel, KI-Ergebnis oder eigene Eingabe) */
+    suspend fun saveVisual(spec: VisualSpec, bookId: String? = null, highlightId: String? = null, exampleId: String? = null,
+                           now: Instant = Instant.now()): VisualEntity {
+        val t = now.toEpochMilli()
+        val v = VisualEntity(id = newId(), title = spec.title, specJson = spec.toJson(), bookId = bookId, highlightId = highlightId,
+            exampleId = exampleId, noteText = "", favorite = false, createdAt = t, modifiedAt = t)
+        db.visuals().upsert(v)
+        return v
+    }
+
+    suspend fun updateVisual(id: String, now: Instant = Instant.now(), change: (VisualEntity) -> VisualEntity) {
+        val v = db.visuals().get(id) ?: return
+        val next = change(v)
+        if (next != v) db.visuals().upsert(next.copy(modifiedAt = now.toEpochMilli()))
+    }
+
+    suspend fun setVisualFavorite(id: String, favorite: Boolean) = updateVisual(id) { it.copy(favorite = favorite) }
+    suspend fun setVisualNote(id: String, text: String) = updateVisual(id) { it.copy(noteText = text) }
+
+    /** Verknüpft mit einer Markierung (null löst); das Buch folgt der Markierung */
+    suspend fun linkVisual(id: String, highlight: HighlightEntity?) =
+        updateVisual(id) { it.copy(highlightId = highlight?.id, bookId = highlight?.bookId ?: it.bookId) }
+
+    /** Löscht nur die Visualisierung; Karteikarten bleiben und verlieren den Verweis */
+    suspend fun deleteVisual(id: String, now: Instant = Instant.now()) = db.withTransaction {
+        val v = db.visuals().get(id) ?: return@withTransaction
+        for (c in db.cards().all().filter { it.visualId == id }) {
+            db.cards().upsert(c.copy(visualId = null, modifiedAt = now.toEpochMilli()))
+        }
+        db.visuals().delete(v)
+    }
+
+    /** Karteikarte aus einer Visualisierung: Frage und Antwort berechnet die App */
+    suspend fun cardFromVisual(visual: VisualEntity, now: Instant = Instant.now()): CardEntity? {
+        val spec = runCatching { VisualSpec.decode(visual.specJson) }.getOrNull() ?: return null
+        val q = VisualQuiz.question(spec)
+        val card = saveCard(null, q.front, q.back, visual.bookId, visual.highlightId, now).copy(visualId = visual.id)
+        db.cards().upsert(card)
+        return card
     }
 
     suspend fun saveCard(existing: CardEntity?, front: String, back: String, bookId: String?, highlightId: String?,

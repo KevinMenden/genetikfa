@@ -42,4 +42,16 @@ start --es tab today;  shot emu-3-heute
 start --es tab notes;  shot emu-4-notizen
 start --ez review true; shot emu-5-lernen
 
+# 4. Visualisierungen: im Reader neben dem Buch und in der Galerie
+start --es open demo-book --es visual example:example.pedigree.ad; shot emu-6-reader-stammbaum 6
+start --es tab visuals --es visual example:example.ideogram.t1122; shot emu-7-ideogramm
+start --es tab visuals --es visual example:example.acmg.frameshift; shot emu-8-acmg
+
+# Abstürze sichtbar machen
+adb logcat -d -b crash > "$OUT/crash-log.txt" 2>/dev/null || true
+if [ -s "$OUT/crash-log.txt" ]; then
+  echo "::error::App ist abgestürzt (siehe crash-log.txt)"; grep -m 20 -E "Exception|Error|at de\.kevinmenden" "$OUT/crash-log.txt"
+  STATUS=1
+fi
+
 exit $STATUS

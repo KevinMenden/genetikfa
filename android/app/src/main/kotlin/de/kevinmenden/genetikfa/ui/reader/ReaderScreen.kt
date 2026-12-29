@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ListAlt
+import androidx.compose.material.icons.outlined.AutoGraph
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.TextFields
@@ -59,16 +60,18 @@ import de.kevinmenden.genetikfa.data.HighlightEntity
 import de.kevinmenden.genetikfa.ui.cards.CardDraft
 import de.kevinmenden.genetikfa.ui.cards.CardEditor
 import de.kevinmenden.genetikfa.ui.notes.HighlightEditor
+import de.kevinmenden.genetikfa.ui.visuals.VisualsPanel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 /** Was im Reader geöffnet werden soll */
-data class ReaderTarget(val bookId: String, val highlightId: String? = null)
+/** [visual]: Visualisierung gleich im Seitenfenster öffnen (Schlüssel wie in der Galerie) */
+data class ReaderTarget(val bookId: String, val highlightId: String? = null, val visual: String? = null)
 
 /** Seitenleiste des Readers (Tablet rechts, Handy als Blatt von unten) */
-private enum class Panel { NONE, HIGHLIGHTS, TOC, SEARCH }
+private enum class Panel { NONE, HIGHLIGHTS, TOC, SEARCH, VISUALS }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,7 +85,7 @@ fun ReaderScreen(container: AppContainer, target: ReaderTarget, onClose: () -> U
         Scaffold(topBar = { TopAppBar(title = {}, navigationIcon = { BackButton(onClose) }) }) { Box(Modifier.padding(it)) }
         return
     }
-    ReaderContent(container, b, target.highlightId, onClose)
+    ReaderContent(container, b, target.highlightId, onClose, target.visual)
 }
 
 @Composable
@@ -91,14 +94,16 @@ private fun BackButton(onClick: () -> Unit) =
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReaderContent(container: AppContainer, book: BookEntity, initialHighlightId: String?, onClose: () -> Unit) {
+private fun ReaderContent(container: AppContainer, book: BookEntity, initialHighlightId: String?, onClose: () -> Unit,
+                          initialVisual: String? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val pkg = remember(book.id) { container.books.pkg(book) }
     val root = remember(book.id) { container.books.folder(book) }
     val controller = remember(book.id) { ReaderController(context, root) }
     val highlights by remember(book.id) { container.db.highlights().observeForBook(book.id) }.collectAsStateWithLifecycle(null)
-    var panel by rememberSaveable { mutableStateOf(Panel.NONE) }
+    var panel by rememberSaveable { mutableStateOf(if (initialVisual != null) Panel.VISUALS else Panel.NONE) }
+    var panelVisual by rememberSaveable { mutableStateOf(initialVisual) }
     var editing by remember { mutableStateOf<String?>(null) }
     var editingWithInk by remember { mutableStateOf(false) }
     var cardDraft by remember { mutableStateOf<CardDraft?>(null) }
@@ -163,6 +168,7 @@ private fun ReaderContent(container: AppContainer, book: BookEntity, initialHigh
                         PanelToggle(panel, Panel.SEARCH, { panel = it }) { Icon(Icons.Outlined.Search, "Suchen") }
                         PanelToggle(panel, Panel.TOC, { panel = it }) { Icon(Icons.AutoMirrored.Outlined.ListAlt, "Inhalt") }
                         PanelToggle(panel, Panel.HIGHLIGHTS, { panel = it }) { Icon(Icons.Outlined.Bookmarks, "Markierungen") }
+                        PanelToggle(panel, Panel.VISUALS, { panel = it }) { Icon(Icons.Outlined.AutoGraph, "Visualisierungen") }
                         DisplayMenu(zoom, font,
                             onZoom = { zoom = it; container.settings.readerTextZoom = it; controller.setTextZoom(it) },
                             onFont = { font = it; container.settings.readerFont = it.key; controller.setFont(it) }) {
@@ -190,9 +196,11 @@ private fun ReaderContent(container: AppContainer, book: BookEntity, initialHigh
                 }
                 if (wide && panel != Panel.NONE) {
                     VerticalDivider()
-                    Surface(Modifier.width(400.dp).fillMaxHeight(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Surface(Modifier.width(if (panel == Panel.VISUALS) 560.dp else 400.dp).fillMaxHeight(),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow) {
                         PanelContent(panel, container, controller, pkg, root, highlights.orEmpty(),
-                            onOpenHighlight = { editingWithInk = false; editing = it.id }, onClose = { panel = Panel.NONE })
+                            onOpenHighlight = { editingWithInk = false; editing = it.id }, onClose = { panel = Panel.NONE },
+                            book = book, visual = panelVisual, onVisual = { panelVisual = it })
                     }
                 }
             }
@@ -202,7 +210,7 @@ private fun ReaderContent(container: AppContainer, book: BookEntity, initialHigh
                 Box(Modifier.fillMaxHeight(0.85f)) {
                     PanelContent(panel, container, controller, pkg, root, highlights.orEmpty(),
                         onOpenHighlight = { editingWithInk = false; editing = it.id }, onClose = { panel = Panel.NONE },
-                        closeOnNavigate = true)
+                        closeOnNavigate = true, book = book, visual = panelVisual, onVisual = { panelVisual = it })
                 }
             }
         }
@@ -230,6 +238,9 @@ private fun PanelContent(
     onOpenHighlight: (HighlightEntity) -> Unit,
     onClose: () -> Unit,
     closeOnNavigate: Boolean = false,
+    book: BookEntity,
+    visual: String?,
+    onVisual: (String?) -> Unit,
 ) {
     fun navigated() { if (closeOnNavigate) onClose() }
     when (panel) {
@@ -239,6 +250,9 @@ private fun PanelContent(
         Panel.TOC -> TocPanel(pkg, controller.currentHref) { controller.load(it); navigated() }
         Panel.SEARCH -> SearchPanel(root, pkg) { hit, query ->
             controller.load(hit.href, ReaderController.PendingScroll.Find(query)); navigated()
+        }
+        Panel.VISUALS -> VisualsPanel(container, book.id, visual, onVisual) { h ->
+            controller.load(h.href, ReaderController.PendingScroll.Highlight(h.id)); navigated()
         }
         Panel.NONE -> Unit
     }

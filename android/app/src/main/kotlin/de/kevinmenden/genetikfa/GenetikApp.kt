@@ -2,7 +2,11 @@ package de.kevinmenden.genetikfa
 
 import android.app.Application
 import android.content.Context
+import de.kevinmenden.genetikfa.data.AiService
+import de.kevinmenden.genetikfa.data.AiSettings
 import de.kevinmenden.genetikfa.data.AppDatabase
+import de.kevinmenden.genetikfa.data.KnowledgeBase
+import de.kevinmenden.genetikfa.data.SecretStore
 import de.kevinmenden.genetikfa.data.BackupService
 import de.kevinmenden.genetikfa.data.BookStore
 import de.kevinmenden.genetikfa.data.StudyActions
@@ -21,6 +25,10 @@ class AppContainer(context: Context, val db: AppDatabase) {
     val actions = StudyActions(db)
     val backup = BackupService(context, study)
     val settings = Settings(context)
+    val secrets = SecretStore(context)
+    val aiSettings = AiSettings(context)
+    val knowledge = KnowledgeBase(context)
+    val ai = AiService(secrets, aiSettings, knowledge)
     /** Nur für CI: Reader meldet über eine Datei, dass Markierungen gesetzt sind */
     var ciSignals = false
 }

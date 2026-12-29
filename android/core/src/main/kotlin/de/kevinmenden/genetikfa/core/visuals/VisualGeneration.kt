@@ -69,9 +69,15 @@ object VisualGeneration {
 
     @Serializable data class Message(val role: String, val content: String)
 
-    /** Nachrichten für einen ersten Versuch; bei einer Korrektur werden Antwort und Fehler angehängt */
-    fun messages(topic: String, kind: Kind, previous: Pair<String, List<String>>? = null): List<Message> {
-        val m = mutableListOf(Message("system", systemPrompt), Message("user", userPrompt(topic, kind)))
+    /**
+     * Nachrichten für einen ersten Versuch; bei einer Korrektur werden Antwort und Fehler angehängt.
+     * [context] ist das Referenzwissen aus `Knowledge/` (siehe [de.kevinmenden.genetikfa.core.Knowledge]).
+     * Es steht als eigener Abschnitt nach dem System-Prompt in derselben Systemnachricht, weil nicht
+     * jeder Anbieter mehrere Systemnachrichten annimmt. Buchtext wird nie gesendet.
+     */
+    fun messages(topic: String, kind: Kind, previous: Pair<String, List<String>>? = null, context: String? = null): List<Message> {
+        val system = if (context.isNullOrBlank()) systemPrompt else "$systemPrompt\n\n# Referenzwissen\n\n$context"
+        val m = mutableListOf(Message("system", system), Message("user", userPrompt(topic, kind)))
         if (previous != null) {
             m += Message("assistant", previous.first)
             m += Message("user", "Die App hat Fehler gefunden: " + previous.second.joinToString(" ") +
@@ -168,6 +174,51 @@ object VisualGeneration {
             throw GenerationException.InvalidJSON((e.message ?: e.toString()).take(300))
         }.copy(source = VisualSource(VisualSource.Kind.AI, model, date), version = VisualSpec.CURRENT_VERSION)
         return spec to spec.validate()
+    }
+}
+
+/**
+ * Ablauf einer Erzeugung wie in der iOS-App: bei „keine Anbieter“ schrittweise lockern (zählt nicht als Versuch),
+ * höchstens zwei Antworten, beim zweiten Mal mit den gefundenen Fehlern als Korrekturauftrag.
+ * [send] schickt den Anfragetext ab (blockierend) und wirft bei HTTP-Fehlern; [onReply] verbucht die Kosten.
+ */
+class VisualGenerator(
+    private val send: (body: String) -> VisualGeneration.Reply,
+    private val onReply: (VisualGeneration.Reply) -> Unit = {},
+    private val now: () -> Instant = Instant::now,
+) {
+    data class Result(val spec: VisualSpec, val problems: List<String>, val cost: Double, val note: String?, val usedContext: Boolean)
+
+    fun generate(rawTopic: String, kind: VisualGeneration.Kind, model: String, context: String? = null): Result {
+        val topic = VisualGeneration.checkTopic(rawTopic)
+        var messages = VisualGeneration.messages(topic, kind, context = context)
+        var total = 0.0
+        var last: Pair<VisualSpec, List<String>>? = null
+        var routing = VisualGeneration.Routing.STRICT
+        var attempt = 0
+        while (attempt < 2) {
+            val reply = try {
+                send(VisualGeneration.requestBody(model, messages, routing))
+            } catch (e: Exception) {
+                if (!VisualGeneration.isNoEndpoint(e)) throw e
+                routing = routing.next ?: throw e
+                continue
+            }
+            attempt += 1
+            total += maxOf(reply.cost ?: 0.0, 0.0)
+            onReply(reply)
+            try {
+                val parsed = VisualGeneration.parseSpec(reply.content, reply.model ?: model, now())
+                last = parsed
+                if (parsed.second.isEmpty() || attempt == 2) break
+                messages = VisualGeneration.messages(topic, kind, previous = reply.content to parsed.second, context = context)
+            } catch (e: VisualGeneration.GenerationException) {
+                if (attempt == 2) throw e
+                messages = VisualGeneration.messages(topic, kind, previous = reply.content to listOf(e.message ?: "Fehler"), context = context)
+            }
+        }
+        val (spec, problems) = last ?: throw VisualGeneration.GenerationException.NoContent()
+        return Result(spec, problems, total, routing.note, !context.isNullOrBlank())
     }
 }
 
