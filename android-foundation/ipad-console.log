@@ -1,0 +1,59 @@
+=== 0-aufwaermen (-reader)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/C2FEF05E-389D-43C1-BEE0-441FA26B9B37/Library/Application Support/Books/demo-191BD691-5FAE-46CE-9187-7402CACD424C/OEBPS/kap1.xhtml (existiert: true)
+[Reader] Skript bereit
+[Reader] Kapitel geladen: OEBPS/kap1.xhtml
+[Reader] Markierungen gesetzt: 2/2
+de.kevinmenden.genetikfa: 12748
+=== 1-heute (-tab today)
+de.kevinmenden.genetikfa: 14854
+=== 2-bibliothek (-tab library)
+de.kevinmenden.genetikfa: 16507
+=== 3-reader (-reader)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/C2FEF05E-389D-43C1-BEE0-441FA26B9B37/Library/Application Support/Books/demo-A14C4FDE-5A32-4E8F-B028-45E29D8DE52A/OEBPS/kap1.xhtml (existiert: true)
+[Reader] Skript bereit
+[Reader] Kapitel geladen: OEBPS/kap1.xhtml
+[Reader] Markierungen gesetzt: 2/2
+de.kevinmenden.genetikfa: 16985
+=== 4-notizen (-tab notes)
+de.kevinmenden.genetikfa: 18143
+=== 5-karten (-tab cards)
+de.kevinmenden.genetikfa: 19067
+=== 6-lernen (-review)
+=== 8-visualisierungen (-tab visuals)
+de.kevinmenden.genetikfa: 20310
+=== 9a-stammbaum (-visual example.pedigree.ad)
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+de.kevinmenden.genetikfa: 20673
+=== 9b-bayes (-visual example.bayes.xlr-carrier)
+de.kevinmenden.genetikfa: 21259
+=== 9c-kreuzung (-visual example.punnett.xlr)
+de.kevinmenden.genetikfa: 21696
+=== 9d-repeats (-visual example.repeats.fmr1)
+de.kevinmenden.genetikfa: 22032
+=== 9e-vergleich (-visual example.comparison.pws-as)
+de.kevinmenden.genetikfa: 22416
+=== 9f-ablauf (-visual example.flow.diagnostics)
+de.kevinmenden.genetikfa: 22898
+=== 9g-reader-visualisierung (-reader -visuals-panel example.pedigree.ad)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/C2FEF05E-389D-43C1-BEE0-441FA26B9B37/Library/Application Support/Books/demo-6662A69B-5422-4F64-97C1-39015FBCAEC8/OEBPS/kap1.xhtml (existiert: true)
+[Reader] Skript bereit
+[Reader] Kapitel geladen: OEBPS/kap1.xhtml
+[Reader] Markierungen gesetzt: 2/2
+de.kevinmenden.genetikfa: 23301
+=== 9h-chromosomen (-visual example.ideogram.t1122)
+de.kevinmenden.genetikfa: 24540
+=== 9i-robertson (-visual example.ideogram.rob1421)
+de.kevinmenden.genetikfa: 25614
+=== 9j-imprinting (-visual example.imprinting.pws-as)
+de.kevinmenden.genetikfa: 26676
+=== 9k-acmg (-visual example.acmg.borderline)
+de.kevinmenden.genetikfa: 27305
+=== 9l-region15q (-visual example.ideogram.15q)
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+de.kevinmenden.genetikfa: 27697
+=== 7-reader-dunkel (-reader)
+[Reader] lade /Users/runner/Library/Developer/CoreSimulator/Devices/12ADF36D-B41E-411A-BDD3-93D78C3A2E08/data/Containers/Data/Application/C2FEF05E-389D-43C1-BEE0-441FA26B9B37/Library/Application Support/Books/demo-CDCCBE0E-806D-48AA-91EC-612A44B9303F/OEBPS/kap1.xhtml (existiert: true)
+[Reader] Skript bereit
+[Reader] Kapitel geladen: OEBPS/kap1.xhtml
+[Reader] Markierungen gesetzt: 2/2
+de.kevinmenden.genetikfa: 28099
