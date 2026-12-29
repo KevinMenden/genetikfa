@@ -153,6 +153,6 @@ class StudyActionsTest {
         // Export enthält gespeicherte Visualisierungen unverändert
         val again = actions.saveVisual(example.spec)
         val export = StudyRepository(db, "test").export()
-        assertEquals(again.specJson, export.visuals.single { it.id == again.id }.spec)
+        assertEquals(again.specJson, export.visuals!!.single { it.id == again.id }.spec)
     }
 }
