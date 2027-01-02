@@ -28,7 +28,7 @@ Referenz ist `scripts/build_context.py`; die App setzt dasselbe um und muss `con
 
 1. Text normalisieren: Kleinbuchstaben, `ß` → `ss`, alle Nicht-Wort-Zeichen zu Leerzeichen.
 2. Themen bewerten: Stichwort als ganzes Wort enthalten = 3 Punkte (bis 4 Zeichen: 2), Titelwort (über 4 Zeichen, nicht generisch) = 2 Punkte. Ab 2 Punkten zählt ein Thema, höchstens 2 Themen.
-3. Erkrankungen: zuerst direkt genannte (Name oder Synonym ab 5 Zeichen, längster Treffer zuerst; Gensymbol in Großbuchstaben), dann ein einzelnes Wort, das einen Krankheitsnamen anführt (kürzester Name), dann die Orphanet-Codes der Themen. Höchstens 4.
+3. Erkrankungen: zuerst direkt genannte (Name oder Synonym ab 5 Zeichen, auch ohne angehängtes „-Syndrom“/„-Krankheit“, längster Treffer zuerst; ein Gensymbol in Großbuchstaben zählt nur, wenn keine Erkrankung beim Namen genannt ist), dann ein einzelnes Wort, das einen Krankheitsnamen anführt (kürzester Name), dann die Orphanet-Codes der Themen. Höchstens 4.
 4. Baustein: Anweisung, Notizen, je Erkrankung Erbgang, Beginn, Prävalenz, bis zu 8 ursächliche Gene, Definition. Höchstens 9.000 Zeichen.
 5. Der Baustein wird als eigene Nachricht nach dem System-Prompt und vor dem Thema gesendet. Gibt es keinen Treffer, wird nichts mitgeschickt.
 

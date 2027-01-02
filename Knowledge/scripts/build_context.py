@@ -24,7 +24,8 @@ MIN_TOPIC_SCORE = 2
 # Wörter, die in vielen Titeln und Krankheitsnamen vorkommen und nichts unterscheiden
 GENERIC = {"syndrom", "syndrome", "erkrankung", "erkrankungen", "krankheit", "disease", "erbliche", "erblicher",
            "genetische", "genetik", "angeborene", "familiäre", "hereditäre", "störung", "störungen", "mangel",
-           "stammbaum", "risiko", "kreuzungsschema"}
+           "stammbaum", "risiko", "kreuzungsschema", "alpha", "beta", "gamma", "delta", "kongenitale",
+           "kongenitales", "primäre", "isolierte", "isoliertes", "hydrops"}
 
 INSTRUCTION = (
     "Unten steht Referenzwissen aus geprüften Quellen (eigene Themennotizen und Orphanet). "
@@ -38,6 +39,14 @@ def norm(s: str) -> str:
     s = unicodedata.normalize("NFC", s).lower().replace("ß", "ss")
     s = re.sub(r"[^\w*]+", " ", s)
     return f" {s.strip()} "
+
+
+SUFFIXES = ("syndrom", "syndrome", "krankheit", "disease", "erkrankung")
+
+
+def strip_generic_suffix(name: str) -> str:
+    words = norm(name).split()
+    return " ".join(words[:-1]) if len(words) > 1 and words[-1] in SUFFIXES else name
 
 
 def contains(haystack: str, needle: str) -> bool:
@@ -78,12 +87,17 @@ def match_diseases(query: str, topics: list[dict], diseases: dict) -> list[dict]
     direct = []  # (Länge des getroffenen Namens, Eintrag): genauere (längere) Treffer zuerst
     for d in diseases["diseases"]:
         names = [d["nameDe"], d["nameEn"], *d.get("synonymsDe", []), *d.get("synonymsEn", [])]
+        # Auch ohne angehängtes „-Syndrom“/„-Krankheit“ („Li-Fraumeni“ trifft „Li-Fraumeni-Syndrom“)
+        names += [short for n in names if (short := strip_generic_suffix(n)) != n]
         hit = max((len(n) for n in names if len(n) >= 5 and contains(q, n)), default=0)
         if hit:
             direct.append((hit, d))
         elif raw_tokens and d.get("type") == "Disease" and any(
                 g["symbol"] in raw_tokens and g["association"].startswith("causal") for g in d.get("genes", [])):
             direct.append((0, d))
+    # Gensymbole nur, wenn keine Erkrankung beim Namen genannt wurde (TP53 gehört zu vielen Tumoren)
+    if any(h for h, _ in direct):
+        direct = [x for x in direct if x[0]]
     direct.sort(key=lambda x: -x[0])
     picked.extend(d for _, d in direct[:MAX_DISEASES])
     # Einzelnes Wort, das einen Krankheitsnamen anführt („Gaucher“ → Gaucher-Krankheit): kürzester Name gewinnt
