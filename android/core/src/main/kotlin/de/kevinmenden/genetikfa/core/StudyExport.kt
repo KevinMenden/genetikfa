@@ -20,6 +20,10 @@ data class StudyExport(
     val reviews: List<ReviewRecord>,
     /** Seit App 0.3; fehlt in älteren Exporten */
     val visuals: List<VisualRecord>? = null,
+    /** Seit Android-App mit Falltraining: eigene und KI-Fälle (eingebaute stecken in der App); fehlt in älteren Exporten */
+    val cases: List<CaseRecord>? = null,
+    /** Seit Android-App mit Falltraining: bearbeitete Fälle */
+    val caseAttempts: List<CaseAttemptRecord>? = null,
 ) {
     @Serializable
     data class BookRef(
@@ -73,6 +77,38 @@ data class StudyExport(
         val favorite: Boolean,
         @Serializable(with = InstantIso8601::class) val createdAt: Instant,
         @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+    )
+
+    @Serializable
+    data class CaseRecord(
+        val id: String,
+        val title: String,
+        /** Der Fall als JSON-Text (`CaseSpec`), unverändert */
+        val spec: String,
+        @Serializable(with = InstantIso8601::class) val createdAt: Instant,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+    )
+
+    @Serializable
+    data class CaseAttemptRecord(
+        val id: String,
+        /** Kennung des Falls (eingebaut: Dateiname in Knowledge/cases) */
+        val caseID: String,
+        val steps: List<CaseStepRecord>,
+        @Serializable(with = InstantIso8601::class) val startedAt: Instant,
+        @Serializable(with = InstantIso8601::class) val finishedAt: Instant? = null,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+    )
+
+    @Serializable
+    data class CaseStepRecord(
+        /** Schrittnummer ab 0 */
+        val index: Int,
+        /** right, partial, wrong */
+        val grade: String,
+        val score: Double,
+        /** Ihre Antwort als Text (zum Nachlesen) */
+        val answer: String = "",
     )
 
     @Serializable

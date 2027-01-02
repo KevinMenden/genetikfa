@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "dmd-junge",
+  "title": "Vierjähriger mit Gangstörung",
+  "topic": "dmd-bmd",
+  "area": "neuro",
+  "orpha": [98896],
+  "status": "entwurf",
+  "teaser": "Ein Junge stolpert häufig und kommt nur mühsam vom Boden hoch.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Die Kinderneurologie überweist Jonas, 4 Jahre (erfundener Fall). Er stolpert häufig, kann schlecht Treppen steigen und richtet sich vom Boden nur mit Abstützen an den eigenen Beinen auf. Die Waden sind kräftig. Die Kreatinkinase (CK) liegt bei 15.000 U/l.",
+      "question": "Was willst du in der Anamnese und Familienanamnese wissen?",
+      "task": {"type": "checklist", "points": [
+        "Motorische Meilensteine (freies Laufen, Rennen, Springen) und ob sich die Schwäche verschlechtert",
+        "Kognitive und sprachliche Entwicklung",
+        "Stammbaum über mindestens drei Generationen, besonders Männer auf der mütterlichen Seite",
+        "Herz und Atmung (Belastbarkeit, Infekte)",
+        "Blutsverwandtschaft der Eltern"
+      ]},
+      "explanation": "Proximale Schwäche mit Gowers-Zeichen, Wadenhypertrophie und stark erhöhter CK im Kleinkindalter sprechen für eine Dystrophinopathie. Der Stammbaum klärt, ob es weitere Betroffene in der mütterlichen Linie gibt."
+    },
+    {
+      "stage": "pedigree",
+      "info": "Der Bruder der Mutter ist mit 19 Jahren an einer „Muskelkrankheit“ verstorben. Die Mutter, ihre Schwester und die Großmutter sind gesund. Die Schwester der Mutter hat zwei gesunde Söhne. Jonas hat eine gesunde Schwester (8 Jahre).",
+      "visual": {
+        "title": "Stammbaum der Familie",
+        "content": {"kind": "pedigree", "pedigree": {"people": [
+          {"id": "I-1", "sex": "male"},
+          {"id": "I-2", "sex": "female"},
+          {"id": "II-1", "sex": "male", "affected": true, "deceased": true, "father": "I-1", "mother": "I-2", "label": "† 19 J."},
+          {"id": "II-2", "sex": "female", "father": "I-1", "mother": "I-2", "label": "Mutter"},
+          {"id": "II-3", "sex": "male"},
+          {"id": "II-4", "sex": "female", "father": "I-1", "mother": "I-2", "label": "Tante"},
+          {"id": "II-5", "sex": "male"},
+          {"id": "III-1", "sex": "female", "father": "II-3", "mother": "II-2", "label": "8 J."},
+          {"id": "III-2", "sex": "male", "affected": true, "proband": true, "father": "II-3", "mother": "II-2", "label": "Jonas, 4 J."},
+          {"id": "III-3", "sex": "male", "father": "II-5", "mother": "II-4"},
+          {"id": "III-4", "sex": "male", "father": "II-5", "mother": "II-4"}
+        ]}}
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {"type": "inheritance", "expected": ["AR", "XLR"]},
+      "explanation": "Betroffen sind nur Männer, verbunden über eine gesunde Frau: typisch X-chromosomal-rezessiv. Autosomal-rezessiv ist formal nicht ausgeschlossen, bräuchte aber einen zufällig ebenfalls heterozygoten eingeheirateten Vater und passt nicht zum betroffenen Onkel mütterlicherseits."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Diagnose ist am wahrscheinlichsten?",
+      "task": {"type": "choice", "options": [
+        {"text": "Muskeldystrophie Duchenne", "correct": true},
+        {"text": "Muskeldystrophie Becker", "note": "Auch Dystrophinopathie, beginnt aber meist später und verläuft langsamer; der Onkel starb mit 19."},
+        {"text": "Spinale Muskelatrophie", "note": "Autosomal-rezessiv, CK allenfalls leicht erhöht, keine Wadenhypertrophie."},
+        {"text": "Myotone Dystrophie Typ 1", "note": "Autosomal-dominant mit Myotonie; passt nicht zur stark erhöhten CK und zum Stammbaum."}
+      ]},
+      "explanation": "Beginn im Kleinkindalter, Gowers-Zeichen, Wadenhypertrophie, CK weit über das Zehnfache erhöht und ein früh verstorbener Onkel mütterlicherseits: Duchenne."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche genetische Diagnostik veranlasst du zuerst?",
+      "task": {"type": "tests", "required": ["mlpa"], "acceptable": ["singleGene", "panel"]},
+      "explanation": "Rund zwei Drittel bis drei Viertel der Betroffenen haben eine Deletion oder Duplikation einzelner Exons im DMD-Gen, deshalb zuerst MLPA. Ist sie unauffällig, folgt die Sequenzierung des DMD-Gens (Punktmutationen), alternativ ein Panel. Eine Muskelbiopsie ist heute meist nicht mehr nötig."
+    },
+    {
+      "stage": "finding",
+      "info": "MLPA: hemizygote Deletion der Exons 48 bis 50 im DMD-Gen.",
+      "question": "Wie ordnest du den Befund ein?",
+      "task": {"type": "choice", "options": [
+        {"text": "Die Deletion verschiebt das Leseraster (out of frame), es entsteht kein funktionsfähiges Dystrophin: passt zu Duchenne", "correct": true},
+        {"text": "Die Deletion erhält das Leseraster (in frame): spricht für Becker", "note": "Exon 48 bis 50 zusammen verschieben das Leseraster."},
+        {"text": "Der Befund ist unklar (VUS), weitere Untersuchungen nötig", "note": "Eine Deletion mehrerer Exons in DMD bei passendem Bild ist eindeutig."}
+      ]},
+      "explanation": "Leseraster-Regel: Out-of-frame-Deletionen führen meist zu Duchenne, In-frame-Deletionen zu Becker (mit Ausnahmen). Die genaue Variante ist auch für mutationsspezifische Therapieansätze wie Exon-Skipping wichtig."
+    },
+    {
+      "stage": "counselling",
+      "info": "Die Mutter wird getestet und trägt dieselbe Deletion. Ihre Schwester (die Tante, II-4) hat zwei gesunde Söhne und möchte wissen, wie wahrscheinlich sie Anlageträgerin ist. Sie ist noch nicht getestet.",
+      "visual": {
+        "title": "Bayes: Ist die Tante Anlageträgerin?",
+        "summary": "Die Großmutter hat einen betroffenen Sohn und eine Tochter mit der Deletion, sie ist also Anlageträgerin. Die Tante hat a priori 1/2; ihre zwei gesunden Söhne senken das Risiko.",
+        "content": {"kind": "bayes", "bayes": {
+          "question": "Tante (II-4), Mutter Anlageträgerin, zwei gesunde Söhne",
+          "hypotheses": [
+            {"label": "Anlageträgerin", "prior": "1/2"},
+            {"label": "keine Anlageträgerin", "prior": "1/2"}
+          ],
+          "observations": [
+            {"label": "Zwei gesunde Söhne", "likelihoods": ["1/4", "1"]}
+          ],
+          "followUp": {"label": "Risiko für einen betroffenen Sohn in der nächsten Schwangerschaft", "factors": ["1/4", "0"]}
+        }}
+      },
+      "question": "Wie hoch ist die Wahrscheinlichkeit, dass die Tante Anlageträgerin ist?",
+      "task": {"type": "risk", "label": "Anlageträgerin", "from": "bayesPosterior", "hypothesis": 0, "value": "1/5"},
+      "explanation": "A priori 1/2. Bedingt: Träger mit zwei gesunden Söhnen (1/2)² = 1/4, Nichtträger 1. Gemeinsam 1/8 und 1/2, a posteriori 1/8 ÷ (1/8 + 4/8) = 1/5. Sicherheit bringt hier aber die gezielte Untersuchung der familiären Deletion bei der Tante."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist ihr Risiko, in der nächsten Schwangerschaft einen betroffenen Sohn zu bekommen (ohne Testung)?",
+      "task": {"type": "risk", "label": "Betroffener Sohn", "from": "bayesFollowUp", "value": "1/20"},
+      "explanation": "1/5 (Anlageträgerin) × 1/2 (Sohn) × 1/2 (X mit Deletion) = 1/20, also 5 %."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch in die Beratung der Familie?",
+      "task": {"type": "checklist", "points": [
+        "Gezielte Anlageträgerdiagnostik für die Tante anbieten",
+        "Anlageträgerinnen: Risiko für Kardiomyopathie, kardiologische Kontrollen",
+        "Schwester von Jonas: Anlageträgertestung in der Regel erst, wenn sie selbst entscheiden kann",
+        "Möglichkeiten bei Kinderwunsch: Pränataldiagnostik, Präimplantationsdiagnostik",
+        "Multidisziplinäre Betreuung für Jonas, Kontakt zu Selbsthilfe"
+      ]},
+      "explanation": "Die Beratung umfasst die Familie, nicht nur den Indexpatienten. Untersuchungen Minderjähriger ohne gesundheitlichen Nutzen im Kindesalter werden aufgeschoben (GenDG, Recht auf Nichtwissen)."
+    }
+  ],
+  "keyPoints": [
+    "Dystrophinopathie: erst MLPA (Deletionen/Duplikationen), dann Sequenzierung",
+    "Leseraster-Regel: out of frame meist Duchenne, in frame meist Becker",
+    "Großmutter mit betroffenem Sohn und Anlageträgerin-Tochter ist obligate Anlageträgerin",
+    "Gesunde Söhne senken per Bayes das Anlageträgerinnen-Risiko; gezielte Testung ist besser"
+  ]
+}

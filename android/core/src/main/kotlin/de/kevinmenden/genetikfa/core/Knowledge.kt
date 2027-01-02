@@ -73,7 +73,10 @@ class Knowledge(
     // Normalisierte Namen einmal vorberechnen (8 000+ Einträge)
     private val normalizedNames by lazy {
         diseases.diseases.associateWith { d ->
-            (listOf(d.nameDe, d.nameEn) + d.synonymsDe + d.synonymsEn).filter { it.length >= 5 }.map { it.length to norm(it).trim() }
+            val names = listOf(d.nameDe, d.nameEn) + d.synonymsDe + d.synonymsEn
+            // Auch ohne angehängtes „-Syndrom“/„-Krankheit“ (wie Python)
+            (names + names.map(::stripGenericSuffix).filterIndexed { i, short -> short != names[i] })
+                .filter { it.length >= 5 }.map { it.length to norm(it).trim() }
         }
     }
     private val firstWords by lazy {
@@ -102,7 +105,9 @@ class Knowledge(
             else if (rawTokens.isNotEmpty() && d.type == "Disease" &&
                 d.genes.any { it.symbol in rawTokens && it.association.startsWith("causal") }) direct += 0 to d
         }
-        picked += direct.sortedByDescending { it.first }.take(MAX_DISEASES).map { it.second }
+        // Gensymbole nur, wenn keine Erkrankung beim Namen genannt wurde (TP53 gehört zu vielen Tumoren)
+        val named = if (direct.any { it.first > 0 }) direct.filter { it.first > 0 } else direct
+        picked += named.sortedByDescending { it.first }.take(MAX_DISEASES).map { it.second }
         val words = q.trim().split(' ').filter { it.length >= 5 && it !in GENERIC }
         for (w in words) {
             if (picked.size >= MAX_DISEASES) break
@@ -175,7 +180,16 @@ class Knowledge(
 
         val GENERIC = setOf("syndrom", "syndrome", "erkrankung", "erkrankungen", "krankheit", "disease", "erbliche", "erblicher",
             "genetische", "genetik", "angeborene", "familiäre", "hereditäre", "störung", "störungen", "mangel",
-            "stammbaum", "risiko", "kreuzungsschema")
+            "stammbaum", "risiko", "kreuzungsschema", "alpha", "beta", "gamma", "delta", "kongenitale",
+            "kongenitales", "primäre", "isolierte", "isoliertes", "hydrops")
+
+        private val SUFFIXES = setOf("syndrom", "syndrome", "krankheit", "disease", "erkrankung")
+
+        /** Wie `strip_generic_suffix` in Python: „Li-Fraumeni-Syndrom“ → „li fraumeni“ */
+        fun stripGenericSuffix(name: String): String {
+            val words = norm(name).trim().split(' ').filter { it.isNotEmpty() }
+            return if (words.size > 1 && words.last() in SUFFIXES) words.dropLast(1).joinToString(" ") else name
+        }
 
         private val LEADING_TYPES = setOf("Disease", "Clinical group", "Malformation syndrome")
 
