@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "id": "gjb2-schwerhoerigkeit",
+  "title": "Neugeborenen-Hörscreening auffällig",
+  "topic": "hoerstoerungen",
+  "area": "sinne-niere",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Ein Mädchen fällt im Hörscreening auf; die Eltern hören normal.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Hanna, 6 Wochen (erfundener Fall), hat eine beidseitige hochgradige Innenohrschwerhörigkeit, bestätigt nach auffälligem Neugeborenen-Hörscreening. CMV negativ. Die Eltern und der ältere Bruder hören normal. Sonst keine Auffälligkeiten.",
+      "question": "Was gehört zur Abklärung einer angeborenen Hörstörung?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Konnatale CMV-Infektion ausschließen (früh, z. B. Guthrie-Karte oder Urin)",
+          "Familienanamnese, Konsanguinität",
+          "Hinweise auf ein Syndrom (Augen, Nieren, Pigmentierung, Halsfisteln)",
+          "EKG wegen Jervell-Lange-Nielsen-Syndrom",
+          "Bildgebung des Innenohrs"
+        ]
+      },
+      "explanation": "Über die Hälfte der angeborenen Hörstörungen ist genetisch, meist nicht-syndromal und autosomal-rezessiv. Die CMV-Infektion ist die wichtigste nicht-genetische Ursache."
+    },
+    {
+      "stage": "pedigree",
+      "visual": {
+        "title": "Stammbaum der Familie",
+        "content": {
+          "kind": "pedigree",
+          "pedigree": {
+            "people": [
+              {
+                "id": "I-1",
+                "sex": "male",
+                "label": "Vater"
+              },
+              {
+                "id": "I-2",
+                "sex": "female",
+                "label": "Mutter"
+              },
+              {
+                "id": "II-1",
+                "sex": "male",
+                "father": "I-1",
+                "mother": "I-2",
+                "label": "4 J."
+              },
+              {
+                "id": "II-2",
+                "sex": "female",
+                "affected": true,
+                "proband": true,
+                "father": "I-1",
+                "mother": "I-2",
+                "label": "Hanna"
+              }
+            ]
+          }
+        }
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {
+        "type": "inheritance",
+        "expected": [
+          "AR"
+        ]
+      },
+      "explanation": "Gesunde Eltern und eine betroffene Tochter passen zu autosomal-rezessiv. X-chromosomal-rezessiv würde einen betroffenen Vater erfordern, dominante Formen einen betroffenen Elternteil (außer de novo)."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "panel"
+        ],
+        "acceptable": [
+          "singleGene",
+          "exome"
+        ]
+      },
+      "explanation": "Ein Hörstörungs-Panel mit CNV-Analyse. GJB2 ist die häufigste Ursache, oft wird es zuerst untersucht. STRC-Deletionen werden mit Standard-NGS leicht übersehen."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: GJB2 c.35delG homozygot.",
+      "question": "Was besprichst du zur Therapie?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Frühe Versorgung mit Cochlea-Implantat ist aussichtsreich",
+            "correct": true
+          },
+          {
+            "text": "Das Hören wird sich noch normalisieren",
+            "correct": false
+          },
+          {
+            "text": "Eine Hörstörung durch GJB2 schreitet immer schnell fort",
+            "correct": false,
+            "note": "Sie ist meist stabil."
+          }
+        ]
+      },
+      "explanation": "GJB2-bedingte Hörstörungen sind meist nicht-syndromal und stabil. Das Innenohr ist sonst intakt, daher profitieren Kinder gut von einer frühen Cochlea-Implantation."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Wiederholungsrisiko für ein weiteres Kind der Eltern?",
+      "task": {
+        "type": "risk",
+        "label": "Kind mit Hörstörung",
+        "value": "1/4"
+      },
+      "explanation": "Beide Eltern sind heterozygote Anlageträger: 1/4. Der gesunde Bruder ist mit 2/3 Anlageträger."
+    }
+  ],
+  "keyPoints": [
+    "Angeborene Hörstörung: meist genetisch, nicht-syndromal, autosomal-rezessiv; CMV ausschließen.",
+    "GJB2 (c.35delG) häufigste Ursache; Panel mit CNV (STRC).",
+    "EKG an Jervell-Lange-Nielsen denken; frühe CI-Versorgung."
+  ]
+}

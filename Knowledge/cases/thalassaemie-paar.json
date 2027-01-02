@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "thalassaemie-paar",
+  "title": "Mikrozytäre Anämie in der Schwangerschaft",
+  "topic": "haemoglobinopathien",
+  "area": "blut",
+  "orpha": [
+    848
+  ],
+  "status": "entwurf",
+  "teaser": "Eine Schwangere hat eine Mikrozytose trotz normaler Eisenwerte.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Elif, 29, 10. Schwangerschaftswoche (erfundener Fall). Hb leicht erniedrigt, MCV 64 fl, MCH 20 pg, Ferritin normal. Beide Familien stammen aus der Türkei.",
+      "question": "Was klärst du?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Eisenmangel ausschließen (Ferritin)",
+          "Herkunft der Familien (Mittelmeerraum, Naher Osten, Südostasien, Afrika)",
+          "Blutarmut oder Transfusionen bei Verwandten",
+          "Blutbild des Partners"
+        ]
+      },
+      "explanation": "Eine Mikrozytose mit normalem Ferritin spricht für eine Thalassämie-Anlage. Entscheidend ist, ob auch der Partner Anlageträger ist."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du bei Elif?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "biochemical"
+        ],
+        "acceptable": [
+          "targeted",
+          "singleGene"
+        ]
+      },
+      "explanation": "Hb-Analyse (HPLC oder Elektrophorese). Ein HbA2 über 3,5 % spricht für eine β-Thalassämie-Anlage; bei normalem HbA2 an eine α-Thalassämie denken. Dann Molekulargenetik."
+    },
+    {
+      "stage": "finding",
+      "info": "Elif: HbA2 5,2 %, HBB-Variante nachgewiesen. Ihr Partner Murat hat ebenfalls eine Mikrozytose und eine HBB-Variante (β⁰).",
+      "question": "Was bedeutet das für ihr Kind?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Das Paar hat ein Risiko von 1/4 für ein Kind mit β-Thalassaemia major",
+            "correct": true
+          },
+          {
+            "text": "Das Kind wird höchstens Anlageträger",
+            "correct": false,
+            "note": "Beide Eltern sind Anlageträger."
+          },
+          {
+            "text": "Das Risiko betrifft nur Söhne",
+            "correct": false,
+            "note": "Autosomal-rezessiv, beide Geschlechter."
+          }
+        ]
+      },
+      "explanation": "Zwei heterozygote Eltern: 1/4 homozygot oder compound-heterozygot (Major), 1/2 Anlageträger, 1/4 ohne Anlage."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko für ein Kind mit β-Thalassaemia major?",
+      "task": {
+        "type": "risk",
+        "label": "Kind erkrankt",
+        "value": "1/4"
+      },
+      "explanation": "Autosomal-rezessiv, beide Eltern heterozygot: 1/4."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was kannst du dem Paar in dieser Schwangerschaft anbieten?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Chorionzottenbiopsie ab der 11. Woche mit gezielter Untersuchung beider Varianten",
+          "Information über Krankheit und Therapie (Transfusionen, Chelation, Stammzelltransplantation, Gentherapie)",
+          "Bei künftigen Schwangerschaften auch PID möglich",
+          "Verwandte über das Angebot einer Trägertestung informieren"
+        ]
+      },
+      "explanation": "Die Varianten beider Eltern sind bekannt, daher ist eine gezielte Pränataldiagnostik früh möglich. Die Entscheidung trifft das Paar nach ergebnisoffener Beratung."
+    }
+  ],
+  "keyPoints": [
+    "Mikrozytose bei normalem Ferritin: an Thalassämie-Anlage denken.",
+    "HbA2 > 3,5 % spricht für β-Thalassämie-Anlage, normales HbA2 für α-Thalassämie.",
+    "Beide Partner Anlageträger: 1/4, gezielte Pränataldiagnostik möglich."
+  ]
+}

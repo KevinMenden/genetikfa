@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "id": "haemochromatose-bruder",
+  "title": "Hohes Ferritin beim Bruder",
+  "topic": "haemochromatose",
+  "area": "stoffwechsel",
+  "orpha": [
+    465508
+  ],
+  "status": "entwurf",
+  "teaser": "Bei einem Mann mit erhöhten Leberwerten ist das Ferritin stark erhöht.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Thomas, 46 (erfundener Fall), hat leicht erhöhte Leberwerte. Ferritin 1.400 µg/l, Transferrinsättigung 78 %. Er trinkt wenig Alkohol. Er hat eine Schwester (43) und zwei Kinder.",
+      "question": "Was klärst du zuerst?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Transferrinsättigung zusätzlich zum Ferritin",
+          "Andere Ursachen eines hohen Ferritins (Entzündung, Alkohol, Fettleber)",
+          "Symptome: Müdigkeit, Gelenkschmerzen (MCP 2 und 3), Diabetes, Hautfarbe",
+          "Familienanamnese"
+        ]
+      },
+      "explanation": "Ferritin steigt auch bei Entzündung und Fettleber. Eine erhöhte Transferrinsättigung spricht für eine Eisenüberladung."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "targeted"
+        ],
+        "acceptable": [
+          "singleGene"
+        ]
+      },
+      "explanation": "Genotypisierung von HFE auf p.(Cys282Tyr) und p.(His63Asp). Bei Ferritin über 1.000 µg/l ist eine Leberbeteiligung wahrscheinlicher; Fibrose abklären."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: HFE p.(Cys282Tyr) homozygot.",
+      "question": "Wie ordnest du das Ergebnis ein?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "HFE-Hämochromatose, autosomal-rezessiv",
+            "correct": true
+          },
+          {
+            "text": "Er ist nur Anlageträger",
+            "correct": false,
+            "note": "Er ist homozygot."
+          },
+          {
+            "text": "Der Befund erklärt die Laborwerte nicht",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "C282Y homozygot mit erhöhter Transferrinsättigung und Ferritin sichert die Diagnose. Die Therapie sind Aderlässe."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko, dass seine Schwester ebenfalls homozygot ist?",
+      "task": {
+        "type": "risk",
+        "label": "Schwester homozygot",
+        "value": "1/4"
+      },
+      "explanation": "Die Eltern sind (mindestens) heterozygot: 1/4 homozygot, 1/2 heterozygot. Wegen der niedrigen Penetranz, besonders bei Frauen, ist sie trotzdem vielleicht nie krank."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gilt für seine Kinder?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Sie sind mindestens heterozygot; die Partnerin testen klärt das Risiko",
+            "correct": true
+          },
+          {
+            "text": "Sie erkranken sicher",
+            "correct": false
+          },
+          {
+            "text": "Sie haben kein erhöhtes Risiko",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "Alle Kinder erben ein C282Y. Ist die Partnerin nicht Anlageträgerin (Heterozygotenfrequenz etwa 1 auf 10), sind die Kinder nur heterozygot. Alternativ im Erwachsenenalter Eisenwerte bestimmen."
+    }
+  ],
+  "keyPoints": [
+    "HFE-Hämochromatose: C282Y homozygot, AR, niedrige Penetranz (Männer häufiger).",
+    "Transferrinsättigung und Ferritin; Therapie Aderlass.",
+    "Geschwister: 1/4 homozygot; Kinder mindestens heterozygot, Partnertestung."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "id": "hcm-sportler",
+  "title": "Synkope beim Fußball",
+  "topic": "kardiomyopathien",
+  "area": "herz",
+  "orpha": [
+    155
+  ],
+  "status": "entwurf",
+  "teaser": "Ein 16-Jähriger bricht beim Training zusammen; das Echo zeigt eine verdickte Herzwand.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Lukas, 16 (erfundener Fall), hatte eine Synkope beim Fußballtraining. Echo: Septumdicke 22 mm. Sein Vater hat seit einigen Jahren einen ICD wegen HCM. Der Großvater väterlicherseits starb mit 45 plötzlich.",
+      "question": "Was fragst du in der Familienanamnese?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Plötzliche Todesfälle, v. a. in jungem Alter",
+          "Herzschrittmacher, ICD, Herzinsuffizienz bei Verwandten",
+          "Drei Generationen, beide Seiten",
+          "Sportliche Belastung, Synkopen"
+        ]
+      },
+      "explanation": "Hypertrophe Kardiomyopathie ist häufig (etwa 1 auf 500) und meist autosomal-dominant. Plötzliche Todesfälle in der Familie sind für die Risikoeinschätzung wichtig."
+    },
+    {
+      "stage": "pedigree",
+      "info": "Lukas' Vater hat eine HCM, ebenso der Großvater väterlicherseits. Lukas' Schwester (13) und die Mutter sind gesund.",
+      "visual": {
+        "title": "Stammbaum der Familie",
+        "content": {
+          "kind": "pedigree",
+          "pedigree": {
+            "people": [
+              {
+                "id": "I-1",
+                "sex": "male",
+                "affected": true,
+                "deceased": true,
+                "label": "† 45 J., plötzlich"
+              },
+              {
+                "id": "I-2",
+                "sex": "female"
+              },
+              {
+                "id": "II-1",
+                "sex": "male",
+                "affected": true,
+                "father": "I-1",
+                "mother": "I-2",
+                "label": "Vater, ICD"
+              },
+              {
+                "id": "II-2",
+                "sex": "female"
+              },
+              {
+                "id": "II-3",
+                "sex": "female",
+                "father": "I-1",
+                "mother": "I-2",
+                "label": "Tante, 48 J."
+              },
+              {
+                "id": "III-1",
+                "sex": "male",
+                "affected": true,
+                "proband": true,
+                "father": "II-1",
+                "mother": "II-2",
+                "label": "Lukas, 16 J."
+              },
+              {
+                "id": "III-2",
+                "sex": "female",
+                "father": "II-1",
+                "mother": "II-2",
+                "label": "13 J."
+              }
+            ]
+          }
+        }
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {
+        "type": "inheritance",
+        "expected": [
+          "AD"
+        ]
+      },
+      "explanation": "Die Weitergabe vom Vater auf den Sohn schließt X-chromosomal und mitochondrial aus. Drei Generationen in Folge mit gesunden eingeheirateten Partnerinnen sprechen für autosomal-dominant."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche genetische Untersuchung veranlasst du und bei wem?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "panel"
+        ],
+        "acceptable": [
+          "exome"
+        ]
+      },
+      "explanation": "Ein Kardiomyopathie-Panel beim Indexpatienten (Lukas oder der Vater). Es soll auch Phänokopien wie Morbus Fabry, PRKAG2 und LAMP2 erfassen. Die Ausbeute liegt bei etwa 30–40 %."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: pathogene Variante in MYBPC3, heterozygot bei Lukas und seinem Vater.",
+      "question": "Was folgt für die Familie?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Prädiktive Testung von Verwandten auf die Variante anbieten",
+            "correct": true
+          },
+          {
+            "text": "Variantenträger klinisch regelmäßig untersuchen",
+            "correct": true
+          },
+          {
+            "text": "Negativ getestete Verwandte brauchen kein Screening mehr",
+            "correct": true
+          },
+          {
+            "text": "Die Schwester erst mit 18 untersuchen",
+            "correct": false,
+            "note": "Bei HCM beginnt das Screening schon im Kindesalter, die Erkrankung kann sich früh zeigen."
+          }
+        ]
+      },
+      "explanation": "Mit einer gesicherten Variante ist die Kaskadentestung möglich. Negativ Getestete sind entlastet. Ohne Variante würde man alle Verwandten 1. Grades wiederholt mit EKG und Echo untersuchen."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko, dass Lukas' Schwester die Variante trägt?",
+      "task": {
+        "type": "risk",
+        "label": "Schwester trägt die Variante",
+        "value": "1/2"
+      },
+      "explanation": "Autosomal-dominant, Vater heterozygot: 1/2. Die Penetranz ist altersabhängig; auch Trägerinnen können lange gesund bleiben."
+    }
+  ],
+  "keyPoints": [
+    "HCM meist AD, MYBPC3 und MYH7 am häufigsten, altersabhängige Penetranz.",
+    "Panel beim Indexpatienten inklusive Phänokopien (Fabry, PRKAG2, LAMP2).",
+    "Kaskadentestung ab dem Kindesalter; ohne Variante klinisches Screening der Verwandten."
+  ]
+}

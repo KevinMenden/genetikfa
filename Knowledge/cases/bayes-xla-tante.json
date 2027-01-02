@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "id": "bayes-xla-tante",
+  "title": "Drei gesunde Söhne, Bruder mit Immundefekt",
+  "topic": "bayes-risiko",
+  "area": "beratung",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Eine Frau, deren Bruder einen X-chromosomalen Immundefekt hatte, fragt nach ihrem Risiko.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Sandra, 38 (erfundener Fall). Ihr Bruder hatte eine X-chromosomale Agammaglobulinämie (BTK), gesichert. Auch ein Sohn ihrer Tante mütterlicherseits ist betroffen. Sandra hat drei gesunde Söhne mit normalen Immunglobulinen. Ihre Nichte fragt über sie nach, ob sie selbst Überträgerin sein könnte.",
+      "question": "Was musst du wissen, um ihr Risiko abzuschätzen?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Gesicherte Diagnose und Variante beim Bruder",
+          "Weitere Betroffene in der Familie, v. a. mütterlicherseits",
+          "Ist die Mutter sicher Anlageträgerin?",
+          "Ihre Kinder, v. a. Söhne, und deren Gesundheit"
+        ]
+      },
+      "explanation": "Bei X-chromosomal-rezessiven Erkrankungen entscheidet, ob die Mutter der Ratsuchenden sicher Anlageträgerin ist. Gesunde Söhne der Ratsuchenden senken ihr Risiko."
+    },
+    {
+      "stage": "counselling",
+      "question": "Die Mutter hat einen betroffenen Sohn, ihre Schwester ebenfalls. Was folgt daraus für Sandras Mutter?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Sie ist sicher (obligat) Anlageträgerin",
+            "correct": true,
+            "note": "Betroffener Sohn und betroffener Neffe über die mütterliche Linie."
+          },
+          {
+            "text": "Sie ist zu 2/3 Anlageträgerin",
+            "correct": false,
+            "note": "2/3 gilt bei einem isolierten Fall ohne weitere Betroffene."
+          },
+          {
+            "text": "Sie ist zu 1/2 Anlageträgerin",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "Ein betroffener Sohn und ein betroffener Verwandter in der mütterlichen Linie machen die Mutter zur obligaten Anlageträgerin. Neumutation beim Sohn ist dann praktisch ausgeschlossen."
+    },
+    {
+      "stage": "counselling",
+      "visual": {
+        "title": "Bayes: Ist Sandra Anlageträgerin?",
+        "summary": "Die Mutter ist obligate Anlageträgerin. Sandra hat a priori 1/2; drei gesunde Söhne senken das Risiko.",
+        "content": {
+          "kind": "bayes",
+          "bayes": {
+            "question": "Sandra, Mutter obligate Anlageträgerin, drei gesunde Söhne",
+            "hypotheses": [
+              {
+                "label": "Anlageträgerin",
+                "prior": "1/2"
+              },
+              {
+                "label": "keine Anlageträgerin",
+                "prior": "1/2"
+              }
+            ],
+            "observations": [
+              {
+                "label": "Drei gesunde Söhne",
+                "likelihoods": [
+                  "1/8",
+                  "1"
+                ]
+              }
+            ],
+            "followUp": {
+              "label": "Risiko für ein betroffenes Kind in der nächsten Schwangerschaft",
+              "factors": [
+                "1/4",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      "question": "Wie wahrscheinlich ist Sandra Anlageträgerin, wenn man ihre drei gesunden Söhne berücksichtigt?",
+      "task": {
+        "type": "risk",
+        "label": "Anlageträgerin",
+        "value": "1/9",
+        "from": "bayesPosterior",
+        "hypothesis": 0
+      },
+      "explanation": "A priori 1/2. Bedingt: Trägerin mit drei gesunden Söhnen (1/2)³ = 1/8, Nichtträgerin 1. Gemeinsam 1/16 und 8/16, a posteriori 1/16 ÷ 9/16 = 1/9."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch wäre das Risiko für ein betroffenes Kind in einer weiteren Schwangerschaft (Geschlecht unbekannt)?",
+      "task": {
+        "type": "risk",
+        "label": "Betroffenes Kind",
+        "value": "1/36",
+        "from": "bayesFollowUp",
+        "hypothesis": 0
+      },
+      "explanation": "1/9 (Trägerin) × 1/4 (Sohn und Anlage geerbt) = 1/36."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Was bietest du Sandra an, um Klarheit zu schaffen?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "targeted"
+        ],
+        "acceptable": []
+      },
+      "explanation": "Die familiäre BTK-Variante ist bekannt, also gezielte Untersuchung bei Sandra. Das Ergebnis ersetzt die Bayes-Rechnung. Ihre Nichte kann sich ebenfalls beraten lassen; sie hat a priori das Risiko ihrer Mutter mal 1/2."
+    }
+  ],
+  "keyPoints": [
+    "Obligate Anlageträgerin: betroffener Sohn und weiterer Betroffener in der mütterlichen Linie.",
+    "Gesunde Söhne senken das Trägerrisiko: (1/2)ⁿ als bedingte Wahrscheinlichkeit.",
+    "Ist die Variante bekannt, ersetzt die gezielte Testung die Rechnung."
+  ]
+}

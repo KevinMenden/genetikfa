@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "id": "lkg-spalte",
+  "title": "Neugeborenes mit Spalte, Eltern planen weitere Kinder",
+  "topic": "multifaktoriell",
+  "area": "grundlagen",
+  "orpha": [
+    1991
+  ],
+  "status": "entwurf",
+  "teaser": "Ein Paar fragt nach dem Wiederholungsrisiko, nachdem ihr erstes Kind mit einer Spalte geboren wurde.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Emil, 3 Monate (erfundener Fall), wurde mit einer einseitigen Lippen-Kiefer-Gaumenspalte geboren und ist bereits operiert. Sonst entwickelt er sich unauffällig. Die Eltern sind gesund und wünschen sich ein zweites Kind.",
+      "question": "Was klärst du, bevor du über Wiederholungsrisiken sprichst?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Isolierte Spalte oder weitere Fehlbildungen und Auffälligkeiten",
+          "Familienanamnese für Spalten und andere Fehlbildungen",
+          "Schwangerschaft: Medikamente (z. B. Antiepileptika), Alkohol, Rauchen, Diabetes",
+          "Untersuchung der Eltern auf Mikroformen (Lippenkerbe, Uvula bifida, Unterlippenfisteln)"
+        ]
+      },
+      "explanation": "Vor einer empirischen Risikoangabe muss ein Syndrom ausgeschlossen werden. Unterlippenfisteln sprechen zum Beispiel für ein Van-der-Woude-Syndrom (AD, IRF6), das Wiederholungsrisiko wäre dann 50 %."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Keine weiteren Auffälligkeiten, die Familie ist unauffällig. Welches Vererbungsmodell liegt am ehesten zugrunde?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Multifaktoriell (Schwellenwertmodell)",
+            "correct": true,
+            "note": "Viele Varianten mit kleinem Effekt plus Umwelt."
+          },
+          {
+            "text": "Autosomal-dominant mit reduzierter Penetranz",
+            "correct": false,
+            "note": "Passt eher zu syndromalen Formen wie Van-der-Woude."
+          },
+          {
+            "text": "Autosomal-rezessiv",
+            "correct": false,
+            "note": "Für isolierte Spalten nicht typisch."
+          },
+          {
+            "text": "Chromosomal",
+            "correct": false,
+            "note": "Bei isolierter Spalte ohne weitere Befunde selten."
+          }
+        ]
+      },
+      "explanation": "Isolierte Lippen-Kiefer-Gaumenspalten folgen dem Schwellenwertmodell. Die Risiken stammen aus Familienstudien (empirisch)."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist etwa das Wiederholungsrisiko für ein weiteres Kind?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Etwa 3–5 %",
+            "correct": true
+          },
+          {
+            "text": "Etwa 25 %",
+            "correct": false,
+            "note": "Das wäre ein rezessives Risiko."
+          },
+          {
+            "text": "Etwa 50 %",
+            "correct": false,
+            "note": "Das wäre ein dominantes Risiko."
+          },
+          {
+            "text": "Nicht erhöht",
+            "correct": false,
+            "note": "Für Verwandte 1. Grades ist das Risiko deutlich höher als in der Bevölkerung."
+          }
+        ]
+      },
+      "explanation": "Nach einem betroffenen Kind gesunder Eltern liegt das empirische Risiko bei etwa 3–5 %. Die Faustregel nach Edwards (Wurzel aus der Populationshäufigkeit) führt in dieselbe Größenordnung."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wodurch würde das Wiederholungsrisiko steigen?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Weitere betroffene Familienmitglieder",
+            "correct": true
+          },
+          {
+            "text": "Schwere Ausprägung, z. B. beidseitige Spalte",
+            "correct": true
+          },
+          {
+            "text": "Engerer Verwandtschaftsgrad zur betroffenen Person",
+            "correct": true
+          },
+          {
+            "text": "Ein gesundes zweites Kind",
+            "correct": false,
+            "note": "Ein gesundes Kind verändert das empirische Risiko kaum."
+          }
+        ]
+      },
+      "explanation": "Mehr Betroffene, schwerere Ausprägung und engere Verwandtschaft bedeuten, dass die Familie mehr Anlage trägt. Dazu kommt der Carter-Effekt: Ist das seltener betroffene Geschlecht erkrankt, ist das Risiko für Angehörige höher."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was kannst du der Familie für eine weitere Schwangerschaft anbieten?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Folsäure perikonzeptionell",
+          "Verzicht auf Rauchen und Alkohol, Medikamente vorab prüfen",
+          "Detaillierter Ultraschall (Lippenspalte ab dem 2. Trimenon meist erkennbar)",
+          "Kontakt zu Spaltzentrum und Selbsthilfe"
+        ]
+      },
+      "explanation": "Eine sichere Prävention gibt es nicht. Folsäure wird für alle Schwangeren empfohlen; ob sie Spalten verhindert, ist weniger gut belegt als für Neuralrohrdefekte."
+    }
+  ],
+  "keyPoints": [
+    "Vor einer empirischen Risikoangabe ein Syndrom ausschließen (Eltern auf Mikroformen untersuchen).",
+    "Isolierte LKG-Spalte: multifaktoriell, Wiederholungsrisiko etwa 3–5 %.",
+    "Risiko steigt mit mehr Betroffenen, schwerer Ausprägung und engerer Verwandtschaft."
+  ]
+}

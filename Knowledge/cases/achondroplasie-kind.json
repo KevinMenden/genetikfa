@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "achondroplasie-kind",
+  "title": "Kurze Arme und Beine im Ultraschall",
+  "topic": "skelettdysplasien",
+  "area": "bindegewebe",
+  "orpha": [
+    15
+  ],
+  "status": "entwurf",
+  "teaser": "In der 30. Woche fallen kurze Röhrenknochen auf; nach der Geburt bestätigt sich ein Kleinwuchs.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Jonas, Neugeborener (erfundener Fall). In der 30. Woche fielen im Ultraschall kurze Femora auf. Nach der Geburt: kurze Oberarme und Oberschenkel, großer Kopf, flache Nasenwurzel. Beide Eltern sind normal groß, der Vater ist 44.",
+      "question": "Was fragst du die Eltern und worauf achtest du beim Neugeborenen?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Körpergröße der Eltern, Kleinwuchs in der Familie",
+          "Alter des Vaters",
+          "Rhizomele Verkürzung, Makrozephalie, Mittelgesichtshypoplasie, Dreizackhand",
+          "Atmung und Schlafapnoen"
+        ]
+      },
+      "explanation": "Kurze Röhrenknochen im 3. Trimenon und das typische Bild nach der Geburt sprechen für eine Achondroplasie. Die Eltern sind meist normal groß."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "targeted"
+        ],
+        "acceptable": [
+          "singleGene",
+          "panel"
+        ]
+      },
+      "explanation": "Bei typischem Bild gezielte Untersuchung von FGFR3 auf p.(Gly380Arg), die bei fast allen Betroffenen vorliegt. Bei untypischem Bild ein Skelettdysplasie-Panel."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: FGFR3 c.1138G>A, p.(Gly380Arg), heterozygot.",
+      "question": "Wie ist die Variante am wahrscheinlichsten entstanden?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "De novo, meist auf dem väterlichen Allel",
+            "correct": true,
+            "note": "Väterlicher Alterseffekt."
+          },
+          {
+            "text": "Von einem gesunden Elternteil vererbt",
+            "correct": false,
+            "note": "Die Penetranz ist vollständig."
+          },
+          {
+            "text": "Autosomal-rezessiv von beiden Eltern",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "Etwa 80 % der Fälle sind de novo, fast immer auf dem väterlichen Allel, mit steigender Rate bei höherem väterlichem Alter."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko für Jonas' spätere Kinder mit einer normal großen Partnerin?",
+      "task": {
+        "type": "risk",
+        "label": "Kind mit Achondroplasie",
+        "value": "1/2"
+      },
+      "explanation": "Autosomal-dominant mit vollständiger Penetranz: 1/2. Haben beide Partner eine Achondroplasie, ist 1/4 homozygot und nicht lebensfähig."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört zur Betreuung im ersten Lebensjahr?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Foramen-magnum-Stenose abklären (MRT, Schlaflabor)",
+          "Wachstumskurven für Achondroplasie",
+          "Therapie mit Vosoritid besprechen",
+          "Otitiden und Hörvermögen, später Spinalkanalstenose"
+        ]
+      },
+      "explanation": "Die Enge am Foramen magnum kann im Säuglingsalter zu Apnoen und plötzlichem Tod führen. Vosoritid verbessert das Wachstum."
+    }
+  ],
+  "keyPoints": [
+    "Achondroplasie: FGFR3 p.(Gly380Arg), AD, etwa 80 % de novo mit väterlichem Alterseffekt.",
+    "Kinder eines Betroffenen 1/2; zwei betroffene Eltern: 1/4 homozygot letal.",
+    "Säugling: Foramen-magnum-Stenose beachten."
+  ]
+}
