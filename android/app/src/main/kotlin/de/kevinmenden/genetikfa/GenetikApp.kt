@@ -45,6 +45,18 @@ class Settings(context: Context) {
         get() = prefs.getInt("newCardsPerDay", 20)
         set(v) = prefs.edit().putInt("newCardsPerDay", v).apply()
 
+    /**
+     * Lesefortschritt zu Tagesbeginn (für das Leseziel im Lernplan). Beim ersten Aufruf des Tages
+     * wird der aktuelle Stand gemerkt. Nur ein Hilfswert, kein Lernstand.
+     */
+    fun readingStart(bookId: String, today: LocalDate, current: Double): Double {
+        val key = "$today|$bookId"
+        val saved = prefs.getString("readingStart", null)
+        if (saved != null && saved.substringBeforeLast('|') == key) saved.substringAfterLast('|').toDoubleOrNull()?.let { return minOf(it, current) }
+        prefs.edit().putString("readingStart", "$key|$current").apply()
+        return current
+    }
+
     /** Schriftgröße im Reader in Prozent */
     var readerTextZoom: Int
         get() = prefs.getInt("readerTextZoom", 100)

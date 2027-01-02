@@ -116,3 +116,15 @@ data class CaseAttemptEntity(
     val finishedAt: Long?,
     val modifiedAt: Long,
 )
+
+/** Selbsteinschätzung zu einem Thema (aus dem Lernplan, nach dem Lesen der Themennotiz) */
+@Entity(tableName = "topic_checks", indices = [Index("topicId")])
+data class TopicCheckEntity(
+    @PrimaryKey val id: String,
+    /** Kennung aus Knowledge/topics.json */
+    val topicId: String,
+    /** Rating.value (1–4): unsicher, lückenhaft, sitzt, sicher */
+    val rating: Int,
+    val checkedAt: Long,
+    val modifiedAt: Long,
+)

@@ -119,4 +119,17 @@ class ScreenshotTest {
     @Test fun phoneCase() = screen("phone-4-fall") {
         RootScreen(container, initialTab = Tab.CASES, initialCase = "pws-neugeborenes")
     }
+
+    @Test fun plan() = screen("tablet-17-lernplan") {
+        RootScreen(container, initialTab = Tab.TODAY, initiallyShowPlan = true)
+    }
+
+    @Test fun topic() = screen("tablet-18-thema") {
+        RootScreen(container, initialTab = Tab.TODAY, initialTopic = "hardy-weinberg")
+    }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phonePlan() = screen("phone-5-lernplan") {
+        RootScreen(container, initialTab = Tab.TODAY, initiallyShowPlan = true)
+    }
 }

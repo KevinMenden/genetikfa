@@ -61,6 +61,21 @@ class DatabaseTest {
         db.close()
     }
 
+    /** Version 2 (Falltraining) → 3 (Lernplan): Durchgänge bleiben, Selbsteinschätzungen sind nutzbar */
+    @Test fun version2MigratesTo3WithData() {
+        helper.createDatabase("migration-2-3", 2).use { db ->
+            db.execSQL("INSERT INTO case_attempts (id, caseId, stepsJson, startedAt, finishedAt, modifiedAt) VALUES ('A1', 'dmd-junge', '[]', 1, 2, 2)")
+            db.execSQL("INSERT INTO cards (id, bookId, highlightId, visualId, front, back, phase, stability, difficulty, due, lastReview, reps, lapses, createdAt, modifiedAt) " +
+                "VALUES ('C1', NULL, NULL, NULL, 'Frage', 'Antwort', 0, 0, 0, 0, NULL, 0, 0, 0, 0)")
+        }
+        val db = helper.runMigrationsAndValidate("migration-2-3", 3, true, *AppDatabase.MIGRATIONS)
+        db.query("SELECT finishedAt FROM case_attempts WHERE id = 'A1'").use { c -> assertTrue(c.moveToFirst()); assertEquals(2L, c.getLong(0)) }
+        db.query("SELECT front FROM cards WHERE id = 'C1'").use { c -> assertTrue(c.moveToFirst()); assertEquals("Frage", c.getString(0)) }
+        db.execSQL("INSERT INTO topic_checks (id, topicId, rating, checkedAt, modifiedAt) VALUES ('T1', 'erbgaenge-mendel', 3, 1, 1)")
+        db.query("SELECT COUNT(*) FROM topic_checks").use { c -> assertTrue(c.moveToFirst()); assertEquals(1, c.getInt(0)) }
+        db.close()
+    }
+
     @Test fun exportImportRoundTrip() = runTest {
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
         val books = BookStore(context, db)
@@ -75,8 +90,11 @@ class DatabaseTest {
         BookStore(context, other).ensureDemoBook()
         val summary = StudyRepository(other, "test").import(StudyExport.fromJson(export.toJson()))
         assertTrue(export.caseAttempts!!.isNotEmpty())
-        assertEquals(export.cards.size + export.highlights.size + export.reviews.size + export.visuals!!.size + export.caseAttempts!!.size,
-            summary.inserted)
+        assertTrue(export.topicChecks!!.isNotEmpty())
+        assertEquals(export.cards.size + export.highlights.size + export.reviews.size + export.visuals!!.size + export.caseAttempts!!.size +
+            export.topicChecks!!.size, summary.inserted)
+        assertEquals(StudyExport.fromJson(export.toJson()).topicChecks!!.sortedBy { it.id },
+            StudyRepository(other, "test").export().topicChecks!!.sortedBy { it.id })
         // Durchgänge kommen unverändert an (Vergleich nach JSON, der Export speichert nur Sekunden)
         assertEquals(StudyExport.fromJson(export.toJson()).caseAttempts!!.sortedBy { it.id },
             StudyRepository(other, "test").export().caseAttempts!!.sortedBy { it.id })

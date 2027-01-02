@@ -40,6 +40,8 @@ fun VisualEntity.toRecord() = StudyExport.VisualRecord(
     id, title, specJson, bookId, highlightId, exampleId, noteText, favorite, createdAt.instant(), modifiedAt.instant(),
 )
 
+fun TopicCheckEntity.toRecord() = StudyExport.TopicCheckRecord(id, topicId, Rating.of(rating), checkedAt.instant(), modifiedAt.instant())
+
 fun CaseEntity.toRecord() = StudyExport.CaseRecord(id, title, specJson, createdAt.instant(), modifiedAt.instant())
 
 fun CaseAttemptEntity.toRecord() = StudyExport.CaseAttemptRecord(
@@ -82,6 +84,8 @@ fun StudyExport.ReviewRecord.toEntity() = ReviewEntity(id, cardID, rating.value,
 fun StudyExport.VisualRecord.toEntity(bookId: String?) = VisualEntity(
     id, title, spec, bookId, highlightID, exampleID, noteText, favorite, createdAt.toEpochMilli(), modifiedAt.toEpochMilli(),
 )
+
+fun StudyExport.TopicCheckRecord.toEntity() = TopicCheckEntity(id, topicID, rating.value, checkedAt.toEpochMilli(), modifiedAt.toEpochMilli())
 
 fun StudyExport.CaseRecord.toEntity() = CaseEntity(id, title, spec, createdAt.toEpochMilli(), modifiedAt.toEpochMilli())
 

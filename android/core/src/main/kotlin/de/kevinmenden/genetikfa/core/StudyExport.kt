@@ -24,6 +24,8 @@ data class StudyExport(
     val cases: List<CaseRecord>? = null,
     /** Seit Android-App mit Falltraining: bearbeitete Fälle */
     val caseAttempts: List<CaseAttemptRecord>? = null,
+    /** Seit Android-App mit Lernplan: Selbsteinschätzungen zu Themen */
+    val topicChecks: List<TopicCheckRecord>? = null,
 ) {
     @Serializable
     data class BookRef(
@@ -109,6 +111,16 @@ data class StudyExport(
         val score: Double,
         /** Ihre Antwort als Text (zum Nachlesen) */
         val answer: String = "",
+    )
+
+    @Serializable
+    data class TopicCheckRecord(
+        val id: String,
+        /** Kennung aus Knowledge/topics.json */
+        val topicID: String,
+        val rating: Rating,
+        @Serializable(with = InstantIso8601::class) val checkedAt: Instant,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
     )
 
     @Serializable

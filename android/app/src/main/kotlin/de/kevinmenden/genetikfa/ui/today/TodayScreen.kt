@@ -27,6 +27,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +43,10 @@ import de.kevinmenden.genetikfa.core.cases.CaseReview
 import de.kevinmenden.genetikfa.ui.cases.caseStatuses
 import de.kevinmenden.genetikfa.ui.cases.color
 import de.kevinmenden.genetikfa.ui.cases.rememberAllCases
+import de.kevinmenden.genetikfa.ui.plan.PlanCard
+import de.kevinmenden.genetikfa.ui.plan.PlanScreen
+import de.kevinmenden.genetikfa.ui.plan.TopicSheet
+import de.kevinmenden.genetikfa.ui.plan.rememberPlan
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -52,7 +59,8 @@ private val german = Locale.GERMANY
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab) -> Unit, onStartReview: () -> Unit,
-                onOpenBook: (String) -> Unit, onOpenCase: (String) -> Unit = {}) {
+                onOpenBook: (String) -> Unit, onOpenCase: (String) -> Unit = {},
+                initiallyShowPlan: Boolean = false, initialTopic: String? = null) {
     val now = remember { System.currentTimeMillis() }
     val startOfDay = remember { LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() }
     val db = container.db
@@ -68,6 +76,9 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
     val areaTitles = remember { container.knowledge.knowledge.topics.areas.associate { it.id to it.title } }
     val exam = container.settings.examDate
     val daysLeft = maxOf(0, ChronoUnit.DAYS.between(LocalDate.now(), exam))
+    val plan = rememberPlan(container)
+    var showPlan by rememberSaveable { mutableStateOf(initiallyShowPlan) }
+    var topic by rememberSaveable { mutableStateOf(initialTopic) }
 
     Scaffold(topBar = {
         TopAppBar(title = { Text("Heute") }, actions = {
@@ -84,6 +95,12 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d. MMMM", german)),
                     style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                PlanCard(plan, onStartReview = onStartReview,
+                    onOpenCases = { pick?.let { onOpenCase(it.status.case.id) } ?: onOpenTab(Tab.CASES) },
+                    onOpenBook = onOpenBook, onOpenTopic = { topic = it }, onOpenPlan = { showPlan = true },
+                    modifier = Modifier.fillMaxWidth())
             }
             item {
                 SoftCard {
@@ -150,6 +167,11 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
                 }
             }
         }
+    }
+    if (showPlan) PlanScreen(plan, onDismiss = { showPlan = false }, onOpenTopic = { topic = it })
+    topic?.let { id ->
+        TopicSheet(container, plan, id, onDismiss = { topic = null },
+            onOpenCase = { topic = null; showPlan = false; onOpenCase(it) })
     }
 }
 

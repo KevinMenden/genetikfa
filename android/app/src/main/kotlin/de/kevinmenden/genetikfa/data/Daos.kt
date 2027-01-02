@@ -89,6 +89,9 @@ interface ReviewDao {
     @Query("SELECT * FROM reviews WHERE id = :id")
     suspend fun get(id: String): ReviewEntity?
 
+    @Query("SELECT * FROM reviews")
+    fun observeAll(): Flow<List<ReviewEntity>>
+
     /** Erste Wiederholung je Karte (für das Tageslimit neuer Karten) */
     @Query("SELECT cardId, MIN(reviewedAt) AS firstReviewedAt FROM reviews GROUP BY cardId")
     fun observeFirstReviews(): Flow<List<FirstReview>>
@@ -145,6 +148,20 @@ interface CaseDao {
     suspend fun attempt(id: String): CaseAttemptEntity?
 
     @Upsert suspend fun upsertAttempt(attempt: CaseAttemptEntity)
+}
+
+@Dao
+interface TopicCheckDao {
+    @Query("SELECT * FROM topic_checks ORDER BY checkedAt")
+    fun observeAll(): Flow<List<TopicCheckEntity>>
+
+    @Query("SELECT * FROM topic_checks")
+    suspend fun all(): List<TopicCheckEntity>
+
+    @Query("SELECT * FROM topic_checks WHERE id = :id")
+    suspend fun get(id: String): TopicCheckEntity?
+
+    @Upsert suspend fun upsert(check: TopicCheckEntity)
 }
 
 data class FirstReview(val cardId: String, val firstReviewedAt: Long)
