@@ -6,6 +6,7 @@ import de.kevinmenden.genetikfa.core.Ink
 import de.kevinmenden.genetikfa.core.MemoryState
 import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.TextAnchor
+import de.kevinmenden.genetikfa.core.cards.StarterCatalogue
 import de.kevinmenden.genetikfa.core.newId
 import de.kevinmenden.genetikfa.core.visuals.VisualQuiz
 import de.kevinmenden.genetikfa.core.visuals.VisualSpec
@@ -111,6 +112,39 @@ class StudyActions(private val db: AppDatabase, private val fsrs: FSRS = FSRS())
     }
 
     suspend fun deleteCard(card: CardEntity) = db.cards().delete(card)
+
+    /**
+     * Fügt fertige Karten als neue Karten hinzu. Vorhandene Karten (auch bearbeitete) bleiben unberührt,
+     * gelöschte kommen nur zurück, wenn man sie erneut hinzufügt. Die Reihenfolge bleibt erhalten,
+     * damit die Karten in Themenreihenfolge als neue Karten drankommen.
+     */
+    suspend fun addStarterCards(entries: List<StarterCatalogue.Entry>, now: Instant = Instant.now()): Int = db.withTransaction {
+        val existing = db.cards().all().map { it.id }.toSet()
+        val t = now.toEpochMilli()
+        var added = 0
+        for (e in entries) {
+            if (e.cardId in existing) continue
+            val created = t + added
+            val card = CardEntity(id = e.cardId, bookId = null, highlightId = null, visualId = null, front = e.card.front.trim(),
+                back = e.card.back.trim(), phase = 0, stability = 0.0, difficulty = 0.0, due = created, lastReview = null, reps = 0,
+                lapses = 0, createdAt = created, modifiedAt = created).withMemory(MemoryState.new(now), now)
+            db.cards().upsert(card)
+            added += 1
+        }
+        added
+    }
+
+    /** Nimmt hinzugefügte fertige Karten wieder heraus, aber nur solche, die noch nie gelernt wurden */
+    suspend fun removeUnlearnedCards(ids: Collection<String>): Int = db.withTransaction {
+        var removed = 0
+        for (id in ids) {
+            val c = db.cards().get(id) ?: continue
+            if (c.reps > 0 || c.lastReview != null) continue
+            db.cards().delete(c)
+            removed += 1
+        }
+        removed
+    }
 
     /** Bewertet eine Karte: neuer FSRS-Zustand plus Eintrag im Lernverlauf */
     suspend fun review(card: CardEntity, rating: Rating, now: Instant = Instant.now()): CardEntity = db.withTransaction {

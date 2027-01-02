@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "dmd-bmd",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Lage und Erbgang bei Duchenne/Becker?", "back": "DMD (Xp21, größtes menschliches Gen), X-chromosomal rezessiv."},
+    {"id": "2", "front": "Variantentypen im DMD-Gen mit Anteilen?", "back": "Deletionen etwa 65 %, Duplikationen etwa 10 %, kleine Varianten etwa 25 %."},
+    {"id": "3", "front": "Was besagt die Leserasterregel?", "back": "Rasterverschiebung → kein Dystrophin → Duchenne; Raster erhalten → verkürztes Dystrophin → Becker (gilt in etwa 90 %)."},
+    {"id": "4", "front": "Warum besteht bei negativem Trägerinnentest der Mutter trotzdem ein Wiederholungsrisiko?", "back": "Wegen eines möglichen Keimbahnmosaiks (etwa ein Drittel der Fälle de novo)."},
+    {"id": "5", "front": "Diagnostische Reihenfolge bei Duchenne-Verdacht?", "back": "CK (stark erhöht), dann MLPA auf Deletionen/Duplikationen, dann Sequenzierung."},
+    {"id": "6", "front": "Welches Risiko haben DMD-Konduktorinnen?", "back": "Kardiomyopathie; kardiologische Kontrollen."},
+    {"id": "7", "front": "Therapieansätze bei Duchenne?", "back": "Glukokortikoide, Exon-Skipping (z. B. Exon 51), Gentherapie mit Mikrodystrophin."},
+    {"id": "8", "front": "Häufigkeit der Duchenne-Muskeldystrophie?", "back": "Etwa 1 auf 3.500–5.000 Jungen."}
+  ]
+}

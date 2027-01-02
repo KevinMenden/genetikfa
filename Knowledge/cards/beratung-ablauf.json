@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "beratung-ablauf",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was bedeutet „nichtdirektive“ genetische Beratung?", "back": "Ergebnisoffen: Die ratsuchende Person entscheidet selbst."},
+    {"id": "2", "front": "Über wie viele Generationen sollte der Stammbaum mindestens reichen?", "back": "Mindestens drei Generationen."},
+    {"id": "3", "front": "Was ist vor einer genetischen Untersuchung nach GenDG nötig?", "back": "Aufklärung und schriftliche Einwilligung; Recht auf Nichtwissen, Widerruf jederzeit möglich."},
+    {"id": "4", "front": "Bei welchen Untersuchungen ist Beratung vor und nach der Untersuchung Pflicht?", "back": "Bei prädiktiven und vorgeburtlichen Untersuchungen (GenDG §§ 10, 15)."},
+    {"id": "5", "front": "Wer informiert Angehörige über einen relevanten Befund?", "back": "Die ratsuchende Person; sie wird dazu ermutigt (ggf. Familienbrief). Angehörige werden nicht direkt kontaktiert."},
+    {"id": "6", "front": "An wen darf ein genetischer Befund gehen?", "back": "Nur an die untersuchte Person, an Dritte nur mit ihrer Einwilligung."},
+    {"id": "7", "front": "Was folgt nach der Befundmitteilung im Gespräch?", "back": "Eine schriftliche Zusammenfassung (Beratungsbrief) für die ratsuchende Person."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "praenataldiagnostik",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Ab wann ist eine Chorionzottenbiopsie möglich, und was ist ihr Hauptnachteil?", "back": "Ab etwa 11+0 SSW; Plazentamosaik in etwa 1–2 % der Proben."},
+    {"id": "2", "front": "Ab wann wird eine Amniozentese durchgeführt?", "back": "Ab etwa 15+0 SSW."},
+    {"id": "3", "front": "Eingriffsbedingtes Fehlgeburtsrisiko bei CVS und Amniozentese?", "back": "Nach neueren Daten jeweils unter etwa 0,5 %, in erfahrenen Zentren eher niedriger."},
+    {"id": "4", "front": "Welche Schnelltests gibt es nach invasiver Pränataldiagnostik?", "back": "QF-PCR oder Interphase-FISH für Trisomie 13, 18, 21 und Gonosomen in 1–2 Tagen."},
+    {"id": "5", "front": "Was muss bei molekulargenetischer Pränataldiagnostik ausgeschlossen werden?", "back": "Mütterliche Zellkontamination (Vergleich mit mütterlicher Probe)."},
+    {"id": "6", "front": "Wann darf das Geschlecht des Fetus mitgeteilt werden?", "back": "Erst nach Ablauf der 12. Schwangerschaftswoche (GenDG § 15)."},
+    {"id": "7", "front": "Was tun bei Plazentamosaik in der Chorionzottenbiopsie?", "back": "Gegebenenfalls Amniozentese zur Klärung."}
+  ]
+}

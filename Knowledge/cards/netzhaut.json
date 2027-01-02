@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "netzhaut",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Symptome und Fundus bei Retinitis pigmentosa?", "back": "Nachtblindheit, dann Tunnelblick; Knochenkörperchen am Fundus."},
+    {"id": "2", "front": "Typische Gene der RP je Erbgang?", "back": "AD: RHO. AR: USH2A. XLR: überwiegend RPGR (auch RP2)."},
+    {"id": "3", "front": "Syndromale Formen der RP?", "back": "Usher (mit Hörstörung), Bardet-Biedl (Adipositas, Polydaktylie, Nieren)."},
+    {"id": "4", "front": "Für welche Netzhauterkrankung gibt es Voretigen Neparvovec?", "back": "Biallelische RPE65-Varianten (z. B. Lebersche kongenitale Amaurose)."},
+    {"id": "5", "front": "Häufigste juvenile Makuladystrophie, Gen und Vorsicht?", "back": "Morbus Stargardt, ABCA4 (AR); hochdosiertes Vitamin A meiden."},
+    {"id": "6", "front": "Welche Netzhauterkrankungen sind X-chromosomal?", "back": "RPGR/RP2-RP, Chorioideremie (CHM), Retinoschisis (RS1)."},
+    {"id": "7", "front": "Diagnostische Ausbeute bei erblichen Netzhauterkrankungen?", "back": "Etwa 50–60 % (nach OCT und Elektroretinogramm, dann Panel oder Exom)."},
+    {"id": "8", "front": "Warum ist ein genetischer Befund bei Netzhauterkrankungen wichtig?", "back": "Er ist Voraussetzung für Gentherapie und Studienteilnahme."}
+  ]
+}

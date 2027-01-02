@@ -10,6 +10,9 @@ import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.TextAnchor
 import de.kevinmenden.genetikfa.core.visuals.VisualExamples
+import de.kevinmenden.genetikfa.core.cards.StarterCard
+import de.kevinmenden.genetikfa.core.cards.StarterCatalogue
+import de.kevinmenden.genetikfa.core.cards.StarterDeck
 import de.kevinmenden.genetikfa.data.AppDatabase
 import de.kevinmenden.genetikfa.data.BookStore
 import de.kevinmenden.genetikfa.data.CardEntity
@@ -86,6 +89,31 @@ class StudyActionsTest {
         assertEquals(1, reviews.size)
         assertEquals(Rating.GOOD.value, reviews.single().rating)
         assertEquals(card.id, db.reviews().observeFirstReviews().first().single().cardId)
+    }
+
+    @Test fun starterCardsAddOnceAndKeepEdits() = runTest {
+        val now = Instant.parse("2027-01-10T10:00:00Z")
+        val deck = StarterDeck(topic = "hardy-weinberg", cards = listOf(StarterCard("1", "F1", "A1"), StarterCard("2", "F2", "A2"),
+            StarterCard("3", "F3", "A3")))
+        val catalogue = StarterCatalogue(listOf(deck))
+        assertEquals(3, actions.addStarterCards(catalogue.entries(deck), now))
+        val cards = db.cards().all().sortedBy { it.createdAt }
+        assertEquals(listOf("F1", "F2", "F3"), cards.map { it.front })
+        assertEquals(catalogue.entries(deck).map { it.cardId }, cards.map { it.id })
+        assertTrue(cards.all { it.phase == CardPhase.NEW.value && it.highlightId == null })
+
+        // Bearbeiten und Lernen bleiben erhalten, erneutes Hinzufügen ändert nichts
+        val edited = actions.saveCard(cards[0], "Eigene Frage", "A1", null, null, now)
+        actions.review(cards[1], Rating.GOOD, now)
+        assertEquals(0, actions.addStarterCards(catalogue.entries(deck), now))
+        assertEquals("Eigene Frage", db.cards().get(edited.id)!!.front)
+        assertEquals(1, db.cards().get(cards[1].id)!!.reps)
+
+        // Rückgängig entfernt nur ungelernte Karten
+        assertEquals(2, actions.removeUnlearnedCards(cards.map { it.id }))
+        assertEquals(listOf(cards[1].id), db.cards().all().map { it.id })
+        // Gelöschte kommen beim erneuten Hinzufügen zurück
+        assertEquals(2, catalogue.missing(deck, db.cards().all().map { it.id }.toSet()).size)
     }
 
     @Test fun queueLimitsNewCardsPerDay() {

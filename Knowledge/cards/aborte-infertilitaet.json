@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "aborte-infertilitaet",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Wie viele Fehlgeburten im ersten Trimenon sind chromosomal bedingt, und welche Befunde sind häufig?", "back": "Etwa die Hälfte; am häufigsten Trisomien (v. a. 16), Triploidie und 45,X."},
+    {"id": "2", "front": "Erste Diagnostik bei wiederholten Aborten?", "back": "Karyotyp beider Partner."},
+    {"id": "3", "front": "Wie oft findet man bei Paaren mit wiederholten Aborten eine balancierte Strukturaberration?", "back": "Bei etwa 2–5 % (meist reziproke oder Robertson-Translokation)."},
+    {"id": "4", "front": "Anteil von Klinefelter-Syndrom bei Männern mit Azoospermie?", "back": "Etwa 10–15 %."},
+    {"id": "5", "front": "AZFa- oder AZFb-Komplettdeletion: Bedeutung für die TESE?", "back": "In der Regel keine Spermien; Söhne würden die Deletion erben."},
+    {"id": "6", "front": "Genetische Ursache einer CBAVD, und was folgt daraus?", "back": "CFTR-Varianten; Partnerin auf CFTR-Anlageträgerschaft untersuchen."},
+    {"id": "7", "front": "Genetische Diagnostik bei vorzeitiger Ovarialinsuffizienz?", "back": "Karyotyp (Turner-Mosaik, X-Aberrationen) und FMR1-Prämutation."}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "gendg",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Seit wann gilt das GenDG, und was regelt es?", "back": "Seit 2010; genetische Untersuchungen zu medizinischen Zwecken, zur Abstammung, im Versicherungs- und Arbeitsleben."},
+    {"id": "2", "front": "Wer darf diagnostische bzw. prädiktive Untersuchungen veranlassen (§ 7)?", "back": "Diagnostisch jede Ärztin/jeder Arzt; prädiktiv nur Fachärzte für Humangenetik oder Ärzte mit entsprechender Qualifikation."},
+    {"id": "3", "front": "Was verlangen §§ 8, 9 GenDG?", "back": "Aufklärung und schriftliche Einwilligung vor jeder Untersuchung; Widerruf jederzeit."},
+    {"id": "4", "front": "Beratungspflicht nach § 10 GenDG?", "back": "Diagnostisch: nach dem Befund anbieten. Prädiktiv: vor und nach der Untersuchung Pflicht, mit Bedenkzeit."},
+    {"id": "5", "front": "Wie lange werden Befunde aufbewahrt (§ 12)?", "back": "10 Jahre, danach vernichten."},
+    {"id": "6", "front": "Wann ist eine Untersuchung bei nicht einwilligungsfähigen Personen erlaubt (§ 14)?", "back": "Nur bei unmittelbarem gesundheitlichem Nutzen oder engen Ausnahmen."},
+    {"id": "7", "front": "Was dürfen Versicherungen nach § 18 GenDG?", "back": "Keine Untersuchung oder Ergebnisse verlangen; Ausnahme bei über 300.000 Euro oder über 30.000 Euro Jahresrente für bereits vorgenommene Untersuchungen."},
+    {"id": "8", "front": "Genetische Untersuchungen im Arbeitsleben?", "back": "Grundsätzlich verboten, enge Ausnahmen im Arbeitsschutz (§§ 19–22)."},
+    {"id": "9", "front": "Was ist die GEKO?", "back": "Gendiagnostik-Kommission beim RKI; erstellt Richtlinien."}
+  ]
+}

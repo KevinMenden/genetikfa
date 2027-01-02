@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "topic": "pharmakogenetik",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Welches Gen vor Fluoropyrimidinen testen, und seit wann empfohlen?", "back": "DPYD vor 5-FU oder Capecitabin; EMA-Empfehlung 2020."},
+    {"id": "2", "front": "Wichtige DPYD-Varianten?", "back": "c.1905+1G>A (DPYD*2A), c.1679T>G, c.2846A>T, c.1236G>A (HapB3)."},
+    {"id": "3", "front": "Was tun bei reduzierter bzw. fehlender DPD-Aktivität?", "back": "Dosis nach Aktivitätsscore reduzieren; bei fehlender Aktivität meiden."},
+    {"id": "4", "front": "Welche Gene vor Thiopurinen (Azathioprin) beachten, und welche Toxizität droht?", "back": "TPMT und NUDT15; Myelotoxizität."},
+    {"id": "5", "front": "HLA-B*57:01: welches Medikament und welche Reaktion?", "back": "Abacavir; Überempfindlichkeitsreaktion (Test vorgeschrieben)."},
+    {"id": "6", "front": "HLA-B*15:02: welches Medikament und welche Reaktion?", "back": "Carbamazepin; Stevens-Johnson-Syndrom/TEN, v. a. bei südostasiatischer Herkunft."},
+    {"id": "7", "front": "CYP2D6-Ultraschnellmetabolisierer unter Codein oder Tramadol?", "back": "Opioid-Toxizität."},
+    {"id": "8", "front": "CYP2D6-Langsammetabolisierer unter Tamoxifen?", "back": "Weniger aktiver Metabolit, geringere Wirkung."},
+    {"id": "9", "front": "CYP2C19-Langsammetabolisierer unter Clopidogrel?", "back": "Geringere Wirkung."},
+    {"id": "10", "front": "Welche Leitlinien gibt es für Pharmakogenetik?", "back": "CPIC und DPWG; Hinweise in der Fachinformation."}
+  ]
+}

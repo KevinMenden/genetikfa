@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "ags",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigste Ursache des AGS und betroffenes Gen?", "back": "21-Hydroxylase-Mangel (90–95 %), CYP21A2 auf 6p21.3 (HLA-Klasse-III-Bereich), AR."},
+    {"id": "2", "front": "Pathophysiologie des AGS?", "back": "Cortisol- (und ggf. Aldosteron-)Mangel → ACTH erhöht → Androgenüberschuss."},
+    {"id": "3", "front": "Formen des AGS?", "back": "Klassisch mit Salzverlust (etwa drei Viertel), klassisch einfach virilisierend, nicht-klassisch (spät, häufig)."},
+    {"id": "4", "front": "Klinik bei Mädchen vs. Jungen mit klassischem AGS?", "back": "Mädchen: virilisiertes äußeres Genitale bei 46,XX. Jungen: unauffälliges Genitale, Salzverlustkrise in der 2.–3. Lebenswoche."},
+    {"id": "5", "front": "Screeningparameter für AGS beim Neugeborenen?", "back": "17-Hydroxyprogesteron."},
+    {"id": "6", "front": "Warum ist CYP21A2 mit Standard-NGS schwierig?", "back": "Nahes Pseudogen CYP21A1P: Genkonversion, Deletionen, Chimären (30-kb-Deletion); MLPA, Long-Range-PCR."},
+    {"id": "7", "front": "Welches Allel bestimmt die Schwere beim AGS?", "back": "Das mildere Allel."},
+    {"id": "8", "front": "Therapie des klassischen AGS?", "back": "Hydrocortison, bei Salzverlust Fludrocortison und Kochsalz, Stressdosis."},
+    {"id": "9", "front": "Welche AGS-Form geht mit Hypertonie einher?", "back": "11β-Hydroxylase-Mangel (CYP11B1)."}
+  ]
+}

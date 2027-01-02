@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "tumor-grundlagen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was besagt die Knudson-Two-Hit-Hypothese?", "back": "Erbliche Form: Keimbahnvariante plus ein somatischer Treffer → früh, oft bilateral/multifokal. Sporadisch: zwei somatische Treffer → später, unilateral."},
+    {"id": "2", "front": "Warum wird eine Tumorprädisposition dominant vererbt, obwohl Tumorsuppressorgene auf Zellebene rezessiv sind?", "back": "Der erste Treffer ist vererbt; ein zweiter somatischer Treffer ist sehr wahrscheinlich (unvollständige Penetranz)."},
+    {"id": "3", "front": "Häufigste Mechanismen des zweiten Treffers?", "back": "Verlust der Heterozygotie (LOH), Methylierung, Punktvariante."},
+    {"id": "4", "front": "Beispiele für Keimbahn-Onkogene?", "back": "RET bei MEN2, MET."},
+    {"id": "5", "front": "Hinweise auf ein erbliches Tumorsyndrom?", "back": "Junges Alter, mehrere Primärtumoren, bilaterale oder seltene Tumoren (männlicher Brustkrebs), familiäre Häufung, typische Kombinationen."},
+    {"id": "6", "front": "Wie viele Retinoblastome sind erblich?", "back": "Etwa 40 %: alle bilateralen und etwa 15 % der unilateralen."},
+    {"id": "7", "front": "Risiko und Penetranz für Kinder von RB1-Trägern?", "back": "50 % Vererbung, Penetranz etwa 90 %."},
+    {"id": "8", "front": "Welche Zweittumoren drohen nach erblichem Retinoblastom?", "back": "Osteosarkom, Weichteilsarkom, besonders nach Bestrahlung."},
+    {"id": "9", "front": "Beispiele für biallelische Tumorsyndrome?", "back": "Konstitutionelle Mismatch-Reparatur-Defizienz (CMMRD), Fanconi-Anämie (FANCD1 = BRCA2)."}
+  ]
+}

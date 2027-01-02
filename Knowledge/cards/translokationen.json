@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "translokationen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigkeit balancierter reziproker Translokationen?", "back": "Etwa 1 auf 500–600 Personen; Träger meist gesund."},
+    {"id": "2", "front": "Welche Struktur bildet eine reziproke Translokation in der Meiose?", "back": "Ein Quadrivalent."},
+    {"id": "3", "front": "Segregationsformen bei reziproker Translokation?", "back": "Alternierend (balanciert oder normal), adjazent-1 und adjazent-2 (unbalanciert), 3:1 (seltener, eher bei kleinen Derivaten)."},
+    {"id": "4", "front": "Wovon hängt das Risiko für ein unbalanciertes lebend geborenes Kind ab?", "back": "Von Bruchpunkten und Segmentgröße und der Familienanamnese; empirisch einige Prozent bis über 10 %."},
+    {"id": "5", "front": "Welche Chromosomen bilden Robertson-Translokationen, und welche ist am häufigsten?", "back": "Die akrozentrischen 13, 14, 15, 21, 22; am häufigsten rob(13;14)."},
+    {"id": "6", "front": "Wie viele Chromosomen hat ein balancierter Robertson-Träger?", "back": "45."},
+    {"id": "7", "front": "Warum ist eine Robertson-Translokation mit Chromosom 14 oder 15 ein UPD-Risiko?", "back": "Trisomie-Rettung kann zu UPD14 oder UPD15 (Prader-Willi/Angelman) führen."},
+    {"id": "8", "front": "Häufigste wiederkehrende reziproke Translokation, und welches Syndrom entsteht durch 3:1-Segregation?", "back": "t(11;22)(q23;q11.2); Emanuel-Syndrom."}
+  ]
+}

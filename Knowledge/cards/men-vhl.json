@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "men-vhl",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Die „3 P“ der MEN1?", "back": "Nebenschilddrüse (pHPT), Pankreas/Duodenum (NET, z. B. Gastrinom), Hypophyse (z. B. Prolaktinom)."},
+    {"id": "2", "front": "Gen und Mechanismus bei MEN2?", "back": "RET, Protoonkogen mit Funktionsgewinn."},
+    {"id": "3", "front": "Tumoren bei MEN2A?", "back": "Medulläres Schilddrüsenkarzinom (nahezu alle), Phäochromozytom (etwa die Hälfte), Hyperparathyreoidismus."},
+    {"id": "4", "front": "Merkmale der MEN2B und typische Variante?", "back": "Sehr frühes medulläres Karzinom, Phäochromozytom, Schleimhautneurome, marfanoider Habitus; meist p.(Met918Thr)."},
+    {"id": "5", "front": "Prophylaxe bei MEN2?", "back": "Prophylaktische Thyreoidektomie nach Codon-Risikoklasse (MEN2B im ersten Lebensjahr); Calcitonin als Marker."},
+    {"id": "6", "front": "Was vor jeder Operation bei MEN2 ausschließen?", "back": "Ein Phäochromozytom."},
+    {"id": "7", "front": "Tumoren beim Von-Hippel-Lindau-Syndrom?", "back": "Hämangioblastome von ZNS und Retina, klarzelliges Nierenzellkarzinom, Phäochromozytom, pNET, Endolymphsacktumoren."},
+    {"id": "8", "front": "Gezieltes Medikament bei VHL?", "back": "Belzutifan (HIF-2α-Hemmer)."},
+    {"id": "9", "front": "Besonderheit der Vererbung bei SDHD-Paragangliomen?", "back": "Es erkranken praktisch nur Träger, die die Variante vom Vater geerbt haben."}
+  ]
+}

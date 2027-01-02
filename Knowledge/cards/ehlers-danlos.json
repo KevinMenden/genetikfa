@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "ehlers-danlos",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Leitsymptome der Ehlers-Danlos-Syndrome?", "back": "Gelenküberstreckbarkeit (Beighton-Score), Hautdehnbarkeit, Gewebebrüchigkeit."},
+    {"id": "2", "front": "Gibt es für den hypermobilen EDS-Typ einen Gentest?", "back": "Nein, kein bekanntes Gen; klinische Diagnose. Ein unauffälliges Panel schließt hEDS nicht aus."},
+    {"id": "3", "front": "Gene und Merkmale des klassischen EDS?", "back": "COL5A1/COL5A2 (AD); sehr dehnbare Haut, atrophe Narben, Hämatome."},
+    {"id": "4", "front": "Gen und Gefahren des vaskulären EDS?", "back": "COL3A1 (AD); Spontanrupturen von Arterien, Darm und Uterus, verkürzte Lebenserwartung."},
+    {"id": "5", "front": "Was sollte man bei vaskulärem EDS vermeiden, und was wird eingesetzt?", "back": "Invasive Eingriffe wie Angiografie möglichst vermeiden; Celiprolol."},
+    {"id": "6", "front": "Junge Person mit unklarer Gefäßdissektion: an welche Erkrankungen denken?", "back": "Vaskuläres EDS, Loeys-Dietz, Marfan (Aortopathie-Panel)."},
+    {"id": "7", "front": "Erbgang von kyphoskoliotischem und Dermatosparaxis-Typ?", "back": "Beide AR (PLOD1/FKBP14 bzw. ADAMTS2)."},
+    {"id": "8", "front": "Wie viele EDS-Typen unterscheidet die Klassifikation von 2017?", "back": "13."}
+  ]
+}

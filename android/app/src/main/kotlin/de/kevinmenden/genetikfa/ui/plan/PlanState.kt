@@ -57,9 +57,13 @@ fun rememberPlan(container: AppContainer, today: LocalDate = LocalDate.now(), zo
     val topicInfos = remember { knowledge.topics.topics.map { StudyPlan.TopicInfo(it.id, it.area, it.title) } }
     val areaTitles = remember { knowledge.topics.areas.associate { it.id to it.title } }
 
-    // Karte → Themen über die Stichwörter der Themenliste (wie bei der Auswahl des Referenzwissens)
+    // Karte → Themen: fertige Karten gehören zu ihrem Stapel, sonst über die Stichwörter der Themenliste
+    // (wie bei der Auswahl des Referenzwissens)
+    val starter = container.knowledge.starterCards
     val cardTopics = remember(cards) {
-        cards.associate { c -> c.id to knowledge.matchTopics(c.front + "\n" + c.back).take(2).map { it.id } }
+        cards.associate { c ->
+            c.id to (starter.topicOf(c.id)?.let { listOf(it) } ?: knowledge.matchTopics(c.front + "\n" + c.back).take(2).map { it.id })
+        }
     }
     val caseById = remember(cases) { cases.associateBy { it.id } }
     val evidence = remember(reviews, attempts, checks, cardTopics, caseById) {

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "entwicklungsstoerung",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Welche Anamnese gehört zur Abklärung einer Entwicklungsstörung?", "back": "Schwangerschaft, Geburt, Meilensteine, Regression, Drei-Generationen-Stammbaum, Konsanguinität."},
+    {"id": "2", "front": "Welche behandelbaren Ursachen nicht übersehen?", "back": "Stoffwechselstörungen, Schilddrüse, Hörstörung."},
+    {"id": "3", "front": "Breite genetische Erstuntersuchung bei Entwicklungsstörung?", "back": "Exom (bevorzugt Trio) oder Genom mit CNV-Auswertung; alternativ zuerst Chromosomen-Microarray."},
+    {"id": "4", "front": "Warum bei Entwicklungsstörung zusätzlich FMR1 untersuchen?", "back": "Die CGG-Expansion wird im Exom nicht erfasst."},
+    {"id": "5", "front": "Diagnostische Ausbeute von Karyotyp, Microarray und Exom?", "back": "Karyotyp wenige Prozent, Microarray 10–20 %, Exom 30–40 %."},
+    {"id": "6", "front": "Wann ältere negative Exomdaten reanalysieren?", "back": "Nach 1–3 Jahren."},
+    {"id": "7", "front": "Mädchen mit Regression und Handstereotypien: woran denken?", "back": "Rett-Syndrom (MECP2)."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "mosaik",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was ist ein Mosaik?", "back": "Zwei oder mehr genetisch unterschiedliche Zelllinien in einer Person, entstanden nach der Befruchtung."},
+    {"id": "2", "front": "Was ist ein Keimbahn-(Gonaden-)Mosaik?", "back": "Elternteil klinisch und im Blut unauffällig, aber die Variante liegt in einem Teil der Keimzellen vor."},
+    {"id": "3", "front": "Was erklärt mehrere betroffene Kinder trotz scheinbarer De-novo-Variante?", "back": "Ein Keimbahnmosaik bei einem Elternteil."},
+    {"id": "4", "front": "Übliches Wiederholungsrisiko nach einer scheinbaren De-novo-Variante?", "back": "Meist etwa 1 %, bei einzelnen Erkrankungen (z. B. Duchenne) deutlich höher; Pränataldiagnostik anbieten."},
+    {"id": "5", "front": "Was ist ein Plazentamosaik (CPM) und wann ist es relevant?", "back": "Aberration nur in der Plazenta; relevant bei Chorionzottenbiopsie und NIPT."},
+    {"id": "6", "front": "Wie findet man ein niedriggradiges Mosaik, das im Blut übersehen wurde?", "back": "Andere Gewebe untersuchen (Haut, Mundschleimhaut, Urin); Sanger und Standard-NGS-Tiefe übersehen es leicht."},
+    {"id": "7", "front": "Beispiele für somatische Mosaike?", "back": "Segmentale NF1, Mosaik-Trisomie 21 (oft milderes Bild)."}
+  ]
+}

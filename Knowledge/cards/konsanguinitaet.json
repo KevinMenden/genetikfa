@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "topic": "konsanguinitaet",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Wie viele Gene teilen Cousins 1. Grades im Mittel?", "back": "1/8."},
+    {"id": "2", "front": "Inzuchtkoeffizient F der Kinder von Cousins 1. Grades?", "back": "1/16."},
+    {"id": "3", "front": "Gemeinsame Gene und F bei einer Onkel-Nichte-Verbindung?", "back": "1/4 gemeinsame Gene, F = 1/8."},
+    {"id": "4", "front": "Zusätzliches Risiko für schwere Fehlbildung oder Erkrankung bei Cousins 1. Grades?", "back": "Etwa 2–3 Prozentpunkte über dem Grundrisiko von etwa 3 %."},
+    {"id": "5", "front": "Was kann man konsanguinen Paaren ohne bekannte Erkrankung anbieten?", "back": "Ein erweitertes Anlageträgerscreening (Panel oder Exom beider Partner)."},
+    {"id": "6", "front": "Welche Methode hilft bei der Gensuche bei einem betroffenen Kind konsanguiner Eltern?", "back": "SNP-Array oder Exom: Homozygotieblöcke (Autozygotie) zeigen Kandidatenregionen."}
+  ]
+}

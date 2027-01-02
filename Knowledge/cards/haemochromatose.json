@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "haemochromatose",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigste Ursache der hereditären Hämochromatose?", "back": "Homozygotie für HFE p.(Cys282Tyr) (C282Y), autosomal rezessiv."},
+    {"id": "2", "front": "Häufigkeit C282Y-Homozygotie und Heterozygotie in Nordeuropa?", "back": "Homozygot etwa 1 auf 200–400, heterozygot etwa 1 auf 10."},
+    {"id": "3", "front": "Warum erkranken nicht alle C282Y-Homozygoten?", "back": "Niedrige klinische Penetranz; Frauen durch Menstruation und Schwangerschaften geschützt."},
+    {"id": "4", "front": "Bedeutung von H63D?", "back": "Allein kaum Eisenüberladung; C282Y/H63D nur selten und meist mild."},
+    {"id": "5", "front": "Laborwerte bei Verdacht auf Hämochromatose?", "back": "Transferrinsättigung (erhöht, etwa > 45 %) und Ferritin, dann HFE-Genotypisierung."},
+    {"id": "6", "front": "Organfolgen der Hämochromatose?", "back": "Leberzirrhose, HCC, Diabetes, Kardiomyopathie, Arthropathie (MCP 2 und 3), Hyperpigmentierung, Hypogonadismus."},
+    {"id": "7", "front": "Therapie der Hämochromatose?", "back": "Aderlass bis zu einem niedrigen Ferritin-Zielwert, dann Erhaltung; ggf. Chelatoren."},
+    {"id": "8", "front": "Nicht-HFE-Hämochromatose mit AD-Erbgang?", "back": "Ferroportin-Krankheit (SLC40A1, Typ 4)."}
+  ]
+}

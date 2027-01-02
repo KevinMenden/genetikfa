@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "sma",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigste Ursache der SMA?", "back": "Homozygote Deletion von Exon 7 (meist auch 8) in SMN1 bei etwa 95 %."},
+    {"id": "2", "front": "Welche Rolle spielt SMN2?", "back": "Fast identisches Paralog mit wenig funktionsfähigem Protein; mehr SMN2-Kopien → mildere Verlaufsform."},
+    {"id": "3", "front": "Heterozygotenfrequenz der SMA?", "back": "Etwa 1 auf 40–50."},
+    {"id": "4", "front": "Womit bestimmt man SMN1/SMN2, und warum nicht mit Standard-NGS?", "back": "Kopienzahl per MLPA oder qPCR; Standard-NGS ist wegen des Paralogs unzuverlässig."},
+    {"id": "5", "front": "Was ist ein „2+0“-Träger?", "back": "Zwei SMN1-Kopien auf einem Chromosom, keine auf dem anderen; wirkt in der Dosisbestimmung unauffällig, daher Restrisiko angeben."},
+    {"id": "6", "front": "Medikamentöse Therapien der SMA?", "back": "Nusinersen (Antisense), Risdiplam (SMN2-Spleißmodulator), Onasemnogen-Abeparvovec (Gentherapie)."},
+    {"id": "7", "front": "Seit wann ist SMA im deutschen Neugeborenenscreening, und warum?", "back": "Seit 2021; die Therapie wirkt am besten vor Symptombeginn."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "hardy-weinberg",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Hardy-Weinberg-Formel für zwei Allele?", "back": "p² + 2pq + q² = 1 (mit p + q = 1)."},
+    {"id": "2", "front": "Voraussetzungen des Hardy-Weinberg-Gleichgewichts?", "back": "Große Population, Zufallspaarung, keine Selektion, Mutation, Migration oder Drift."},
+    {"id": "3", "front": "AR-Erkrankung: Zusammenhang von Inzidenz und Heterozygotenfrequenz?", "back": "Inzidenz = q²; bei seltenen Allelen Heterozygotenfrequenz ≈ 2q."},
+    {"id": "4", "front": "Inzidenz einer AR-Erkrankung 1/2.500: Heterozygotenfrequenz?", "back": "q = 1/50, also ≈ 2 × 1/50 = 1/25."},
+    {"id": "5", "front": "Gesunder Anlageträger (Heterozygotenfrequenz 1/25 in der Bevölkerung): Risiko für ein betroffenes Kind mit einer Partnerin aus der Allgemeinbevölkerung?", "back": "1 × 1/25 × 1/4 = 1/100."},
+    {"id": "6", "front": "XLR-Erkrankung: Häufigkeit bei Männern und Konduktorinnenfrequenz?", "back": "Männer = q, Konduktorinnen ≈ 2q."},
+    {"id": "7", "front": "Was ist ein Gründereffekt?", "back": "Hohe Frequenz einer Variante in einer aus wenigen Vorfahren entstandenen Population (z. B. BRCA-Varianten bei aschkenasischer Herkunft)."},
+    {"id": "8", "front": "Klassisches Beispiel für Heterozygotenvorteil?", "back": "HbS und Malaria."}
+  ]
+}

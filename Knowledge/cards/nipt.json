@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "nipt",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Woher stammt der fetale Anteil der zellfreien DNA beim NIPT?", "back": "Aus dem Trophoblasten (Plazenta), nicht direkt vom Fetus."},
+    {"id": "2", "front": "Ab wann ist NIPT möglich, und was ist Voraussetzung?", "back": "Ab etwa 10 SSW; ausreichende fetale Fraktion (häufig ≥ 4 %)."},
+    {"id": "3", "front": "Ist NIPT ein Diagnosetest?", "back": "Nein, ein Screening. Auffällige Ergebnisse invasiv bestätigen, bevorzugt per Amniozentese."},
+    {"id": "4", "front": "Warum bevorzugt Amniozentese statt CVS zur Bestätigung eines auffälligen NIPT?", "back": "Weil NIPT und CVS beide plazentares Material erfassen (Plazentamosaik)."},
+    {"id": "5", "front": "Wovon hängt der positive Vorhersagewert des NIPT ab?", "back": "Stark vom Ausgangsrisiko (Alter, Vorbefunde); niedriger bei Trisomie 13 und jungen Schwangeren."},
+    {"id": "6", "front": "Ursachen falsch positiver NIPT-Ergebnisse?", "back": "Plazentamosaik, verschwundener Zwilling, mütterliches Mosaik oder CNV, mütterlicher Tumor."},
+    {"id": "7", "front": "Wann zahlt die GKV den NIPT?", "back": "Seit 2022 für Trisomie 13, 18, 21 in begründeten Einzelfällen nach ärztlicher Beratung, nicht als Routine."},
+    {"id": "8", "front": "Bestandteile des Ersttrimesterscreenings?", "back": "Alter, Nackentransparenz, freies β-hCG und PAPP-A in 11+0 bis 13+6 SSW."},
+    {"id": "9", "front": "Erhöhte Nackentransparenz, NIPT unauffällig: was tun?", "back": "Trotzdem Ultraschall-Feindiagnostik und ggf. invasive Abklärung."}
+  ]
+}
