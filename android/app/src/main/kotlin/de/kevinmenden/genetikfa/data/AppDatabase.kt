@@ -11,14 +11,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * Versionen:
  * 1 = App 0.5 (Bücher, Markierungen mit Strichen, Karten, Wiederholungen, Visualisierungen)
  * 2 = Falltraining (+ cases, case_attempts)
+ * 3 = Lernplan (+ topic_checks)
  *
  * Neue Version: Entities ändern, `version` erhöhen, Migration unten ergänzen (oder AutoMigration),
  * Schema-Datei unter app/schemas einchecken, Test in MigrationTest. Nie destruktiv migrieren.
  */
 @Database(
     entities = [BookEntity::class, HighlightEntity::class, CardEntity::class, ReviewEntity::class, VisualEntity::class,
-        CaseEntity::class, CaseAttemptEntity::class],
-    version = 2,
+        CaseEntity::class, CaseAttemptEntity::class, TopicCheckEntity::class],
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -28,6 +29,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun reviews(): ReviewDao
     abstract fun visuals(): VisualDao
     abstract fun cases(): CaseDao
+    abstract fun topics(): TopicCheckDao
 
     companion object {
         const val NAME = "genetikfa.db"
@@ -41,6 +43,13 @@ abstract class AppDatabase : RoomDatabase() {
                     db.execSQL("CREATE TABLE IF NOT EXISTS `case_attempts` (`id` TEXT NOT NULL, `caseId` TEXT NOT NULL, `stepsJson` TEXT NOT NULL, " +
                         "`startedAt` INTEGER NOT NULL, `finishedAt` INTEGER, `modifiedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))")
                     db.execSQL("CREATE INDEX IF NOT EXISTS `index_case_attempts_caseId` ON `case_attempts` (`caseId`)")
+                }
+            },
+            object : Migration(2, 3) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("CREATE TABLE IF NOT EXISTS `topic_checks` (`id` TEXT NOT NULL, `topicId` TEXT NOT NULL, `rating` INTEGER NOT NULL, " +
+                        "`checkedAt` INTEGER NOT NULL, `modifiedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_topic_checks_topicId` ON `topic_checks` (`topicId`)")
                 }
             },
         )

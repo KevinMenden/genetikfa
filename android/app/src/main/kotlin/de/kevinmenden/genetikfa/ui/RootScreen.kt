@@ -50,6 +50,8 @@ fun RootScreen(
     initiallyCreatingVisual: Boolean = false,
     initialCase: String? = null,
     initialExam: Boolean = false,
+    initiallyShowPlan: Boolean = false,
+    initialTopic: String? = null,
 ) {
     var tab by rememberSaveable { mutableStateOf(initialTab) }
     var showData by rememberSaveable { mutableStateOf(initiallyShowData) }
@@ -75,7 +77,8 @@ fun RootScreen(
         when (tab) {
             Tab.TODAY -> TodayScreen(container, onOpenData = { showData = true }, onOpenTab = { tab = it },
                 onStartReview = { reviewing = true }, onOpenBook = { reader = ReaderTarget(it) },
-                onOpenCase = { openCase = it; tab = Tab.CASES })
+                onOpenCase = { openCase = it; tab = Tab.CASES },
+                initiallyShowPlan = initiallyShowPlan, initialTopic = initialTopic)
             Tab.LIBRARY -> LibraryScreen(container, onOpenBook = { reader = ReaderTarget(it) })
             Tab.CARDS -> CardsScreen(container, onStartReview = { reviewing = true })
             Tab.NOTES -> NotesScreen(container, onOpenReader = { reader = it })

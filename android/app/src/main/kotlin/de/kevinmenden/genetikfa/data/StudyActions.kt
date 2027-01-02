@@ -33,6 +33,12 @@ class StudyActions(private val db: AppDatabase, private val fsrs: FSRS = FSRS())
         }
     }
 
+    /** Selbsteinschätzung zu einem Thema festhalten (jede Einschätzung bleibt als eigener Eintrag) */
+    suspend fun checkTopic(topicId: String, rating: Rating, now: Instant = Instant.now()) {
+        val t = now.toEpochMilli()
+        db.topics().upsert(TopicCheckEntity(newId(), topicId, rating.value, t, t))
+    }
+
     suspend fun setColor(id: String, color: String) = updateHighlight(id) { it.copy(color = color) }
     suspend fun setNote(id: String, text: String) = updateHighlight(id) { it.copy(noteText = text) }
     suspend fun setInk(id: String, ink: Ink) =

@@ -82,5 +82,10 @@ object DemoData {
         db.cases().upsertAttempt(CaseAttemptEntity("DEMO-CASE-2", "huntington-praediktiv", CaseSteps.encode(
             (0 until 7).map { StudyExport.CaseStepRecord(it, if (it == 5) "wrong" else "right", if (it == 5) 0.0 else 1.0) },
         ), t - 30 * 86_400_000L, t - 30 * 86_400_000L + 900_000L, t - 30 * 86_400_000L + 900_000L))
+        // Lernplan: Selbsteinschätzungen zu einigen Themen (eins sitzt noch nicht)
+        listOf("erbgaenge-mendel" to 4, "penetranz-expressivitaet" to 3, "hardy-weinberg" to 1, "bayes-risiko" to 2).forEachIndexed { i, (topic, rating) ->
+            val at = t - (20L - 4 * i) * 86_400_000L
+            db.topics().upsert(TopicCheckEntity("DEMO-TOPIC-$i", topic, rating, at, at))
+        }
     }
 }
