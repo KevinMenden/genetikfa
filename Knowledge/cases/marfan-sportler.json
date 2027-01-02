@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "marfan-sportler",
+  "title": "Großer Basketballer mit Sehstörung",
+  "topic": "marfan",
+  "area": "bindegewebe",
+  "orpha": [558],
+  "status": "entwurf",
+  "teaser": "Ein sehr großer Jugendlicher fällt beim Sportcheck auf.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Leon, 17 Jahre (erfundener Fall), 1,98 m groß, spielt Basketball im Verein. Beim Augenarzt fiel eine Linsenluxation nach oben auf. Die Echokardiographie zeigt eine erweiterte Aortenwurzel (Z-Score 3,1).",
+      "question": "Worauf achtest du bei Anamnese und Untersuchung?",
+      "task": {"type": "checklist", "points": [
+        "Systemische Zeichen: Daumen- und Handgelenkszeichen, Trichter- oder Kielbrust, Skoliose, Armspanne",
+        "Überstreckbare Gelenke, Striae, Pneumothorax",
+        "Familienanamnese: plötzliche Todesfälle, Aortendissektion, große Verwandte",
+        "Gesichtszüge und Gaumen (Abgrenzung Loeys-Dietz)",
+        "Entwicklung und Intelligenz (Abgrenzung Homocystinurie)"
+      ]},
+      "explanation": "Die revidierten Gent-Kriterien stützen sich vor allem auf Aortenwurzel, Linsenluxation, FBN1-Befund, Familienanamnese und einen systemischen Punktwert."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Diagnose ist am wahrscheinlichsten?",
+      "task": {"type": "choice", "options": [
+        {"text": "Marfan-Syndrom", "correct": true},
+        {"text": "Homocystinurie", "note": "Linse eher nach unten luxiert, oft Lernschwierigkeiten und Thrombosen, autosomal-rezessiv."},
+        {"text": "Loeys-Dietz-Syndrom", "note": "Hypertelorismus, Uvula bifida, geschlängelte Arterien; keine Linsenluxation."},
+        {"text": "Vaskuläres Ehlers-Danlos-Syndrom", "note": "Dünne, durchscheinende Haut, Gefäß- und Organrupturen; keine Linsenluxation."}
+      ]},
+      "explanation": "Aortenwurzeldilatation und Linsenluxation reichen nach den Gent-Kriterien für die Diagnose Marfan-Syndrom."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche genetische Diagnostik veranlasst du?",
+      "task": {"type": "tests", "required": ["panel"], "acceptable": ["singleGene", "mlpa"]},
+      "explanation": "Ein Panel für erbliche Aortenerkrankungen (FBN1, TGFBR1/2, SMAD3 u. a.) grenzt Differenzialdiagnosen ab. Eine alleinige FBN1-Analyse ist bei klarem Bild vertretbar."
+    },
+    {
+      "stage": "finding",
+      "info": "Nachweis einer FBN1-Missense-Variante, die ein Cystein ersetzt. Die Eltern sind klinisch unauffällig und tragen die Variante nicht (Elternschaft bestätigt).",
+      "visual": {
+        "title": "ACMG: FBN1-Cystein-Austausch",
+        "content": {"kind": "acmg", "acmg": {
+          "variant": "FBN1, Missense mit Verlust eines Cysteins (erfunden)",
+          "criteria": ["PS2", "PM1", "PM2_Supporting", "PP4"]
+        }}
+      },
+      "question": "Welche ACMG-Klasse hat die Variante?",
+      "task": {"type": "acmg", "expectedClass": 4},
+      "explanation": "De novo mit bestätigter Elternschaft (PS2), kritische Domäne (PM1, Cystein in einer EGF-Domäne), selten (PM2, unterstützend) und passender Phänotyp (PP4): ein starkes und ein mittleres Kriterium ergeben wahrscheinlich pathogen (Klasse 4). Auch das reicht für die Diagnose und die Testung von Angehörigen."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko für Leons künftige Kinder?",
+      "task": {"type": "risk", "label": "Kind erbt die Variante", "value": "1/2"},
+      "explanation": "Autosomal-dominant: 1/2. Das Wiederholungsrisiko für Leons Eltern ist gering (de novo, Keimzellmosaik möglich)."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was empfiehlst du Leon?",
+      "task": {"type": "checklist", "points": [
+        "Regelmäßige Bildgebung der Aorta",
+        "Medikamente zur Senkung der Aortenwandbelastung (Betablocker oder Sartane)",
+        "Kein Wettkampf- und Kontaktsport, keine isometrische Kraftbelastung",
+        "Prophylaktische Operation ab einem bestimmten Aortendurchmesser",
+        "Augenärztliche Kontrollen"
+      ]},
+      "explanation": "Die Aortendissektion ist die gefährlichste Komplikation; regelmäßige Kontrollen und rechtzeitige Operation haben die Lebenserwartung stark verbessert."
+    }
+  ],
+  "keyPoints": [
+    "Gent-Kriterien: Aortenwurzel + Linsenluxation reichen für die Diagnose",
+    "Etwa ein Viertel der Fälle entsteht de novo",
+    "Differenzialdiagnosen: Loeys-Dietz, vaskuläres EDS, Homocystinurie",
+    "Kein Kontakt- und Wettkampfsport, Bildgebung der Aorta"
+  ]
+}

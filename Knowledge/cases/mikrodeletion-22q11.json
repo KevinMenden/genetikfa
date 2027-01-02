@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "mikrodeletion-22q11",
+  "title": "Neugeborenes mit Herzfehler und Krampfanfall",
+  "topic": "mikrodeletionen",
+  "area": "zytogenetik",
+  "orpha": [567],
+  "status": "entwurf",
+  "teaser": "Ein Neugeborenes mit angeborenem Herzfehler hat einen niedrigen Kalziumwert.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Lina, 4 Tage alt (erfundener Fall), hat eine Fallot-Tetralogie. Am dritten Tag ein Krampfanfall bei Hypokalzämie. Im Röntgen ist der Thymus kaum zu sehen.",
+      "question": "Worauf achtest du?",
+      "task": {"type": "checklist", "points": [
+        "Gesichtszüge (kleine Ohren, kurze Lidspalten, schmaler Mund)",
+        "Gaumen (Spalte, velopharyngeale Insuffizienz)",
+        "Immunstatus (T-Zellen)",
+        "Nebenschilddrüsenfunktion (Kalzium, Parathormon)",
+        "Familienanamnese, besonders Herzfehler und Lernprobleme bei den Eltern"
+      ]},
+      "explanation": "Konotrunkaler Herzfehler, Hypokalzämie und Thymushypoplasie sind die klassische Trias des 22q11.2-Deletionssyndroms."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Diagnose vermutest du?",
+      "task": {"type": "choice", "options": [
+        {"text": "22q11.2-Deletionssyndrom", "correct": true},
+        {"text": "Williams-Beuren-Syndrom", "note": "Supravalvuläre Aortenstenose und eher Hyperkalzämie."},
+        {"text": "Trisomie 21", "note": "Typisch ist ein AV-Septumdefekt; keine Hypokalzämie."},
+        {"text": "CHARGE-Syndrom", "note": "Kolobom, Choanalatresie, Ohrfehlbildungen; Herzfehler möglich."}
+      ]},
+      "explanation": "Die Kombination aus konotrunkalem Herzfehler, Hypokalzämie und fehlendem Thymus spricht für eine Deletion 22q11.2."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du?",
+      "task": {"type": "tests", "required": ["array"], "acceptable": ["mlpa", "fish"]},
+      "explanation": "Ein Mikroarray erfasst die Deletion und zeigt ihre Größe; MLPA oder FISH sind gezielte Alternativen. Die Deletion ist im normalen Karyotyp nicht sichtbar."
+    },
+    {
+      "stage": "finding",
+      "info": "Array: Deletion von etwa 2,5 Mb in 22q11.21 (heterozygot).",
+      "visual": {
+        "title": "Chromosom 22: Deletion 22q11.21",
+        "content": {"kind": "ideogram", "ideogram": {
+          "chromosomes": ["22"],
+          "regions": [{"chromosome": "22", "from": "q11.21", "label": "Deletion ca. 2,5 Mb", "kind": "deletion"}]
+        }}
+      },
+      "question": "Was untersuchst du als Nächstes?",
+      "task": {"type": "tests", "required": ["targeted"], "acceptable": ["mlpa", "fish", "array"]},
+      "explanation": "Die Eltern werden gezielt auf die Deletion untersucht (MLPA, FISH oder Array). Etwa 90 % der Deletionen entstehen de novo."
+    },
+    {
+      "stage": "counselling",
+      "info": "Bei beiden Eltern findet sich keine Deletion.",
+      "question": "Wie hoch ist das Wiederholungsrisiko für die Eltern?",
+      "task": {"type": "choice", "options": [
+        {"text": "Gering (de novo), wegen möglichen Keimzellmosaiks aber nicht null", "correct": true},
+        {"text": "50 %", "note": "Gilt, wenn ein Elternteil die Deletion trägt, und für Linas eigene Kinder."},
+        {"text": "25 %", "note": "Die Deletion wird autosomal-dominant vererbt."}
+      ]},
+      "explanation": "Lina selbst wird die Deletion später mit 50 % an ihre Kinder weitergeben."
+    },
+    {
+      "stage": "counselling",
+      "question": "Welche Betreuung braucht Lina?",
+      "task": {"type": "checklist", "points": [
+        "Kardiologie und Herzchirurgie",
+        "Kalzium und Parathormon kontrollieren",
+        "Immunologische Abklärung vor Lebendimpfungen, bestrahlte Blutprodukte",
+        "Sprach- und Entwicklungsförderung, Gaumen prüfen",
+        "Später: erhöhtes Risiko für psychiatrische Erkrankungen"
+      ]},
+      "explanation": "Das Syndrom betrifft viele Organsysteme und ist sehr variabel; die Betreuung ist multidisziplinär."
+    }
+  ],
+  "keyPoints": [
+    "Trias: konotrunkaler Herzfehler, Hypokalzämie, Thymushypoplasie",
+    "Diagnostik: Array (oder MLPA/FISH), im Karyotyp nicht sichtbar",
+    "Meist de novo; Betroffene geben die Deletion mit 50 % weiter",
+    "Multidisziplinär: Herz, Kalzium, Immunsystem, Sprache, Psyche"
+  ]
+}

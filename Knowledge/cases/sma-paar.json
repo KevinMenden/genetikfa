@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "sma-paar",
+  "title": "Erstes Kind an SMA verstorben",
+  "topic": "sma",
+  "area": "neuro",
+  "orpha": [83330],
+  "status": "entwurf",
+  "teaser": "Ein Paar wünscht sich nach dem Tod seiner Tochter ein weiteres Kind.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Ein Paar (erfunden) verlor vor vier Jahren seine Tochter mit 11 Monaten an einer spinalen Muskelatrophie Typ 1. Damals wurde keine Therapie eingesetzt. Sie wünschen sich ein weiteres Kind.",
+      "question": "Was klärst du zuerst?",
+      "task": {"type": "checklist", "points": [
+        "Ob bei der Tochter die Diagnose molekulargenetisch gesichert wurde (Befund, eingelagerte DNA)",
+        "Stammbaum, Blutsverwandtschaft",
+        "Trauer und Belastung des Paars",
+        "Wissen über heutige Therapien und das Neugeborenenscreening",
+        "Wünsche zu Pränatal- oder Präimplantationsdiagnostik"
+      ]},
+      "explanation": "Ein gesicherter Befund beim verstorbenen Kind ist die Grundlage für die Beratung der Eltern."
+    },
+    {
+      "stage": "pedigree",
+      "visual": {
+        "title": "Stammbaum",
+        "content": {"kind": "pedigree", "pedigree": {"people": [
+          {"id": "I-1", "sex": "male", "label": "Vater"},
+          {"id": "I-2", "sex": "female", "label": "Mutter"},
+          {"id": "II-1", "sex": "female", "affected": true, "deceased": true, "proband": true, "father": "I-1", "mother": "I-2", "label": "† 11 Mon."}
+        ]}}
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {"type": "inheritance", "expected": ["AR"]},
+      "explanation": "Ein betroffenes Mädchen gesunder Eltern: autosomal-rezessiv. SMA (SMN1) ist autosomal-rezessiv."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung bietest du den Eltern an?",
+      "task": {"type": "tests", "required": ["mlpa"], "acceptable": ["targeted"]},
+      "explanation": "Bestimmung der SMN1-Kopienzahl (MLPA oder qPCR). Die meisten Betroffenen haben keine SMN1-Kopie (homozygote Deletion von Exon 7)."
+    },
+    {
+      "stage": "finding",
+      "info": "Beide Eltern haben je eine Kopie von SMN1.",
+      "question": "Wie hoch ist das Risiko für ein weiteres betroffenes Kind?",
+      "task": {"type": "risk", "label": "Betroffenes Kind", "value": "1/4"},
+      "explanation": "Beide Eltern sind Anlageträger: 1/4 für jedes Kind."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch in die Beratung?",
+      "task": {"type": "checklist", "points": [
+        "Grenzen der Kopienzahl-Analyse: Träger mit zwei SMN1-Kopien auf einem Chromosom (2+0) werden übersehen",
+        "SMN2-Kopienzahl beeinflusst den Schweregrad",
+        "SMA ist Teil des Neugeborenenscreenings; Therapie vor Symptombeginn verbessert die Prognose stark",
+        "Therapien: Nusinersen, Risdiplam, Gentherapie",
+        "Optionen: Pränataldiagnostik, Präimplantationsdiagnostik"
+      ]},
+      "explanation": "Die Prognose der SMA hat sich durch frühe Therapie grundlegend verändert. Das gehört in jede Beratung, auch wenn die Optionen für die Schwangerschaft besprochen werden."
+    }
+  ],
+  "keyPoints": [
+    "SMA: autosomal-rezessiv, meist homozygote Deletion von SMN1 Exon 7",
+    "Träger haben meist eine SMN1-Kopie; 2+0-Träger entgehen der Kopienzahl-Analyse",
+    "SMN2-Kopienzahl beeinflusst den Schweregrad",
+    "Neugeborenenscreening und frühe Therapie"
+  ]
+}
