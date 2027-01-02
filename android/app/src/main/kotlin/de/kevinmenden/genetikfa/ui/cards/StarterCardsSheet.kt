@@ -156,7 +156,11 @@ fun StarterCardsSheet(container: AppContainer, onDismiss: () -> Unit, initiallyO
 /** Hinweis, wie lange die wartenden neuen Karten reichen */
 private fun paceText(perDay: Int, waitingNew: Int): String =
     if (waitingNew == 0) "Höchstens so viele neue Karten kommen täglich zum Lernen dazu. Fällige Wiederholungen kommen immer dran."
-    else "$waitingNew neue Karten warten. Bei $perDay pro Tag sind sie in etwa ${(waitingNew + perDay - 1) / perDay} Tagen alle einmal dran gewesen."
+    else {
+        val days = (waitingNew + perDay - 1) / perDay
+        "${cardsLabel(waitingNew).replace("Karte", "neue Karte")} ${if (waitingNew == 1) "wartet" else "warten"}. " +
+            if (days <= 1) "Bei $perDay pro Tag kommen alle heute dran." else "Bei $perDay pro Tag sind sie in etwa $days Tagen alle einmal dran gewesen."
+    }
 
 /** Fügt hinzu und bietet „Rückgängig“ an (entfernt nur noch nicht gelernte Karten) */
 fun addWithUndo(container: AppContainer, scope: CoroutineScope, snackbar: SnackbarHostState,
