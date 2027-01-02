@@ -13,7 +13,7 @@ sources:
 - Allelisch: **thanatophore Dysplasie** (letal), Hypochondroplasie (mild, z. B. p.(Asn540Lys)).
 
 ## Osteogenesis imperfecta (OI)
-- Knochenbrüchigkeit; etwa 85–90 % **AD** durch **COL1A1/COL1A2** (Kollagen Typ I). Seltener AR (z. B. CRTAP, P3H1, SERPINF1) oder XL.
+- Knochenbrüchigkeit; etwa 80–90 % **AD** durch **COL1A1/COL1A2** (Kollagen Typ I). Seltener AR (z. B. CRTAP, P3H1, SERPINF1) oder XL.
 - Sillence-Typen: **I** mild (blaue Skleren, Schwerhörigkeit, keine Deformität), **II** perinatal letal, **III** progredient deformierend, **IV** mittelschwer.
 - Dentinogenesis imperfecta, Kleinwuchs, Skoliose. Therapie: Bisphosphonate, Orthopädie.
 - Differenzialdiagnose zu Kindesmisshandlung bei unklaren Frakturen.

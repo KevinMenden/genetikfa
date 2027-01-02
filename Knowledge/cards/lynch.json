@@ -10,7 +10,7 @@
     {"id": "5", "front": "Tumoruntersuchungen bei Lynch-Verdacht?", "back": "Immunhistochemie der MMR-Proteine und/oder Mikrosatelliteninstabilität (MSI)."},
     {"id": "6", "front": "Ausfall von MLH1/PMS2 im Tumor: nächster Schritt?", "back": "BRAF V600E und MLH1-Promotormethylierung prüfen; positiv spricht für sporadischen Tumor."},
     {"id": "7", "front": "Ausfall von MSH2/MSH6 im Tumor spricht wofür?", "back": "Eher für eine Keimbahnursache."},
-    {"id": "8", "front": "Darmkrebsvorsorge beim Lynch-Syndrom?", "back": "Koloskopie jährlich bis zweijährlich ab etwa 25 Jahren (genabhängig); ASS senkt das Risiko."},
+    {"id": "8", "front": "Darmkrebsvorsorge beim Lynch-Syndrom?", "back": "Koloskopie alle 1–2 Jahre; Beginn MLH1/MSH2 ab 20–25, MSH6/PMS2 ab 30–35 Jahren. ASS senkt das Risiko."},
     {"id": "9", "front": "Worauf sprechen MSI-hohe Tumoren gut an?", "back": "Auf Checkpoint-Inhibitoren."}
   ]
 }

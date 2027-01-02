@@ -7,7 +7,7 @@
     {"id": "2", "front": "Häufigste Ursachen des Beckwith-Wiedemann-Syndroms?", "back": "IC2-Hypomethylierung etwa 50 %, väterliche UPD 11p15 etwa 20 % (Mosaik), IC1-Hypermethylierung etwa 5 %, CDKN1C-Varianten etwa 5 %."},
     {"id": "3", "front": "Klinik des Beckwith-Wiedemann-Syndroms?", "back": "Makroglossie, Omphalozele, Hemihyperplasie, neonatale Hypoglykämie, Makrosomie."},
     {"id": "4", "front": "Bei welchen BWS-Ursachen ist das Tumorrisiko am höchsten, und welche Tumoren?", "back": "Bei väterlicher UPD und IC1-Hypermethylierung; Wilms-Tumor, Hepatoblastom."},
-    {"id": "5", "front": "Tumorüberwachung bei BWS?", "back": "Abdomensonografie, ggf. AFP, in den ersten Lebensjahren."},
+    {"id": "5", "front": "Tumorüberwachung bei BWS?", "back": "Abdomensonografie alle 3 Monate bis 7 Jahre (Konsens 2018), nicht bei isolierter IC2-Hypomethylierung; AFP laut Konsens nicht empfohlen."},
     {"id": "6", "front": "Häufigste Ursachen des Silver-Russell-Syndroms?", "back": "IC1-Hypomethylierung 30–60 %, mütterliche UPD 7 5–10 %."},
     {"id": "7", "front": "Klinik des Silver-Russell-Syndroms, und mit welchem Score wird es diagnostiziert?", "back": "Prä- und postnatale Wachstumsretardierung, relative Makrozephalie, Gesichtsasymmetrie, Trinkschwierigkeiten; Netchine-Harbison-Score."},
     {"id": "8", "front": "Wie verhalten sich BWS und SRS an IC1 zueinander?", "back": "Spiegelbildlich: IC1-Gewinn → BWS, IC1-Verlust → SRS."}

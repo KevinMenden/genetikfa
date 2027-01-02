@@ -4,6 +4,7 @@ title: Rett-Syndrom
 status: entwurf
 sources:
   - https://www.ncbi.nlm.nih.gov/books/NBK1497/
+  - https://www.ema.europa.eu/en/medicines/human/EPAR/daybu
 ---
 ## Kernaussagen
 - Fast nur Mädchen; **MECP2** (Xq28), X-chromosomal dominant. Über 95 % **de novo**, meist auf dem väterlichen X entstanden.
@@ -19,4 +20,4 @@ sources:
 - Angelman-Syndrom (ebenfalls Lachen, Ataxie, Epilepsie) über Methylierung 15q11 abgrenzen.
 
 ## Beratung
-- Wiederholungsrisiko nach De-novo-Variante niedrig (unter 1 %), Keimbahnmosaik möglich; Pränataldiagnostik anbieten. Medikamentös in den USA Trofinetid zugelassen.
+- Wiederholungsrisiko nach De-novo-Variante niedrig (unter 1 %), Keimbahnmosaik möglich; Pränataldiagnostik anbieten. Medikamentös Trofinetid: in den USA seit 2023, in der EU seit August 2026 (ab 5 Jahren) zugelassen.

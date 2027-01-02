@@ -5,9 +5,10 @@ status: entwurf
 sources:
   - https://www.ncbi.nlm.nih.gov/books/NBK1404/
   - https://www.ncbi.nlm.nih.gov/books/NBK1495/
+  - https://doi.org/10.1111/hae.14046
 ---
 ## Kernaussagen
-- XLR. **Hämophilie A** (F8, Faktor VIII) etwa 1 auf 5.000 Jungen; **Hämophilie B** (F9, Faktor IX) etwa 1 auf 25.000–30.000.
+- XLR. **Hämophilie A** (F8, Faktor VIII) etwa 1 auf 4.000–5.000 Jungen; **Hämophilie B** (F9, Faktor IX) etwa 1 auf 20.000–30.000.
 - Schweregrad nach Restaktivität: **schwer < 1 %**, mittelschwer 1–5 %, leicht 5–40 %. Schwere Form: Gelenk- und Muskelblutungen, spontane Blutungen.
 - Etwa ein Drittel der Fälle de novo.
 

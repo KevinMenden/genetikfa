@@ -2,10 +2,11 @@
 id: kardiomyopathien
 title: Erbliche Kardiomyopathien
 status: entwurf
-sources: []
+sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7428545/
 ---
 ## Hypertrophe Kardiomyopathie (HCM)
-- Etwa 1 auf 500, meist AD, **Sarkomergene**: **MYBPC3** und **MYH7** am häufigsten, dann TNNT2, TNNI3, TPM1, MYL2/3, ACTC1. Genetische Ausbeute etwa 30–40 %.
+- Etwa 1 auf 500, meist AD, **Sarkomergene**: **MYBPC3** und **MYH7** am häufigsten, dann TNNT2, TNNI3, TPM1, MYL2/3, ACTC1. Genetische Ausbeute etwa 30–50 %.
 - Altersabhängige Penetranz, variable Expressivität; plötzlicher Herztod bei jungen Sportlern.
 - **Phänokopien** bedenken: Morbus Fabry, Danon (LAMP2), PRKAG2, Transthyretin-Amyloidose, Noonan-Syndrom, Friedreich-Ataxie, mitochondriale Erkrankungen.
 - Therapie u. a. Betablocker, Myosin-Inhibitoren (Mavacamten), ICD nach Risikoscore.

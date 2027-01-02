@@ -7,7 +7,7 @@ sources:
   - https://medlineplus.gov/genetics/condition/klinefelter-syndrome/
 ---
 ## Turner-Syndrom
-- Etwa 1 auf 2.500 Mädchen. Karyotypen: 45,X (etwa 40–50 %), Mosaike, Isochromosom Xq, Ringchromosom X.
+- Etwa 1 auf 2.000–2.500 Mädchen. Karyotypen: 45,X (etwa 40–50 %), Mosaike, Isochromosom Xq, Ringchromosom X.
 - Kleinwuchs (Wachstumshormon), Gonadendysgenesie, Herzfehler (bikuspide Aortenklappe, Aortenisthmusstenose), Nierenfehlbildungen, Lymphödeme beim Neugeborenen; Intelligenz meist normal.
 - **Y-Material** nachgewiesen: erhöhtes Gonadoblastomrisiko, prophylaktische Gonadektomie.
 
