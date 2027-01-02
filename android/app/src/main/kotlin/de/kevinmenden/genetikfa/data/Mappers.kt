@@ -46,6 +46,13 @@ fun CaseAttemptEntity.toRecord() = StudyExport.CaseAttemptRecord(
     id, caseId, CaseSteps.decode(stepsJson), startedAt.instant(), finishedAt?.instant(), modifiedAt.instant(),
 )
 
+/** Durchgang für die Wiederholungsplanung; die Punktzahl ist das Mittel der Schritte */
+fun CaseAttemptEntity.toReview(): de.kevinmenden.genetikfa.core.cases.CaseReview.Attempt {
+    val steps = CaseSteps.decode(stepsJson)
+    val score = if (finishedAt != null && steps.isNotEmpty()) steps.sumOf { it.score } / steps.size else null
+    return de.kevinmenden.genetikfa.core.cases.CaseReview.Attempt(caseId, startedAt.instant(), finishedAt?.instant(), score)
+}
+
 /** Schrittergebnisse eines Durchgangs als JSON (in der Datenbank) */
 object CaseSteps {
     private val serializer = kotlinx.serialization.builtins.ListSerializer(StudyExport.CaseStepRecord.serializer())

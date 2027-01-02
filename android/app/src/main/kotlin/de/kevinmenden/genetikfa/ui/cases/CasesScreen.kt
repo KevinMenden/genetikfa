@@ -1,6 +1,7 @@
 package de.kevinmenden.genetikfa.ui.cases
 
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -21,6 +22,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -32,60 +34,85 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.kevinmenden.genetikfa.AppContainer
+import de.kevinmenden.genetikfa.core.IntervalFormatter
+import de.kevinmenden.genetikfa.core.cases.CaseReview
 import de.kevinmenden.genetikfa.core.cases.CaseSpec
 import de.kevinmenden.genetikfa.core.cases.Grade
 import de.kevinmenden.genetikfa.data.CaseAttemptEntity
-import de.kevinmenden.genetikfa.data.CaseSteps
+import de.kevinmenden.genetikfa.data.toReview
 import de.kevinmenden.genetikfa.ui.EmptyState
 import de.kevinmenden.genetikfa.ui.visuals.render.VisualStyle
+import java.time.Instant
 
-/** Stand eines Falls für die Liste */
-enum class CaseProgress(val label: String) { NEW("Neu"), STARTED("Begonnen"), DONE("Fertig"), WEAK("Wiederholen") }
-
-data class CaseOverview(val case: CaseSpec, val progress: CaseProgress, val lastScore: Double?)
-
-fun caseOverviews(cases: List<CaseSpec>, attempts: List<CaseAttemptEntity>): List<CaseOverview> = cases.map { c ->
-    val latest = attempts.filter { it.caseId == c.id }.maxByOrNull { it.startedAt }
-    val steps = latest?.let { CaseSteps.decode(it.stepsJson) }.orEmpty()
-    val score = if (latest?.finishedAt != null && steps.isNotEmpty()) steps.sumOf { it.score } / steps.size else null
-    val progress = when {
-        latest == null -> CaseProgress.NEW
-        latest.finishedAt == null -> CaseProgress.STARTED
-        score != null && score < 0.7 -> CaseProgress.WEAK
-        else -> CaseProgress.DONE
-    }
-    CaseOverview(c, progress, score)
-}
-
-/**
- * Falltraining: Liste der Fälle nach Prüfungsbereich, daneben (Tablet) oder darüber (Handy) der Fallspieler.
- * [initialCase] und [initialSteps] nur für Screenshots.
- */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Eingebaute und eigene Fälle (eigene mit gleicher Kennung wie ein eingebauter werden ignoriert) */
 @Composable
-fun CasesScreen(container: AppContainer, initialCase: String? = null) {
+fun rememberAllCases(container: AppContainer): List<CaseSpec> {
     val builtIn = remember { container.knowledge.cases }
     val saved by remember { container.db.cases().observeAll() }.collectAsStateWithLifecycle(emptyList())
-    val attempts by remember { container.db.cases().observeAttempts() }.collectAsStateWithLifecycle(null as List<CaseAttemptEntity>?)
-    val cases = remember(builtIn, saved) {
+    return remember(builtIn, saved) {
         val own = saved.mapNotNull { e -> runCatching { CaseSpec.decode(e.specJson) }.getOrNull() }
         builtIn + own.filter { o -> builtIn.none { it.id == o.id } }
     }
-    val overviews = remember(cases, attempts) { caseOverviews(cases, attempts.orEmpty()) }
+}
+
+/** Stand aller Fälle (Wiederholung über FSRS, aus den Durchgängen nachgerechnet) */
+fun caseStatuses(cases: List<CaseSpec>, attempts: List<CaseAttemptEntity>, now: Instant = Instant.now()): List<CaseReview.Status> =
+    CaseReview.statuses(cases, attempts.map { it.toReview() }, now)
+
+/** Kurztext für die Liste: „Neu“, „Begonnen“, „Fällig · 60 %“, „85 % · in 12 T“ */
+fun CaseReview.Status.label(now: Instant = Instant.now()): String {
+    val score = lastScore?.let { "${(it * 100).toInt()} %" }
+    return when (kind) {
+        CaseReview.Kind.NEW -> "Neu"
+        CaseReview.Kind.STARTED -> listOfNotNull("Begonnen", score?.let { "zuletzt $it" }).joinToString(" · ")
+        CaseReview.Kind.DUE -> listOfNotNull("Fällig", score).joinToString(" · ")
+        CaseReview.Kind.LATER -> listOfNotNull(score, due?.let { "in " + IntervalFormatter.short(now, it) }).joinToString(" · ")
+    }
+}
+
+@Composable
+fun CaseReview.Status.color() = when {
+    kind == CaseReview.Kind.NEW -> MaterialTheme.colorScheme.outline
+    kind == CaseReview.Kind.STARTED -> VisualStyle.blue
+    weak -> VisualStyle.carrier
+    kind == CaseReview.Kind.DUE -> VisualStyle.blue
+    else -> VisualStyle.unaffected
+}
+
+/** „2 von 3 bearbeitet · Ø 75 % · 1 fällig“ */
+fun CaseReview.AreaProgress.label(): String = listOfNotNull(
+    "$done von $total bearbeitet",
+    averageScore?.let { "Ø ${(it * 100).toInt()} %" },
+    due.takeIf { it > 0 }?.let { "$it fällig" },
+).joinToString(" · ")
+
+/**
+ * Falltraining: Liste der Fälle nach Prüfungsbereich, daneben (Tablet) oder darüber (Handy) der Fallspieler.
+ * [initialCase] nur für Screenshots; [openCase] öffnet einen Fall, danach wird [onOpened] aufgerufen.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CasesScreen(container: AppContainer, initialCase: String? = null, openCase: String? = null, onOpened: () -> Unit = {},
+                initialExam: Boolean = false) {
+    val cases = rememberAllCases(container)
+    val attempts by remember { container.db.cases().observeAttempts() }.collectAsStateWithLifecycle(null as List<CaseAttemptEntity>?)
+    val statuses = remember(cases, attempts) { caseStatuses(cases, attempts.orEmpty()) }
     var selected by rememberSaveable { mutableStateOf(initialCase) }
+    // Aufruf von außen (z. B. „Fall des Tages“ auf Heute)
+    LaunchedEffect(openCase) { if (openCase != null) { selected = openCase; onOpened() } }
     val current = cases.firstOrNull { it.id == selected }
 
     @Composable
     fun player(case: CaseSpec, onBack: (() -> Unit)?) {
         val loaded = attempts ?: return
         key(case.id) {
-            CasePlayer(container, case, loaded.filter { it.caseId == case.id }.maxByOrNull { it.startedAt }, onBack = onBack)
+            CasePlayer(container, case, loaded.filter { it.caseId == case.id }.maxByOrNull { it.startedAt }, onBack = onBack, initialExam = initialExam)
         }
     }
 
     @Composable
     fun list(modifier: Modifier) = Scaffold(modifier, topBar = { TopAppBar(title = { Text("Fälle") }) }) { p ->
-        CaseList(container, overviews, selected, Modifier.padding(p)) { selected = it.id }
+        CaseList(container, statuses, selected, Modifier.padding(p)) { selected = it.id }
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -106,12 +133,13 @@ fun CasesScreen(container: AppContainer, initialCase: String? = null) {
 }
 
 @Composable
-private fun CaseList(container: AppContainer, overviews: List<CaseOverview>, selected: String?, modifier: Modifier, onSelect: (CaseSpec) -> Unit) {
+private fun CaseList(container: AppContainer, overviews: List<CaseReview.Status>, selected: String?, modifier: Modifier, onSelect: (CaseSpec) -> Unit) {
     if (overviews.isEmpty()) {
         EmptyState(Icons.Outlined.MedicalServices, "Keine Fälle", "Die eingebauten Fälle fehlen in dieser App-Version.", modifier)
         return
     }
     val areas = remember { container.knowledge.knowledge.topics.areas }
+    val progress = remember(overviews) { CaseReview.areaProgress(overviews).associateBy { it.area } }
     val grouped = remember(overviews) {
         val order = areas.map { it.id }
         overviews.groupBy { it.case.area }.toList().sortedBy { (a, _) -> order.indexOf(a).let { if (it < 0) Int.MAX_VALUE else it } }
@@ -119,8 +147,12 @@ private fun CaseList(container: AppContainer, overviews: List<CaseOverview>, sel
     LazyColumn(modifier.fillMaxHeight(), contentPadding = PaddingValues(vertical = 8.dp)) {
         for ((area, items) in grouped) {
             item(key = "area-$area") {
-                Text(areas.firstOrNull { it.id == area }?.title ?: "Weitere", style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp))
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp)) {
+                    Text(areas.firstOrNull { it.id == area }?.title ?: "Weitere", style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary)
+                    progress[area ?: ""]?.let { Text(it.label(), style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                }
             }
             items(items, key = { it.case.id }) { o ->
                 val isSelected = o.case.id == selected
@@ -128,16 +160,7 @@ private fun CaseList(container: AppContainer, overviews: List<CaseOverview>, sel
                     modifier = Modifier.clickable { onSelect(o.case) },
                     headlineContent = { Text(o.case.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     supportingContent = { Text(o.case.teaser, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                    trailingContent = {
-                        val color = when (o.progress) {
-                            CaseProgress.NEW -> MaterialTheme.colorScheme.outline
-                            CaseProgress.STARTED -> VisualStyle.blue
-                            CaseProgress.DONE -> VisualStyle.unaffected
-                            CaseProgress.WEAK -> VisualStyle.carrier
-                        }
-                        val score = o.lastScore?.let { " ${(it * 100).toInt()} %" } ?: ""
-                        Text(o.progress.label + score, style = MaterialTheme.typography.labelMedium, color = color)
-                    },
+                    trailingContent = { Text(o.label(), style = MaterialTheme.typography.labelMedium, color = o.color()) },
                     colors = if (isSelected) ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
                     else ListItemDefaults.colors(),
                 )

@@ -26,7 +26,11 @@ sealed class CaseAnswer {
 
 enum class Grade(val json: String, val label: String) {
     RIGHT("right", "richtig"), PARTIAL("partial", "teilweise"), WRONG("wrong", "falsch");
-    companion object { fun of(json: String?) = entries.firstOrNull { it.json == json } }
+    companion object {
+        fun of(json: String?) = entries.firstOrNull { it.json == json }
+        /** Im Prüfungsmodus: Checkliste noch nicht selbst bewertet (Punktzahl 0, bis sie am Ende abgehakt wird) */
+        const val OPEN = "open"
+    }
 }
 
 /** Ergebnis eines Schritts */

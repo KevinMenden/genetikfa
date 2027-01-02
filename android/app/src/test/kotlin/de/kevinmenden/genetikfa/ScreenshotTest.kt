@@ -111,6 +111,10 @@ class ScreenshotTest {
         RootScreen(container, initialTab = Tab.CASES, initialCase = "dmd-junge")
     }
 
+    @Test fun caseExam() = screen("tablet-16-pruefungsmodus") {
+        RootScreen(container, initialTab = Tab.CASES, initialCase = "pws-neugeborenes", initialExam = true)
+    }
+
     @Config(qualifiers = PHONE)
     @Test fun phoneCase() = screen("phone-4-fall") {
         RootScreen(container, initialTab = Tab.CASES, initialCase = "pws-neugeborenes")

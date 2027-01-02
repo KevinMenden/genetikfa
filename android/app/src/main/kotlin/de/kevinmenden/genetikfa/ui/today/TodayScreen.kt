@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.MedicalServices
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Style
@@ -35,6 +36,10 @@ import de.kevinmenden.genetikfa.AppContainer
 import de.kevinmenden.genetikfa.ui.CardTitle
 import de.kevinmenden.genetikfa.ui.SoftCard
 import de.kevinmenden.genetikfa.ui.Tab
+import de.kevinmenden.genetikfa.core.cases.CaseReview
+import de.kevinmenden.genetikfa.ui.cases.caseStatuses
+import de.kevinmenden.genetikfa.ui.cases.color
+import de.kevinmenden.genetikfa.ui.cases.rememberAllCases
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -47,7 +52,7 @@ private val german = Locale.GERMANY
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab) -> Unit, onStartReview: () -> Unit,
-                onOpenBook: (String) -> Unit) {
+                onOpenBook: (String) -> Unit, onOpenCase: (String) -> Unit = {}) {
     val now = remember { System.currentTimeMillis() }
     val startOfDay = remember { LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() }
     val db = container.db
@@ -56,6 +61,11 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
     val highlights by remember { db.highlights().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val reviewedToday by remember { db.reviews().observeCountSince(startOfDay) }.collectAsStateWithLifecycle(0)
     val books by remember { db.books().observeAll() }.collectAsStateWithLifecycle(emptyList())
+    val cases = rememberAllCases(container)
+    val attempts by remember { db.cases().observeAttempts() }.collectAsStateWithLifecycle(emptyList())
+    val statuses = remember(cases, attempts) { caseStatuses(cases, attempts) }
+    val pick = remember(statuses) { CaseReview.caseOfTheDay(statuses, LocalDate.now()) }
+    val areaTitles = remember { container.knowledge.knowledge.topics.areas.associate { it.id to it.title } }
     val exam = container.settings.examDate
     val daysLeft = maxOf(0, ChronoUnit.DAYS.between(LocalDate.now(), exam))
 
@@ -100,6 +110,24 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
                     }
                 }
             }
+            if (pick != null) item {
+                SoftCard {
+                    CardTitle("Fall des Tages", Icons.Outlined.MedicalServices)
+                    val case = pick.status.case
+                    Text(case.title, style = MaterialTheme.typography.titleLarge)
+                    if (case.teaser.isNotBlank()) Text(case.teaser, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(listOfNotNull(pick.reason.label, case.area?.let { areaTitles[it] }).joinToString(" · "),
+                        style = MaterialTheme.typography.labelMedium, color = pick.status.color())
+                    val dueCases = statuses.count { it.kind == CaseReview.Kind.DUE }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        FilledTonalButton(onClick = { onOpenCase(case.id) }) {
+                            Text(if (pick.status.kind == CaseReview.Kind.STARTED) "Fortsetzen" else "Fall öffnen")
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        if (dueCases > 1) Text("$dueCases Fälle fällig", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
             item {
                 SoftCard {
                     CardTitle("Weiterlesen", Icons.Outlined.AutoStories)
@@ -118,6 +146,7 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
                     Stat("Karteikarten", cards.size)
                     Stat("Markierungen", highlights.size)
                     Stat("Heute wiederholt", reviewedToday)
+                    if (statuses.isNotEmpty()) Stat("Fälle bearbeitet", statuses.count { it.lastScore != null }, statuses.size)
                 }
             }
         }
@@ -125,9 +154,9 @@ fun TodayScreen(container: AppContainer, onOpenData: () -> Unit, onOpenTab: (Tab
 }
 
 @Composable
-private fun Stat(label: String, value: Int) {
+private fun Stat(label: String, value: Int, of: Int? = null) {
     Row(Modifier.fillMaxWidth()) {
         Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("$value", style = MaterialTheme.typography.titleMedium)
+        Text(if (of != null) "$value von $of" else "$value", style = MaterialTheme.typography.titleMedium)
     }
 }

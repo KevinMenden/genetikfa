@@ -49,11 +49,13 @@ fun RootScreen(
     initialVisual: String? = null,
     initiallyCreatingVisual: Boolean = false,
     initialCase: String? = null,
+    initialExam: Boolean = false,
 ) {
     var tab by rememberSaveable { mutableStateOf(initialTab) }
     var showData by rememberSaveable { mutableStateOf(initiallyShowData) }
     var reader by remember { mutableStateOf(initialReader) }
     var reviewing by rememberSaveable { mutableStateOf(initiallyReviewing) }
+    var openCase by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Reader und Lernsitzung liegen bildschirmfüllend über der Navigation
     reader?.let { target ->
@@ -72,13 +74,14 @@ fun RootScreen(
     }) {
         when (tab) {
             Tab.TODAY -> TodayScreen(container, onOpenData = { showData = true }, onOpenTab = { tab = it },
-                onStartReview = { reviewing = true }, onOpenBook = { reader = ReaderTarget(it) })
+                onStartReview = { reviewing = true }, onOpenBook = { reader = ReaderTarget(it) },
+                onOpenCase = { openCase = it; tab = Tab.CASES })
             Tab.LIBRARY -> LibraryScreen(container, onOpenBook = { reader = ReaderTarget(it) })
             Tab.CARDS -> CardsScreen(container, onStartReview = { reviewing = true })
             Tab.NOTES -> NotesScreen(container, onOpenReader = { reader = it })
             Tab.VISUALS -> VisualsScreen(container, initialVisual, initiallyCreatingVisual,
                 onOpenPassage = { reader = ReaderTarget(it.bookId, it.id) })
-            Tab.CASES -> CasesScreen(container, initialCase)
+            Tab.CASES -> CasesScreen(container, initialCase, openCase, initialExam = initialExam, onOpened = { openCase = null })
         }
     }
     if (showData) DataScreen(container, onDismiss = { showData = false })
