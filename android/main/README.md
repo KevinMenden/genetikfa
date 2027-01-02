@@ -1,6 +1,6 @@
 # Android: main
 
-Lauf 73, Commit 9661d42
+Lauf 79, Commit f4503ac
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
@@ -8,6 +8,7 @@ Lauf 73, Commit 9661d42
 ![phone-4-fall](phone-4-fall.png)
 ![phone-5-lernplan](phone-5-lernplan.png)
 ![phone-6-fehlermeldungen](phone-6-fehlermeldungen.png)
+![phone-7-tiefer-gehen](phone-7-tiefer-gehen.png)
 ![tablet-1-heute](tablet-1-heute.png)
 ![tablet-10-handschrift](tablet-10-handschrift.png)
 ![tablet-11-visualisierung](tablet-11-visualisierung.png)
@@ -22,6 +23,7 @@ Lauf 73, Commit 9661d42
 ![tablet-2-bibliothek](tablet-2-bibliothek.png)
 ![tablet-20-fehler-melden](tablet-20-fehler-melden.png)
 ![tablet-21-fehlermeldungen](tablet-21-fehlermeldungen.png)
+![tablet-22-tiefer-gehen](tablet-22-tiefer-gehen.png)
 ![tablet-3-karten](tablet-3-karten.png)
 ![tablet-4-notizen](tablet-4-notizen.png)
 ![tablet-5-visualisierungen](tablet-5-visualisierungen.png)
