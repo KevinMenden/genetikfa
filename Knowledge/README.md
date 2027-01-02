@@ -9,7 +9,7 @@ Plattformneutrale Wissensbasis (JSON und Markdown, UTF-8, ohne Kommentare). Die 
 | `topics.json` | Prüfungsthemen (Gliederung nach den Weiterbildungsinhalten Facharzt Humangenetik), je Thema Stichwörter, Orphanet-Codes und ggf. eine Notiz |
 | `notes/<id>.md` | Eigene deutsche Themennotizen mit Kopf (`id`, `title`, `status`, `sources`) |
 | `orphanet/diseases.json` | 8.494 Erkrankungen aus Orphanet: deutsche Namen und Definitionen, Erbgang, Beginn, Prävalenz, Gene, OMIM-Nummern |
-| `trusted-sites.json` | Seiten, die die spätere Websuche („Tiefer gehen“) verwenden darf |
+| `trusted-sites.json` | Seiten, die die Websuche „Tiefer gehen“ verwenden darf (Android: `core/.../research/WebResearch.kt`). Die App verwirft jede Quelle, die nicht auf einer dieser Domains oder ihren Subdomains liegt |
 | `cases/<id>.json` | Erfundene Patientenfälle für das Falltraining (Android), Liste in `cases/index.json`; Aufbau in `android/core/.../cases/CaseSpec.kt`, berechnete Antworten prüft `CaseTest.kt` |
 | `cards/<thema>.json` | Fertige Karteikarten je Thema (Android), aus den Themennotizen geschrieben; Aufbau in `android/core/.../cards/StarterCards.kt` |
 | `context-cases.json` | Gemeinsame Testfälle für die Themenauswahl (Python und Android) |

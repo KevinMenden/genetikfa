@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.Style
@@ -202,6 +203,7 @@ fun VisualDetail(
     var menu by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     var linking by remember { mutableStateOf(false) }
+    var deeper by remember(item?.key) { mutableStateOf(false) }
     val layer = rememberGraphicsLayer()
 
     Scaffold(
@@ -218,6 +220,7 @@ fun VisualDetail(
                         Icon(if (hide) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
                             if (hide) "Lösungen zeigen" else "Üben: Lösungen ausblenden")
                     }
+                    IconButton(onClick = { deeper = true }) { Icon(Icons.Outlined.TravelExplore, "Tiefer gehen (Websuche)") }
                     IconButton(onClick = { scope.launch { sharePng(context, layer, spec.title) } }) { Icon(Icons.Outlined.Share, "Als Bild teilen") }
                     if (item is VisualItem.Example) {
                         IconButton(onClick = {
@@ -287,6 +290,7 @@ fun VisualDetail(
     )
     val v = visual
     if (linking && v != null) HighlightPicker(container, v, onDismiss = { linking = false })
+    if (deeper && spec != null) de.kevinmenden.genetikfa.ui.research.DeeperDialog(container, spec.title, onDismiss = { deeper = false })
 }
 
 private fun Modifier.capture(layer: GraphicsLayer): Modifier = drawWithContent {

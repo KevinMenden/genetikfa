@@ -29,6 +29,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import de.kevinmenden.genetikfa.ui.research.DeeperButton
+import de.kevinmenden.genetikfa.ui.research.DeeperDialog
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -88,6 +92,7 @@ fun TopicSheet(container: AppContainer, plan: PlanState, topicId: String, onDism
     val cards by remember { container.db.cards().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val existing = remember(cards) { cards.map { it.id }.toSet() }
     val snackbar = remember { SnackbarHostState() }
+    var deeper by remember(topicId) { mutableStateOf(false) }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Scaffold(topBar = {
@@ -116,6 +121,7 @@ fun TopicSheet(container: AppContainer, plan: PlanState, topicId: String, onDism
                         Text("Zu diesem Thema gibt es noch keine Notiz. Lies das passende Kapitel im Buch.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    DeeperButton(onClick = { deeper = true })
                     HorizontalDivider()
                     Text("Wie sicher sitzt das Thema?", style = MaterialTheme.typography.titleMedium)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -154,6 +160,7 @@ fun TopicSheet(container: AppContainer, plan: PlanState, topicId: String, onDism
             }
         }
     }
+    if (deeper) DeeperDialog(container, state.topic.title, onDismiss = { deeper = false })
 }
 
 /** Themennotiz: Überschriften, Aufzählungen und **fett** aus dem Markdown der Notizen */
