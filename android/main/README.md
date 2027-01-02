@@ -1,6 +1,6 @@
 # Android: main
 
-Lauf 59, Commit d680c27
+Lauf 66, Commit d8231e9
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
@@ -17,6 +17,7 @@ Lauf 59, Commit d680c27
 ![tablet-16-pruefungsmodus](tablet-16-pruefungsmodus.png)
 ![tablet-17-lernplan](tablet-17-lernplan.png)
 ![tablet-18-thema](tablet-18-thema.png)
+![tablet-19-fertige-karten](tablet-19-fertige-karten.png)
 ![tablet-2-bibliothek](tablet-2-bibliothek.png)
 ![tablet-3-karten](tablet-3-karten.png)
 ![tablet-4-notizen](tablet-4-notizen.png)
