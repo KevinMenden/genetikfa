@@ -1,12 +1,13 @@
 # Android: k/project-thread-mntwbb
 
-Lauf 68, Commit 57abbbe
+Lauf 74, Commit 3a1d8c7
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
 ![phone-3-visualisierung](phone-3-visualisierung.png)
 ![phone-4-fall](phone-4-fall.png)
 ![phone-5-lernplan](phone-5-lernplan.png)
+![phone-6-fehlermeldungen](phone-6-fehlermeldungen.png)
 ![tablet-1-heute](tablet-1-heute.png)
 ![tablet-10-handschrift](tablet-10-handschrift.png)
 ![tablet-11-visualisierung](tablet-11-visualisierung.png)
@@ -19,6 +20,8 @@ Lauf 68, Commit 57abbbe
 ![tablet-18-thema](tablet-18-thema.png)
 ![tablet-19-fertige-karten](tablet-19-fertige-karten.png)
 ![tablet-2-bibliothek](tablet-2-bibliothek.png)
+![tablet-20-fehler-melden](tablet-20-fehler-melden.png)
+![tablet-21-fehlermeldungen](tablet-21-fehlermeldungen.png)
 ![tablet-3-karten](tablet-3-karten.png)
 ![tablet-4-notizen](tablet-4-notizen.png)
 ![tablet-5-visualisierungen](tablet-5-visualisierungen.png)
