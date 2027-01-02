@@ -131,6 +131,10 @@ interface CaseDao {
 
     @Upsert suspend fun upsert(case: CaseEntity)
 
+    /** Nur eigene Fälle (z. B. KI-Fälle); die Durchgänge bleiben erhalten */
+    @Query("DELETE FROM cases WHERE id = :id")
+    suspend fun delete(id: String)
+
     @Query("SELECT * FROM case_attempts ORDER BY startedAt DESC")
     fun observeAttempts(): Flow<List<CaseAttemptEntity>>
 

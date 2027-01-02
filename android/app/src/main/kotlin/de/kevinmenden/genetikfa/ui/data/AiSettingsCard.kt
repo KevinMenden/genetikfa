@@ -49,6 +49,7 @@ fun AiSettingsCard(container: AppContainer, onMessage: (String) -> Unit) {
     var model by remember { mutableStateOf(settings.model) }
     var limit by remember { mutableStateOf(settings.monthlyLimit.toString().removeSuffix(".0")) }
     var useKnowledge by remember { mutableStateOf(settings.useKnowledge) }
+    var caseAi by remember { mutableStateOf(settings.caseAi) }
     val ledger = remember { settings.ledger }
 
     SoftCard(Modifier.fillMaxWidth()) {
@@ -97,6 +98,14 @@ fun AiSettingsCard(container: AppContainer, onMessage: (String) -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(useKnowledge, { useKnowledge = it; settings.useKnowledge = it })
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("KI im Falltraining")
+                Text("Neue Fälle zu einem Thema und kurze Rückmeldung zu freien Antworten. Gesendet werden Thema, Fall und deine Antwort.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(caseAi, { caseAi = it; settings.caseAi = it })
         }
     }
 }
