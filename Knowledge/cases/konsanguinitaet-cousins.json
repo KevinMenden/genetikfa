@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "konsanguinitaet-cousins",
+  "title": "Cousin und Cousine mit Kinderwunsch",
+  "topic": "konsanguinitaet",
+  "area": "beratung",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Ein Paar ist miteinander verwandt und fragt nach dem Risiko für ihre Kinder.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Amir (28) und Leyla (26), erfundenes Paar, sind Cousin und Cousine ersten Grades (ihre Mütter sind Schwestern). In der Familie sind keine Erbkrankheiten bekannt. Sie planen ein Kind.",
+      "question": "Was klärst du?",
+      "task": {"type": "checklist", "points": [
+        "Ausführlicher Stammbaum beider Seiten über mindestens drei Generationen",
+        "Früh verstorbene Kinder, Fehlgeburten, Behinderungen, Taubheit, Blindheit in der Familie",
+        "Herkunft (in manchen Bevölkerungen sind bestimmte rezessive Erkrankungen häufiger)",
+        "Weitere Blutsverwandtschaften in früheren Generationen",
+        "Wünsche des Paars zu einer Anlageträger-Untersuchung"
+      ]},
+      "explanation": "Das Risiko ergibt sich vor allem aus gemeinsamen rezessiven Anlagen. Auffälligkeiten in der Familie erhöhen es zusätzlich."
+    },
+    {
+      "stage": "counselling",
+      "question": "Welchen Anteil ihrer Gene haben Cousin und Cousine ersten Grades gemeinsam?",
+      "task": {"type": "risk", "label": "Gemeinsamer Anteil der Gene", "value": "1/8"},
+      "explanation": "Verwandte 3. Grades teilen im Mittel 1/8 ihrer Gene. Der Inzuchtkoeffizient ihrer Kinder beträgt 1/16."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko für ein Kind mit einer schweren angeborenen Erkrankung oder Fehlbildung?",
+      "task": {"type": "choice", "options": [
+        {"text": "Etwa 2 bis 3 Prozentpunkte über dem Basisrisiko von etwa 3 %, also rund 5 bis 6 %", "correct": true},
+        {"text": "25 %", "note": "Das wäre das Risiko, wenn beide sicher Anlageträger derselben Erkrankung wären."},
+        {"text": "Nicht erhöht", "note": "Das Risiko ist erhöht, vor allem für autosomal-rezessive Erkrankungen."}
+      ]},
+      "explanation": "Für Cousin und Cousine ersten Grades ohne auffällige Familie ist das zusätzliche Risiko moderat."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung kannst du anbieten?",
+      "task": {"type": "tests", "required": ["exome"], "acceptable": ["panel", "genome"]},
+      "explanation": "Ein erweitertes Anlageträger-Screening (Exom oder großes Panel) beider Partner kann gemeinsame rezessive Varianten finden. Es senkt das Risiko, schließt es aber nicht aus, und kann schwer deutbare Befunde liefern."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch in die Beratung?",
+      "task": {"type": "checklist", "points": [
+        "Nichtdirektiv und ohne Bewertung der Partnerwahl beraten",
+        "Das Risiko absolut und im Vergleich zum Basisrisiko nennen",
+        "Grenzen eines Screenings und mögliche Zufallsbefunde",
+        "Bei Nachweis einer gemeinsamen Anlage: Pränatal- oder Präimplantationsdiagnostik",
+        "Neugeborenenscreening erfasst einige behandelbare Erkrankungen"
+      ]},
+      "explanation": "Blutsverwandte Partnerschaften sind in vielen Regionen üblich; eine respektvolle Beratung konzentriert sich auf Information und Optionen."
+    }
+  ],
+  "keyPoints": [
+    "Cousins 1. Grades teilen 1/8 ihrer Gene, Inzuchtkoeffizient der Kinder 1/16",
+    "Zusatzrisiko etwa 2–3 Prozentpunkte über dem Basisrisiko von etwa 3 %",
+    "Auffällige Familienanamnese erhöht das Risiko",
+    "Erweitertes Anlageträger-Screening möglich, mit Grenzen"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "zystennieren",
+  "title": "Bluthochdruck und Zysten in den Nieren",
+  "topic": "zystennieren",
+  "area": "sinne-niere",
+  "orpha": [730],
+  "status": "entwurf",
+  "teaser": "Ein Mann mit frühem Bluthochdruck hat beidseits viele Nierenzysten.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Jan, 34 Jahre (erfundener Fall), hat seit zwei Jahren Bluthochdruck. Im Ultraschall sind beide Nieren vergrößert mit zahlreichen Zysten, auch in der Leber. Seine Mutter ist seit ihrem 58. Lebensjahr dialysepflichtig.",
+      "question": "Was klärst du?",
+      "task": {"type": "checklist", "points": [
+        "Nierenerkrankungen, Dialyse, Hirnblutungen in der Familie",
+        "Aneurysmen der Hirngefäße bei Verwandten",
+        "Nierenfunktion und Nierenvolumen",
+        "Leberzysten, Herzklappen",
+        "Kinderwunsch und eigene Kinder"
+      ]},
+      "explanation": "Große Zystennieren bei einem jungen Erwachsenen mit betroffener Mutter sprechen für eine autosomal-dominante polyzystische Nierenerkrankung (ADPKD)."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Diagnose vermutest du?",
+      "task": {"type": "choice", "options": [
+        {"text": "Autosomal-dominante polyzystische Nierenerkrankung", "correct": true},
+        {"text": "Autosomal-rezessive polyzystische Nierenerkrankung", "note": "Beginnt meist schon pränatal oder im Kindesalter, Eltern gesund."},
+        {"text": "Tuberöse Sklerose", "note": "Zysten möglich, aber typisch sind Angiomyolipome und Hautzeichen."},
+        {"text": "Einfache Nierenzysten", "note": "Nicht so zahlreich und beidseits in diesem Alter."}
+      ]},
+      "explanation": "ADPKD ist die häufigste erbliche Nierenerkrankung; meist liegen Varianten in PKD1 oder PKD2 vor."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Ist eine genetische Untersuchung nötig?",
+      "task": {"type": "tests", "required": ["panel"], "acceptable": ["singleGene"]},
+      "explanation": "Bei typischem Bild und positiver Familie reicht oft die Bildgebung. Genetik hilft bei unklaren Fällen, für die Prognose (PKD1 verläuft meist schwerer als PKD2), vor Lebendspende von Verwandten und bei Kinderwunsch. PKD1 ist wegen Pseudogenen schwer zu sequenzieren."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko für Jans Kinder?",
+      "task": {"type": "risk", "label": "Kind erbt die Anlage", "value": "1/2"},
+      "explanation": "Autosomal-dominant: 1/2."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was besprichst du außerdem?",
+      "task": {"type": "checklist", "points": [
+        "Blutdruck gut einstellen, viel trinken, Nierenfunktion kontrollieren",
+        "Tolvaptan bei schnellem Verlauf",
+        "MRT-Screening auf Hirnaneurysmen bei familiärer Belastung",
+        "Untersuchung von Kindern: abwägen, meist erst im Erwachsenenalter, Blutdruck aber schon früher messen",
+        "Verwandte als Lebendspender nur nach Ausschluss der Erkrankung"
+      ]},
+      "explanation": "Die Nierenfunktion lässt oft erst im mittleren Lebensalter nach; frühe Maßnahmen verlangsamen den Verlauf."
+    }
+  ],
+  "keyPoints": [
+    "ADPKD: PKD1 (schwerer) oder PKD2, autosomal-dominant",
+    "Diagnose meist per Bildgebung; Genetik bei Unklarheit, Spende, Kinderwunsch",
+    "Hirnaneurysmen bei familiärer Belastung suchen",
+    "Tolvaptan bei schnell fortschreitendem Verlauf"
+  ]
+}

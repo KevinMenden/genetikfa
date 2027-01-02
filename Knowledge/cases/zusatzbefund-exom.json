@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "zusatzbefund-exom",
+  "title": "Zufallsbefund beim Vater",
+  "topic": "zusatzbefunde",
+  "area": "recht",
+  "orpha": [145],
+  "status": "entwurf",
+  "teaser": "Eine Trio-Exomsequenzierung findet beim Vater eine Variante, nach der niemand gesucht hat.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Bei einem Kind mit Epilepsie (erfundener Fall) wurde ein Trio-Exom gemacht. Die Ursache der Epilepsie wurde nicht gefunden. Beim gesunden Vater (40) fiel eine pathogene BRCA2-Variante auf.",
+      "question": "Was musst du vor der Mitteilung prüfen?",
+      "task": {"type": "choice", "options": [
+        {"text": "Ob der Vater in der Einwilligung der Mitteilung solcher Zusatzbefunde zugestimmt hat", "correct": true},
+        {"text": "Nichts, behandelbare Befunde müssen immer mitgeteilt werden", "note": "Das Recht auf Nichtwissen gilt; entscheidend ist die Einwilligung."},
+        {"text": "Ob die Krankenkasse die Vorsorge bezahlt", "note": "Das spielt für die Mitteilung keine Rolle."}
+      ]},
+      "explanation": "Nach dem GenDG entscheidet die untersuchte Person vorab, welche Ergebnisse ihr mitgeteilt werden. Nicht gewünschte Befunde sind nicht mitzuteilen und gegebenenfalls zu vernichten."
+    },
+    {
+      "stage": "counselling",
+      "info": "Der Vater hat der Mitteilung behandelbarer Zusatzbefunde zugestimmt.",
+      "question": "Was besprichst du mit ihm?",
+      "task": {"type": "checklist", "points": [
+        "Bedeutung von BRCA2 für Männer: erhöhtes Risiko für Prostata-, Brust- und Pankreaskrebs",
+        "Früherkennung, Vorstellung in einem Zentrum für familiären Brust- und Eierstockkrebs",
+        "Bestätigung des Befunds in einer zweiten Probe",
+        "Risiko für seine Kinder 1/2; für Töchter hohes Brust- und Eierstockkrebsrisiko",
+        "Information der Verwandten durch ihn selbst (Kaskadentestung anbieten)"
+      ]},
+      "explanation": "Verwandte darf die Ärztin nicht direkt informieren; sie kann dem Vater aber empfehlen, es selbst zu tun, und ihm dafür Material mitgeben."
+    },
+    {
+      "stage": "counselling",
+      "question": "Soll das Kind jetzt auf die BRCA2-Variante getestet werden?",
+      "task": {"type": "choice", "options": [
+        {"text": "Nein, erst wenn es selbst entscheiden kann, weil sich im Kindesalter daraus keine Maßnahmen ergeben", "correct": true},
+        {"text": "Ja, je früher desto besser", "note": "Prädiktive Untersuchungen Minderjähriger nur bei medizinischem Nutzen im Kindesalter."},
+        {"text": "Ja, weil der Befund aus den Exomdaten des Kindes schon vorliegt", "note": "Auch dann wird er ohne Nutzen im Kindesalter nicht ausgewertet oder mitgeteilt."}
+      ]},
+      "explanation": "Das Recht auf Nichtwissen des Kindes wird geschützt; BRCA2-Vorsorge beginnt erst im Erwachsenenalter."
+    }
+  ],
+  "keyPoints": [
+    "Zusatzbefunde nur mitteilen, wenn die Person vorab eingewilligt hat (GenDG)",
+    "ACMG-Liste für behandelbare Zusatzbefunde (z. B. BRCA1/2, Lynch, Kardiomyopathien)",
+    "Verwandte informiert die untersuchte Person selbst",
+    "Keine prädiktive Testung Minderjähriger ohne Nutzen im Kindesalter"
+  ]
+}
