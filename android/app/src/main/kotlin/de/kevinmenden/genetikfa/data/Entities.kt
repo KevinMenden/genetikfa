@@ -128,3 +128,28 @@ data class TopicCheckEntity(
     val checkedAt: Long,
     val modifiedAt: Long,
 )
+
+/**
+ * „Fehler melden“: eine gemeldete Karte, Themennotiz oder ein Fall (siehe core/reports/ErrorReports.kt).
+ * Der gemeldete Inhalt wird als Text mitgespeichert, damit die Meldung auch nach einer Korrektur verständlich bleibt.
+ */
+@Entity(tableName = "error_reports", indices = [Index("targetId")])
+data class ErrorReportEntity(
+    @PrimaryKey val id: String,
+    /** ReportKind.value: card, note, case */
+    val kind: String,
+    /** Kartenkennung, Themen-ID oder Fall-ID */
+    val targetId: String,
+    val topicId: String?,
+    val title: String,
+    val excerpt: String,
+    /** Fundstelle im Repo (Knowledge/…), null bei eigenen Karten */
+    val source: String?,
+    /** ReportReason.value */
+    val reason: String,
+    val comment: String,
+    val createdAt: Long,
+    /** null = offen */
+    val resolvedAt: Long?,
+    val modifiedAt: Long,
+)

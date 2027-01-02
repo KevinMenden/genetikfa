@@ -42,9 +42,9 @@
     {
       "stage": "counselling",
       "info": "Bei Lea wird eine pathogene Variante in KCNH2 gefunden.",
-      "question": "Wie hoch ist das Risiko für ihre Eltern, die Variante zu tragen, wenn einer von beiden Anlageträger ist?",
-      "task": {"type": "risk", "label": "Kind einer Anlageträgerin oder eines Anlageträgers erbt die Variante", "value": "1/2"},
-      "explanation": "Autosomal-dominant: Jedes Kind eines Anlageträgers erbt die Variante mit 1/2. Beide Eltern werden gezielt getestet und erhalten ein EKG."
+      "question": "Wie hoch ist das Risiko, dass ein Kind von Lea die Variante erbt?",
+      "task": {"type": "risk", "label": "Kind von Lea erbt die Variante", "value": "1/2"},
+      "explanation": "Autosomal-dominant: Jedes Kind einer Anlageträgerin erbt die Variante mit 1/2. Leas Eltern werden gezielt getestet und erhalten ein EKG, weil einer von beiden die Variante wahrscheinlich trägt."
     },
     {
       "stage": "counselling",

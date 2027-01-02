@@ -146,7 +146,50 @@ def check(root: Path = ROOT) -> tuple[list[str], list[str]]:
             errors.append(f"{rel}: wird in topics.json nicht verwendet")
 
     check_cases(root, {t["id"]: t for t in topics.get("topics", [])}, codes, errors)
+    check_cards(root, ids, errors)
     return errors, warnings
+
+
+MAX_CARD_FRONT = 200
+MAX_CARD_BACK = 400
+
+
+def check_cards(root: Path, topic_ids: set[str], errors: list[str]) -> None:
+    """Fertige Karteikarten in cards/<thema>.json (ein Stapel je Thema)."""
+    folder = root / "cards"
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob("*.json")):
+        where = f"cards/{path.name}"
+        d = load_json(path, errors)
+        if d is None:
+            continue
+        if d.get("topic") != path.stem:
+            errors.append(f"{where}: topic passt nicht zum Dateinamen")
+        if path.stem not in topic_ids:
+            errors.append(f"{where}: unbekanntes Thema")
+        if d.get("status") not in CASE_STATUSES:
+            errors.append(f"{where}: status muss {sorted(CASE_STATUSES)} sein")
+        cards = d.get("cards") or []
+        if not cards:
+            errors.append(f"{where}: keine Karten")
+        seen: set[str] = set()
+        fronts: set[str] = set()
+        for c in cards:
+            cid = c.get("id")
+            if not isinstance(cid, str) or not re.fullmatch(r"[a-z0-9-]+", cid) or cid in seen:
+                errors.append(f"{where}: ungültige oder doppelte Karten-ID {cid!r}")
+            seen.add(cid)
+            front, back = (c.get("front") or "").strip(), (c.get("back") or "").strip()
+            if not front or not back:
+                errors.append(f"{where} [{cid}]: Frage oder Antwort fehlt")
+            if len(front) > MAX_CARD_FRONT or len(back) > MAX_CARD_BACK:
+                errors.append(f"{where} [{cid}]: zu lang (Frage ≤ {MAX_CARD_FRONT}, Antwort ≤ {MAX_CARD_BACK} Zeichen)")
+            if front in fronts:
+                errors.append(f"{where} [{cid}]: Frage doppelt")
+            fronts.add(front)
+            if c.get("status") is not None and c.get("status") not in CASE_STATUSES:
+                errors.append(f"{where} [{cid}]: status muss {sorted(CASE_STATUSES)} sein")
 
 
 CASE_STATUSES = {"entwurf", "geprueft"}

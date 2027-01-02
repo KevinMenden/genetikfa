@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "zusatzbefunde",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Zufallsbefund vs. Zusatzbefund?", "back": "Zufallsbefund: unerwartet, ohne gezielte Suche. Zusatzbefund: gezielt in ausgewählten Genen gesucht, obwohl nicht Teil der Fragestellung."},
+    {"id": "2", "front": "Was ist die ACMG-SF-Liste?", "back": "Liste von über 80 Genen für behandelbare Erkrankungen (z. B. BRCA1/2, Lynch, FH, Kardiomyopathien) für Zusatzbefunde."},
+    {"id": "3", "front": "Wann wird geregelt, ob Zusatzbefunde mitgeteilt werden?", "back": "Vor der Untersuchung in Aufklärung und Einwilligung (Recht auf Nichtwissen)."},
+    {"id": "4", "front": "Empfehlung der GfH zu Zusatzbefunden?", "back": "Mitteilung nur mit Einwilligung und nur bei klinisch relevanten, behandelbaren Befunden."},
+    {"id": "5", "front": "Werden VUS als Zusatzbefund mitgeteilt?", "back": "Nein, nur (wahrscheinlich) pathogene Varianten."},
+    {"id": "6", "front": "Welche Zusatzbefunde teilt man bei Kindern mit?", "back": "Nur solche mit Konsequenzen im Kindesalter; Erwachsenenerkrankungen bleiben ihrer späteren Entscheidung vorbehalten."},
+    {"id": "7", "front": "Beispiele für Zufallsbefunde in der genetischen Diagnostik?", "back": "Nicht-Vaterschaft im Trio, Konsanguinität im SNP-Array, Anlageträgerschaften, mütterlicher Tumor im NIPT."}
+  ]
+}

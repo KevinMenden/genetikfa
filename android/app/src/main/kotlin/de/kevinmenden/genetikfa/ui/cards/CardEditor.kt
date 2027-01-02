@@ -46,6 +46,11 @@ fun CardEditor(container: AppContainer, draft: CardDraft, onDismiss: () -> Unit)
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 draft.highlight?.let { Quote(it.quote, HighlightColors.of(it.color), maxLines = 4) }
+                draft.card?.let { container.knowledge.starterCards.entry(it.id) }?.let { e ->
+                    Text("Fertige Karte zum Thema „${container.knowledge.knowledge.topics.topics.firstOrNull { it.id == e.deck.topic }?.title ?: e.deck.topic}“" +
+                        (if (e.isDraft) ", Entwurf (noch nicht fachlich geprüft)." else "."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 OutlinedTextField(front, { front = it }, Modifier.fillMaxWidth().heightIn(min = 96.dp),
                     label = { Text("Frage (Vorderseite)") })
                 OutlinedTextField(back, { back = it }, Modifier.fillMaxWidth().heightIn(min = 120.dp),

@@ -9,6 +9,11 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import de.kevinmenden.genetikfa.ui.cards.ReviewScreen
+import de.kevinmenden.genetikfa.ui.cards.StarterCardsSheet
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.ui.reports.ReportDialog
+import de.kevinmenden.genetikfa.ui.reports.ReportTarget
+import de.kevinmenden.genetikfa.ui.reports.ReportsScreen
 import de.kevinmenden.genetikfa.core.research.WebResearch
 import de.kevinmenden.genetikfa.ui.research.DeeperDialog
 import de.kevinmenden.genetikfa.ui.ink.InkEditor
@@ -48,7 +53,12 @@ class ScreenshotTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
         container = AppContainer(context, db)
-        runBlocking { DemoData.seed(db, container.books) }
+        runBlocking {
+            DemoData.seed(db, container.books)
+            // Fertige Karten zu einem Thema, damit Kartenliste und Auswahl sie zeigen
+            val starter = container.knowledge.starterCards
+            starter.deck("hardy-weinberg")?.let { container.actions.addStarterCards(starter.entries(it).take(4)) }
+        }
     }
 
     private fun shot(name: String, tab: Tab, dark: Boolean = false, data: Boolean = false) {
@@ -130,16 +140,31 @@ class ScreenshotTest {
         RootScreen(container, initialTab = Tab.TODAY, initialTopic = "hardy-weinberg")
     }
 
+    @Test fun starterCards() = screen("tablet-19-fertige-karten") {
+        StarterCardsSheet(container, onDismiss = {}, initiallyOpen = "hardy-weinberg")
+    }
+
     @Config(qualifiers = PHONE)
     @Test fun phonePlan() = screen("phone-5-lernplan") {
         RootScreen(container, initialTab = Tab.TODAY, initiallyShowPlan = true)
     }
 
-    /** „Tiefer gehen“ mit einer Beispielantwort (ohne Netz) */
-    @Test fun deeper() = screen("tablet-19-tiefer-gehen") { DeeperDialog(container, "Chorea Huntington", onDismiss = {}, initial = demoAnswer) }
+    @Test fun reportDialog() = screen("tablet-20-fehler-melden") {
+        ReviewScreen(container, onClose = {}, startRevealed = true)
+        ReportDialog(container, ReportTarget(ReportKind.CARD, "DEMO-CARD-1", null, "Welcher Test steht bei Verdacht auf PWS/AS am Anfang?",
+            "Welcher Test steht bei Verdacht auf PWS/AS am Anfang?\n→ Methylierungsanalyse", "eigene Karte"), onDismiss = {})
+    }
+
+    @Test fun reports() = screen("tablet-21-fehlermeldungen") { ReportsScreen(container, onDismiss = {}) }
 
     @Config(qualifiers = PHONE)
-    @Test fun phoneDeeper() = screen("phone-6-tiefer-gehen") { DeeperDialog(container, "Chorea Huntington", onDismiss = {}, initial = demoAnswer) }
+    @Test fun phoneReports() = screen("phone-6-fehlermeldungen") { ReportsScreen(container, onDismiss = {}) }
+
+    /** „Tiefer gehen“ mit einer Beispielantwort (ohne Netz) */
+    @Test fun deeper() = screen("tablet-22-tiefer-gehen") { DeeperDialog(container, "Chorea Huntington", onDismiss = {}, initial = demoAnswer) }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phoneDeeper() = screen("phone-7-tiefer-gehen") { DeeperDialog(container, "Chorea Huntington", onDismiss = {}, initial = demoAnswer) }
 
     private val demoAnswer = WebResearch.Answer(
         question = "Chorea Huntington: reduzierte Penetranz",

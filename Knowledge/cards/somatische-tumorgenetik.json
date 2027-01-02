@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "somatische-tumorgenetik",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Werden somatische Tumorvarianten vererbt?", "back": "Nein; sie entstehen im Tumor."},
+    {"id": "2", "front": "Was ist eine Liquid Biopsy?", "back": "Analyse zirkulierender Tumor-DNA aus Plasma."},
+    {"id": "3", "front": "Beispiele für Companion Diagnostics?", "back": "EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, HER2, NTRK-Fusionen; BRCA/HRD für PARP-Inhibitoren; MSI/dMMR für Checkpoint-Inhibitoren."},
+    {"id": "4", "front": "Beispiel für eine Resistenzvariante im Verlauf?", "back": "EGFR T790M."},
+    {"id": "5", "front": "Wann deutet ein Tumor-only-Befund auf eine Keimbahnvariante?", "back": "Allelanteil um 50 % oder 100 %, keimbahnrelevantes Gen (BRCA1/2, MMR, TP53, PALB2), passendes Alter und Familienanamnese."},
+    {"id": "6", "front": "Was ist nach Verdacht auf eine Keimbahnvariante im Tumor zu tun?", "back": "Keimbahnbestätigung aus Blut nach genetischer Beratung."},
+    {"id": "7", "front": "Was ist CHIP und warum relevant?", "back": "Klonale Hämatopoese; täuscht im Blut und Plasma somatische Varianten vor (z. B. TP53, DNMT3A, TET2)."},
+    {"id": "8", "front": "Gilt das GenDG für somatische Tumoranalysen?", "back": "Nicht für die somatische Analyse; sobald Keimbahnbefunde erhoben werden, gelten Aufklärung, Einwilligung und Beratung."}
+  ]
+}

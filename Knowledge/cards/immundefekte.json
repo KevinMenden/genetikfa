@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "immundefekte",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Warnzeichen für einen angeborenen Immundefekt?", "back": "Wiederholte schwere Infektionen, ungewöhnliche Erreger, Gedeihstörung, Autoimmunität, positive Familienanamnese."},
+    {"id": "2", "front": "Häufigste Form des SCID?", "back": "IL2RG, X-chromosomal rezessiv (weitere: ADA, RAG1/2, JAK3, IL7R)."},
+    {"id": "3", "front": "Wie wird SCID im Neugeborenenscreening erfasst, und seit wann?", "back": "Über TREC, seit 2019."},
+    {"id": "4", "front": "Was ist bei SCID verboten, und was ist die Therapie?", "back": "Lebendimpfungen; Stammzelltransplantation (bei ADA auch Enzymersatz oder Gentherapie)."},
+    {"id": "5", "front": "X-chromosomale Agammaglobulinämie: Gen, Befund, Therapie?", "back": "BTK; fehlende B-Zellen, Infekte nach Abklingen des Nestschutzes; Immunglobulinersatz."},
+    {"id": "6", "front": "Septische Granulomatose: Gen, Klinik, Test?", "back": "CYBB (XLR) und AR-Formen; Abszesse durch Bakterien und Pilze; DHR-Test."},
+    {"id": "7", "front": "Wiskott-Aldrich-Syndrom: Trias?", "back": "Ekzem, Thrombozytopenie mit kleinen Thrombozyten, Infekte (dazu Lymphome); WAS, XLR."},
+    {"id": "8", "front": "Hyper-IgE-Syndrom (STAT3): Merkmale?", "back": "Ekzem, Staphylokokken-Abszesse, Pneumatozelen, Milchzahnpersistenz."}
+  ]
+}

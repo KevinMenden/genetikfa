@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "lynch",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gene des Lynch-Syndroms?", "back": "MLH1, MSH2, MSH6, PMS2 sowie 3′-Deletionen in EPCAM (schalten MSH2 ab)."},
+    {"id": "2", "front": "Tumorspektrum beim Lynch-Syndrom?", "back": "Kolorektal- und Endometriumkarzinom, außerdem Ovar, Magen, Dünndarm, Urothel, Gallenwege."},
+    {"id": "3", "front": "Welche Lynch-Gene tragen das höchste Risiko?", "back": "MLH1 und MSH2 (MSH6 und PMS2 niedriger)."},
+    {"id": "4", "front": "Amsterdam-II vs. revidierte Bethesda-Kriterien?", "back": "Amsterdam-II: klinische Kriterien. Bethesda: wann der Tumor untersucht wird. Heute oft universelles Tumorscreening."},
+    {"id": "5", "front": "Tumoruntersuchungen bei Lynch-Verdacht?", "back": "Immunhistochemie der MMR-Proteine und/oder Mikrosatelliteninstabilität (MSI)."},
+    {"id": "6", "front": "Ausfall von MLH1/PMS2 im Tumor: nächster Schritt?", "back": "BRAF V600E und MLH1-Promotormethylierung prüfen; positiv spricht für sporadischen Tumor."},
+    {"id": "7", "front": "Ausfall von MSH2/MSH6 im Tumor spricht wofür?", "back": "Eher für eine Keimbahnursache."},
+    {"id": "8", "front": "Darmkrebsvorsorge beim Lynch-Syndrom?", "back": "Koloskopie jährlich bis zweijährlich ab etwa 25 Jahren (genabhängig); ASS senkt das Risiko."},
+    {"id": "9", "front": "Worauf sprechen MSI-hohe Tumoren gut an?", "back": "Auf Checkpoint-Inhibitoren."}
+  ]
+}

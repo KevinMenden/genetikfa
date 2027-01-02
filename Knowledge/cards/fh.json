@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "fh",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigkeit und Erbgang der heterozygoten FH?", "back": "Etwa 1 auf 250–300, autosomal dominant."},
+    {"id": "2", "front": "Gene der familiären Hypercholesterinämie?", "back": "LDLR (weit überwiegend), APOB, PCSK9 (Funktionsgewinn); selten AR: LDLRAP1."},
+    {"id": "3", "front": "Klinische Hinweise auf FH?", "back": "LDL bei Erwachsenen oft > 190 mg/dl (4,9 mmol/l), Sehnenxanthome, Arcus lipoides vor 45, frühe KHK in der Familie."},
+    {"id": "4", "front": "Welche Scores nutzt man zur klinischen FH-Diagnose?", "back": "Dutch Lipid Clinic Network, Simon Broome."},
+    {"id": "5", "front": "Was ist das Kaskadenscreening bei FH?", "back": "Testung der Angehörigen (50 % Risiko für Verwandte 1. Grades), Kinder früh untersuchen."},
+    {"id": "6", "front": "Ab wann Statine bei Kindern mit FH?", "back": "Meist ab 8–10 Jahren."},
+    {"id": "7", "front": "Therapie der homozygoten FH zusätzlich zu Medikamenten?", "back": "Lipidapherese."},
+    {"id": "8", "front": "Warum Lp(a) separat bestimmen?", "back": "Unabhängiger, überwiegend genetisch bestimmter Risikofaktor."}
+  ]
+}

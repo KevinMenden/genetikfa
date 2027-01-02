@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "nomenklatur-hgvs",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Bedeutung der HGVS-Präfixe g., c., n., m., r., p.?", "back": "Genomisch, kodierende DNA, nicht-kodierende RNA-Gene, mitochondrial, RNA, Protein."},
+    {"id": "2", "front": "Was ist c.1?", "back": "Das A des Startcodons ATG."},
+    {"id": "3", "front": "Wie werden 5′-UTR und 3′-UTR nummeriert?", "back": "5′-UTR: c.-1, c.-2 … ; 3′-UTR nach dem Stoppcodon: c.*1, c.*2 …"},
+    {"id": "4", "front": "Was bedeuten c.123+1 und c.124-2?", "back": "Erste Intronbase nach dem Exonende bzw. zwei Basen vor Exonbeginn; beides kanonische Spleißstellen."},
+    {"id": "5", "front": "Schreibweise für Deletion, Duplikation, Insertion und Deletion-Insertion?", "back": "c.76_78del, c.77dup, c.76_77insG, c.76_83delinsTG."},
+    {"id": "6", "front": "Was bedeuten die Klammern in p.(Arg97Gly)?", "back": "Die Proteinänderung ist vorhergesagt, nicht am Protein gezeigt."},
+    {"id": "7", "front": "Was besagt die 3′-Regel?", "back": "Bei Deletionen und Duplikationen in Wiederholungen gilt die am weitesten 3′ gelegene Position."},
+    {"id": "8", "front": "Wie wird eine synonyme Variante notiert, und ist sie immer harmlos?", "back": "p.(=); sie kann dennoch das Spleißen stören."},
+    {"id": "9", "front": "Warum die Referenzsequenz immer mit Version angeben?", "back": "Damit die Nummerierung eindeutig ist, z. B. NM_000492.4(CFTR):c.1521_1523del."}
+  ]
+}

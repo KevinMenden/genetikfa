@@ -49,6 +49,9 @@ import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.data.BackupService
 import de.kevinmenden.genetikfa.ui.CardTitle
 import de.kevinmenden.genetikfa.ui.SoftCard
+import de.kevinmenden.genetikfa.ui.reports.ReportsScreen
+import androidx.compose.material.icons.outlined.Flag
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,13 +65,15 @@ import java.util.Locale
 /** Daten und Einstellungen: Prüfungstermin, Export/Import, Sicherungen, Version. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DataScreen(container: AppContainer, onDismiss: () -> Unit) {
+fun DataScreen(container: AppContainer, onDismiss: () -> Unit, initiallyShowReports: Boolean = false) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var examDate by remember { mutableStateOf(container.settings.examDate) }
     var pickDate by remember { mutableStateOf(false) }
     var lastBackup by remember { mutableStateOf(container.backup.lastBackupDate) }
+    var showReports by remember { mutableStateOf(initiallyShowReports) }
+    val reports by remember { container.db.reports().observeAll() }.collectAsStateWithLifecycle(emptyList())
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) scope.launch {
@@ -137,6 +142,15 @@ fun DataScreen(container: AppContainer, onDismiss: () -> Unit) {
                             }
                         }) { Text("Jetzt sichern") }
                     }
+                    SoftCard(Modifier.fillMaxWidth()) {
+                        CardTitle("Fehlermeldungen", Icons.Outlined.Flag)
+                        val open = reports.count { it.resolvedAt == null }
+                        Text(if (reports.isEmpty()) "Noch keine. Stimmt auf einer Karte, in einer Themennotiz oder in einem Fall etwas nicht, " +
+                                "tippe dort oben auf das Fähnchen."
+                            else "$open offen, ${reports.size - open} erledigt. Die Liste lässt sich als Text teilen, zum Beispiel per Mail.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (reports.isNotEmpty()) FilledTonalButton(onClick = { showReports = true }) { Text("Liste öffnen") }
+                    }
                     AiSettingsCard(container) { scope.launch { snackbar.showSnackbar(it) } }
                     SoftCard(Modifier.fillMaxWidth()) {
                         CardTitle("Über", Icons.Outlined.Info)
@@ -149,6 +163,8 @@ fun DataScreen(container: AppContainer, onDismiss: () -> Unit) {
             }
         }
     }
+
+    if (showReports) ReportsScreen(container) { showReports = false }
 
     if (pickDate) {
         val state = rememberDatePickerState(initialSelectedDateMillis = examDate.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli())

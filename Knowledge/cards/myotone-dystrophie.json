@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "myotone-dystrophie",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Repeat und Lage bei DM1?", "back": "DMPK (19q13), CTG-Expansion im 3′-UTR, autosomal dominant."},
+    {"id": "2", "front": "Symptome der klassischen DM1?", "back": "Distale Schwäche, Myotonie, Herzrhythmusstörungen, Katarakt, Diabetes, Hypogonadismus."},
+    {"id": "3", "front": "Kongenitale DM1: Repeatlänge und Herkunft?", "back": "Meist über 1.000 CTG, fast immer mütterliche Weitergabe; Hypotonie, Atemprobleme, Intelligenzminderung."},
+    {"id": "4", "front": "Welche regelmäßige Kontrolle bei DM1?", "back": "EKG wegen kardialer Überleitungsstörungen."},
+    {"id": "5", "front": "Gen und Repeat bei DM2 (PROMM)?", "back": "CNBP, CCTG-Expansion in Intron 1."},
+    {"id": "6", "front": "DM2 im Vergleich zu DM1?", "back": "Proximale Schwäche, Muskelschmerzen; keine kongenitale Form, kaum Antizipation."},
+    {"id": "7", "front": "Welche Vorsicht gilt bei myotoner Dystrophie in der Narkose?", "back": "Atemdepression und Arrhythmien."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "mikrodeletionen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Wie entstehen wiederkehrende Mikrodeletionen?", "back": "Durch nicht-allelische homologe Rekombination (NAHR) zwischen Low-Copy-Repeats."},
+    {"id": "2", "front": "Womit weist man Mikrodeletionen nach?", "back": "Chromosomen-Microarray, MLPA oder FISH; im Standard-Karyotyp nicht sichtbar."},
+    {"id": "3", "front": "Warum bei einer Mikrodeletion die Eltern testen?", "back": "Meist de novo, aber Betroffene geben sie mit 50 % weiter (AD)."},
+    {"id": "4", "front": "Häufigkeit und typische Größe der 22q11.2-Deletion?", "back": "Etwa 1 auf 3.000–4.000; typisch etwa 3 Mb (LCR22A–D), etwa 90 % de novo."},
+    {"id": "5", "front": "Leitbefunde des 22q11.2-Deletionssyndroms?", "back": "Konotrunkale Herzfehler, Gaumenanomalien, Hypokalzämie, T-Zell-Defekt, Lern- und psychiatrische Störungen (Schizophrenie)."},
+    {"id": "6", "front": "Welches Gen erklärt die supravalvuläre Aortenstenose beim Williams-Beuren-Syndrom?", "back": "ELN (Deletion 7q11.23)."},
+    {"id": "7", "front": "Weitere Merkmale des Williams-Beuren-Syndroms?", "back": "Hyperkalzämie im Kleinkindalter, freundlich-kontaktfreudiges Wesen, visuell-räumliche Schwäche."},
+    {"id": "8", "front": "Leitbefunde der 1p36-Deletion?", "back": "Entwicklungsstörung, Krampfanfälle, Kardiomyopathie, typische Gesichtszüge."}
+  ]
+}

@@ -16,4 +16,4 @@ sources: []
 - Nachweis: Methylierungsanalyse am **Androgenrezeptor-Gen** (HUMARA-Test, CAG-Repeat).
 
 ## Prüfungsfallen
-- Bei XLD-Erkrankungen mit männlicher Letalität (Incontinentia pigmenti, Rett) zeigen Frauen oft ein stark verschobenes Muster im Blut.
+- Bei XLD-Erkrankungen mit männlicher Letalität (z. B. Incontinentia pigmenti) zeigen Frauen oft ein stark verschobenes Muster im Blut, weil Zellen mit aktivem mutiertem X untergehen. Beim Rett-Syndrom ist das Muster dagegen meist zufällig.

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "mitochondrial",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Wie wird mitochondriale DNA vererbt?", "back": "Nur über die Mutter. Ein betroffener Vater gibt mtDNA-Varianten nicht weiter."},
+    {"id": "2", "front": "Was bedeuten Heteroplasmie und Schwellenwert?", "back": "Gemisch aus mutierter und normaler mtDNA; Symptome treten ab einem gewebeabhängigen Anteil mutierter mtDNA auf."},
+    {"id": "3", "front": "Warum schwankt der Heteroplasmiegrad zwischen Geschwistern stark?", "back": "Wegen des Flaschenhalses in der Oogenese."},
+    {"id": "4", "front": "Typische mtDNA-Variante bei MELAS?", "back": "m.3243A>G in MT-TL1 (auch maternaler Diabetes mit Schwerhörigkeit)."},
+    {"id": "5", "front": "Typische mtDNA-Variante bei MERRF?", "back": "m.8344A>G in MT-TK."},
+    {"id": "6", "front": "Besonderheiten von LHON?", "back": "Häufig m.11778G>A (MT-ND4), oft homoplasmisch, unvollständige Penetranz, Männer häufiger betroffen."},
+    {"id": "7", "front": "Wiederholungsrisiko bei großen mtDNA-Einzeldeletionen (Kearns-Sayre, CPEO, Pearson)?", "back": "Niedrig, da meist sporadisch."},
+    {"id": "8", "front": "Welches Material ist bei m.3243A>G aussagekräftiger als Blut und warum?", "back": "Urinepithel oder Muskel; der Heteroplasmiegrad im Blut sinkt mit dem Alter."},
+    {"id": "9", "front": "Folgen alle mitochondrialen Erkrankungen der maternalen Vererbung?", "back": "Nein. Viele sind nukleär bedingt (z. B. POLG) und folgen Mendel-Erbgängen."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "hboc",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Hauptgene und weitere Gene bei erblichem Brust- und Eierstockkrebs?", "back": "BRCA1, BRCA2; weitere PALB2, CHEK2, ATM, RAD51C, RAD51D, TP53, CDH1, PTEN."},
+    {"id": "2", "front": "Lebenszeitrisiko für Brustkrebs bei BRCA1 bzw. BRCA2?", "back": "Beide etwa 70 % bis 80 Jahre (Kuchenbaecker 2017: BRCA1 72 %, BRCA2 69 %); Angaben je nach Studie 55–80 %."},
+    {"id": "3", "front": "Lebenszeitrisiko für Eierstockkrebs bei BRCA1 bzw. BRCA2?", "back": "BRCA1 etwa 40–45 %, BRCA2 etwa 15–20 %."},
+    {"id": "4", "front": "Welche zusätzlichen Tumoren sind bei BRCA2 gehäuft?", "back": "Männlicher Brustkrebs, Prostata- und Pankreaskarzinom."},
+    {"id": "5", "front": "Nach welchen Kriterien wird in Deutschland auf BRCA getestet?", "back": "Nach dem Deutschen Konsortium Familiärer Brust- und Eierstockkrebs (u. a. Mutationswahrscheinlichkeit ≥ 10 %)."},
+    {"id": "6", "front": "Ab wann risikoreduzierende Salpingo-Oophorektomie bei BRCA1 bzw. BRCA2?", "back": "BRCA1 etwa ab 35–40, BRCA2 etwa ab 40–45 Jahren."},
+    {"id": "7", "front": "Warum wirken PARP-Inhibitoren bei BRCA-Tumoren?", "back": "Synthetische Letalität."},
+    {"id": "8", "front": "Warum auch Männer in BRCA-Familien testen?", "back": "Sie können die Variante an Töchter weitergeben und haben eigene Risiken."}
+  ]
+}

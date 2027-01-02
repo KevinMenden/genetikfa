@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "praediktiv",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was ist eine prädiktive genetische Untersuchung?", "back": "Untersuchung gesunder Personen auf eine später auftretende Erkrankung oder auf Anlageträgerschaft."},
+    {"id": "2", "front": "Wer darf prädiktive Untersuchungen nach GenDG veranlassen?", "back": "Fachärzte für Humangenetik oder Ärzte mit Qualifikation zur fachgebundenen genetischen Beratung."},
+    {"id": "3", "front": "Übliche Bedenkzeit zwischen Beratung und prädiktiver Untersuchung?", "back": "Das GenDG verlangt eine angemessene Bedenkzeit ohne feste Frist; üblich (z. B. bei Chorea Huntington) sind mindestens vier Wochen."},
+    {"id": "4", "front": "Bewährtes Vorgehen bei prädiktiver Huntington-Testung?", "back": "Mehrere Termine, Begleitperson, psychologische/psychiatrische Mitbetreuung anbieten, persönliche Befundmitteilung."},
+    {"id": "5", "front": "Wann ist eine prädiktive Untersuchung bei Minderjährigen erlaubt?", "back": "Nur wenn Vorsorge oder Behandlung schon im Kindesalter möglich ist (GenDG § 14). Keine Huntington-Testung bei Kindern."},
+    {"id": "6", "front": "Was ist pränatal verboten (GenDG § 15 Abs. 2)?", "back": "Untersuchung auf Erkrankungen, die erst nach dem 18. Lebensjahr ausbrechen."},
+    {"id": "7", "front": "Welches Problem entsteht, wenn ein Enkel auf Huntington testet und der Elternteil dazwischen nichts wissen will?", "back": "Ein positiver Befund enthüllt unwillentlich das Risiko des Elternteils; im Gespräch ansprechen."},
+    {"id": "8", "front": "Was sollte vor einer prädiktiven Testung möglichst geklärt sein?", "back": "Die ursächliche Variante bei einem betroffenen Familienmitglied."}
+  ]
+}

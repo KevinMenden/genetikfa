@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "mukoviszidose",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Erbgang und Häufigkeit der Mukoviszidose?", "back": "CFTR (7q31.2), autosomal rezessiv; etwa 1 auf 3.000–3.500 Neugeborene, Heterozygotenfrequenz etwa 1/25."},
+    {"id": "2", "front": "Häufigste CFTR-Variante und ihr Anteil?", "back": "p.(Phe508del) (c.1521_1523del), etwa 70 % der Allele in Nordwesteuropa."},
+    {"id": "3", "front": "Klinik der Mukoviszidose?", "back": "Chronische Lungenerkrankung, exokrine Pankreasinsuffizienz, Mekoniumileus, männliche Infertilität (CBAVD)."},
+    {"id": "4", "front": "Grenzwert des Schweißtests für Mukoviszidose?", "back": "Chlorid ≥ 60 mmol/l."},
+    {"id": "5", "front": "Was sind CFTR-Modulatoren? Beispiel?", "back": "Medikamente, die das CFTR-Protein verbessern, z. B. Elexacaftor/Tezacaftor/Ivacaftor (zuerst bei mindestens einer F508del-Variante, in der EU seit 2025 bei mindestens einer Nicht-Klasse-I-Variante)."},
+    {"id": "6", "front": "Welche milderen CFTR-Varianten führen zu CBAVD?", "back": "Z. B. das 5T-Allel im Intron 9, früher IVS8-5T (poly-T, in cis mit TG-Repeats)."},
+    {"id": "7", "front": "Partner eines CF-Anlageträgers hat ein negatives Panel: Restrisiko?", "back": "Gesenkt, aber nicht null; Detektionsrate angeben."}
+  ]
+}

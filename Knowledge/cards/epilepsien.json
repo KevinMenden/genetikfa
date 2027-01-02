@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "epilepsien",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was sind Entwicklungs- und epileptische Enzephalopathien (DEE)?", "back": "Früh beginnende, schwer behandelbare Anfälle mit Entwicklungsstörung; meist de novo Varianten."},
+    {"id": "2", "front": "Diagnostische Ausbeute von Panel oder Exom bei DEE?", "back": "Etwa 30–50 %."},
+    {"id": "3", "front": "Dravet-Syndrom: Gen und typische Anfälle?", "back": "SCN1A (Funktionsverlust, meist de novo); fieberassoziierte, lange Anfälle im ersten Lebensjahr."},
+    {"id": "4", "front": "Welche Medikamente beim Dravet-Syndrom meiden, welche nutzen?", "back": "Natriumkanalblocker (Carbamazepin, Lamotrigin) meiden; Stiripentol, Fenfluramin, Cannabidiol, Valproat."},
+    {"id": "5", "front": "SCN2A/SCN8A mit Funktionsgewinn: Therapie?", "back": "Natriumkanalblocker sind oft wirksam."},
+    {"id": "6", "front": "Zwei Bilder bei KCNQ2-Varianten?", "back": "Selbstlimitierende familiäre Neugeborenenanfälle (AD) oder schwere neonatale Enzephalopathie (de novo)."},
+    {"id": "7", "front": "Besonderheit der PCDH19-Epilepsie?", "back": "X-chromosomal, aber betroffen sind heterozygote Frauen und mosaike Männer."},
+    {"id": "8", "front": "GLUT1-Defizienz: Gen, Befund, Therapie?", "back": "SLC2A1; erniedrigte Liquorglukose; ketogene Diät."},
+    {"id": "9", "front": "Pyridoxin-abhängige Epilepsie: Gen und Therapie?", "back": "ALDH7A1; Vitamin B6."}
+  ]
+}

@@ -26,6 +26,8 @@ data class StudyExport(
     val caseAttempts: List<CaseAttemptRecord>? = null,
     /** Seit Android-App mit Lernplan: Selbsteinschätzungen zu Themen */
     val topicChecks: List<TopicCheckRecord>? = null,
+    /** Seit Android-App mit „Fehler melden“: gemeldete Karten, Themennotizen und Fälle */
+    val errorReports: List<ErrorReportRecord>? = null,
 ) {
     @Serializable
     data class BookRef(
@@ -120,6 +122,29 @@ data class StudyExport(
         val topicID: String,
         val rating: Rating,
         @Serializable(with = InstantIso8601::class) val checkedAt: Instant,
+        @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
+    )
+
+    /** Eine Fehlermeldung (siehe `reports/ErrorReports.kt`) */
+    @Serializable
+    data class ErrorReportRecord(
+        val id: String,
+        /** card, note, case */
+        val kind: String,
+        /** Kartenkennung, Themen-ID oder Fall-ID */
+        val targetID: String,
+        val topicID: String? = null,
+        /** Kurzer Titel: Kartenfrage, Thema oder Fallname */
+        val title: String,
+        /** Der gemeldete Inhalt zum Zeitpunkt der Meldung (Karte, Fallschritt) */
+        val excerpt: String = "",
+        /** Fundstelle im Repo, z. B. „Knowledge/cards/acmg.json, Karte 3“ */
+        val source: String? = null,
+        /** wrong, outdated, unclear, typo, other */
+        val reason: String,
+        val comment: String = "",
+        @Serializable(with = InstantIso8601::class) val createdAt: Instant,
+        @Serializable(with = InstantIso8601::class) val resolvedAt: Instant? = null,
         @Serializable(with = InstantIso8601::class) val modifiedAt: Instant,
     )
 

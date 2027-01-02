@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "angeborene-herzfehler",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigkeit angeborener Herzfehler?", "back": "Etwa 1 % aller Neugeborenen."},
+    {"id": "2", "front": "Wiederholungsrisiko bei isoliertem Herzfehler?", "back": "Meist 2–5 %, höher bei betroffener Mutter und mehreren Betroffenen."},
+    {"id": "3", "front": "Typische Herzfehler bei Trisomie 21 und beim Turner-Syndrom?", "back": "Trisomie 21: AVSD, VSD. Turner: bikuspide Aortenklappe, Aortenisthmusstenose."},
+    {"id": "4", "front": "Konotrunkale Herzfehler bei 22q11.2-Deletion?", "back": "Fallot, unterbrochener Aortenbogen Typ B, Truncus arteriosus."},
+    {"id": "5", "front": "Holt-Oram-Syndrom?", "back": "TBX5 (AD): ASD/VSD plus Fehlbildungen der oberen Extremität (Daumen)."},
+    {"id": "6", "front": "Alagille-Syndrom: Gene und Merkmale?", "back": "JAG1, NOTCH2 (AD): periphere Pulmonalstenose, Cholestase, Schmetterlingswirbel, Embryotoxon posterius."},
+    {"id": "7", "front": "CHARGE-Syndrom: Gen und Merkmale?", "back": "CHD7: Kolobom, Herzfehler, Choanalatresie, Ohrfehlbildungen."},
+    {"id": "8", "front": "ASD mit AV-Block: welches Gen?", "back": "NKX2-5."},
+    {"id": "9", "front": "Teratogene Ursachen angeborener Herzfehler?", "back": "Mütterlicher Diabetes, Röteln, Alkohol, Isotretinoin, Valproat, unbehandelte maternale PKU."}
+  ]
+}

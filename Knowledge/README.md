@@ -11,6 +11,7 @@ Plattformneutrale Wissensbasis (JSON und Markdown, UTF-8, ohne Kommentare). Die 
 | `orphanet/diseases.json` | 8.494 Erkrankungen aus Orphanet: deutsche Namen und Definitionen, Erbgang, Beginn, Prävalenz, Gene, OMIM-Nummern |
 | `trusted-sites.json` | Seiten, die die Websuche „Tiefer gehen“ verwenden darf (Android: `core/.../research/WebResearch.kt`). Die App verwirft jede Quelle, die nicht auf einer dieser Domains oder ihren Subdomains liegt |
 | `cases/<id>.json` | Erfundene Patientenfälle für das Falltraining (Android), Liste in `cases/index.json`; Aufbau in `android/core/.../cases/CaseSpec.kt`, berechnete Antworten prüft `CaseTest.kt` |
+| `cards/<thema>.json` | Fertige Karteikarten je Thema (Android), aus den Themennotizen geschrieben; Aufbau in `android/core/.../cards/StarterCards.kt` |
 | `context-cases.json` | Gemeinsame Testfälle für die Themenauswahl (Python und Android) |
 | `scripts/` | `build_orphanet.py` (Orphanet neu erzeugen), `build_context.py` (Referenz für den Prompt), `check_knowledge.py` (Prüfung), Tests |
 
@@ -51,6 +52,14 @@ Diese Angaben muss die App in den Einstellungen anzeigen (maschinenlesbar in `or
 - **Orphanet:** Orphadata: Free access data from Orphanet. © INSERM 1999. Verfügbar unter https://www.orphadata.com. Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Für GenetikFA gekürzt und in ein eigenes Format umgewandelt; die Datenversion steht in `diseases.json` unter `source.release`. Orphanet-Daten ersetzen keine ärztliche Beurteilung.
 - **Themennotizen und Themenliste:** eigene Texte für GenetikFA. Die Gliederung folgt den Weiterbildungsinhalten der (Muster-)Weiterbildungsordnung der Bundesärztekammer; Wortlaut nicht übernommen.
 - Bewusst **nicht** eingebaut, nur verlinkt oder später über die Websuche gelesen: GeneReviews (nur nichtkommerzielle Nutzung, keine Änderungen), OMIM (Lizenz nötig), AWMF-Leitlinien (urheberrechtlich geschützt).
+
+## Fertige Karteikarten
+
+- Eine Datei je Thema (Dateiname = Themen-ID): `{"version": 1, "topic": "…", "status": "entwurf", "cards": [{"id": "1", "front": "…", "back": "…"}]}`. Eine einzelne Karte kann ein eigenes `status` haben.
+- Nur Inhalte aus den eigenen Notizen, kein Buchtext. Frage höchstens 200, Antwort höchstens 400 Zeichen.
+- **Karten-IDs nie umnummerieren oder neu vergeben.** Die App leitet daraus die Kennung der hinzugefügten Karte ab und erkennt so, welche Karten schon hinzugefügt sind und zu welchem Thema sie gehören. Eine Karte verbessern: Text ändern, ID behalten (bereits hinzugefügte Karten behalten ihren alten Text). Neue Karten bekommen die nächste freie Nummer.
+- In der App: „Karten › Fertige Karten“ oder im Lernplan beim Thema. Neue Karten kommen höchstens „neue Karten pro Tag“ viele dran.
+- Prüfen: `python3 Knowledge/scripts/check_knowledge.py` und `cd android/core && ../gradlew test` (`StarterCardsTest`).
 
 ## Fälle
 

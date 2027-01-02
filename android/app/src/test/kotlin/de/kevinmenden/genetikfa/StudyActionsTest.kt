@@ -10,6 +10,11 @@ import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.TextAnchor
 import de.kevinmenden.genetikfa.core.visuals.VisualExamples
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.core.reports.ReportReason
+import de.kevinmenden.genetikfa.core.cards.StarterCard
+import de.kevinmenden.genetikfa.core.cards.StarterCatalogue
+import de.kevinmenden.genetikfa.core.cards.StarterDeck
 import de.kevinmenden.genetikfa.data.AppDatabase
 import de.kevinmenden.genetikfa.data.BookStore
 import de.kevinmenden.genetikfa.data.CardEntity
@@ -88,6 +93,31 @@ class StudyActionsTest {
         assertEquals(card.id, db.reviews().observeFirstReviews().first().single().cardId)
     }
 
+    @Test fun starterCardsAddOnceAndKeepEdits() = runTest {
+        val now = Instant.parse("2027-01-10T10:00:00Z")
+        val deck = StarterDeck(topic = "hardy-weinberg", cards = listOf(StarterCard("1", "F1", "A1"), StarterCard("2", "F2", "A2"),
+            StarterCard("3", "F3", "A3")))
+        val catalogue = StarterCatalogue(listOf(deck))
+        assertEquals(3, actions.addStarterCards(catalogue.entries(deck), now))
+        val cards = db.cards().all().sortedBy { it.createdAt }
+        assertEquals(listOf("F1", "F2", "F3"), cards.map { it.front })
+        assertEquals(catalogue.entries(deck).map { it.cardId }, cards.map { it.id })
+        assertTrue(cards.all { it.phase == CardPhase.NEW.value && it.highlightId == null })
+
+        // Bearbeiten und Lernen bleiben erhalten, erneutes Hinzufügen ändert nichts
+        val edited = actions.saveCard(cards[0], "Eigene Frage", "A1", null, null, now)
+        actions.review(cards[1], Rating.GOOD, now)
+        assertEquals(0, actions.addStarterCards(catalogue.entries(deck), now))
+        assertEquals("Eigene Frage", db.cards().get(edited.id)!!.front)
+        assertEquals(1, db.cards().get(cards[1].id)!!.reps)
+
+        // Rückgängig entfernt nur ungelernte Karten
+        assertEquals(2, actions.removeUnlearnedCards(cards.map { it.id }))
+        assertEquals(listOf(cards[1].id), db.cards().all().map { it.id })
+        // Gelöschte kommen beim erneuten Hinzufügen zurück
+        assertEquals(2, catalogue.missing(deck, db.cards().all().map { it.id }.toSet()).size)
+    }
+
     @Test fun queueLimitsNewCardsPerDay() {
         val day = Instant.parse("2027-01-10T00:00:00Z").toEpochMilli()
         val now = day + 10 * 3_600_000L
@@ -154,5 +184,30 @@ class StudyActionsTest {
         val again = actions.saveVisual(example.spec)
         val export = StudyRepository(db, "test").export()
         assertEquals(again.specJson, export.visuals!!.single { it.id == again.id }.spec)
+    }
+
+    @Test fun errorReportsCanBeResolvedReopenedAndExported() = runTest {
+        val t0 = Instant.parse("2020-01-10T10:00:00Z")
+        val r = actions.report(ReportKind.CARD, "C1", "pku", " Häufigkeit? ", "Häufigkeit?\n→ 1 : 100", "Knowledge/cards/pku.json, Karte 4",
+            ReportReason.WRONG, " Eher 1 : 8000 ", t0)
+        assertEquals("Häufigkeit?", r.title)
+        assertEquals("Eher 1 : 8000", r.comment)
+        assertNull(r.resolvedAt)
+        actions.setReportResolved(r.id, true)
+        val done = db.reports().get(r.id)!!
+        assertNotNull(done.resolvedAt)
+        assertTrue(done.modifiedAt > t0.toEpochMilli())
+        // Erneut „erledigt“ ändert nichts
+        actions.setReportResolved(r.id, true)
+        assertEquals(done, db.reports().get(r.id))
+        actions.setReportResolved(r.id, false)
+        assertNull(db.reports().get(r.id)!!.resolvedAt)
+
+        val export = StudyRepository(db, "test").export()
+        assertEquals("wrong", export.errorReports!!.single().reason)
+        assertEquals("Knowledge/cards/pku.json, Karte 4", export.errorReports!!.single().source)
+
+        actions.deleteReport(r.id)
+        assertTrue(db.reports().all().isEmpty())
     }
 }

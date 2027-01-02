@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "penetranz-expressivitaet",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was ist Penetranz?", "back": "Anteil der Träger einer Variante, die überhaupt Symptome zeigen. Oft altersabhängig (z. B. Chorea Huntington, BRCA1/2)."},
+    {"id": "2", "front": "Was ist Expressivität?", "back": "Wie stark und in welcher Form sich die Erkrankung bei Betroffenen zeigt, z. B. NF1 innerhalb einer Familie."},
+    {"id": "3", "front": "Was ist Antizipation und wobei tritt sie typisch auf?", "back": "Früherer Beginn oder schwerere Ausprägung in Folgegenerationen; typisch bei instabilen Repeat-Expansionen (Huntington, DM1, Fragiles-X)."},
+    {"id": "4", "front": "Über welchen Elternteil verlängert sich das Repeat bei Chorea Huntington eher?", "back": "Über den Vater."},
+    {"id": "5", "front": "Über welchen Elternteil entstehen kongenitale DM1 und Fragiles-X-Vollmutationen?", "back": "Über die Mutter."},
+    {"id": "6", "front": "Was ist Pleiotropie? Beispiel?", "back": "Ein Gen beeinflusst mehrere scheinbar unabhängige Merkmale, z. B. Marfan: Aorta, Linse, Skelett."},
+    {"id": "7", "front": "Locus- vs. allelische Heterogenität?", "back": "Locus: gleiches Krankheitsbild durch verschiedene Gene (Retinitis pigmentosa). Allelisch: verschiedene Varianten im selben Gen, teils verschiedene Krankheiten (DMD/BMD)."}
+  ]
+}

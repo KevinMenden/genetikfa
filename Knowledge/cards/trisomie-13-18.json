@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "trisomie-13-18",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Leitbefunde der Trisomie 18 (Edwards-Syndrom)?", "back": "Wachstumsrestriktion, Fäustchen mit überlappenden Fingern, Tintenlöscherfüße, kurzes Sternum, VSD, Omphalozele."},
+    {"id": "2", "front": "Leitbefunde der Trisomie 13 (Pätau-Syndrom)?", "back": "Holoprosenzephalie, LKG-Spalte, Mikrophthalmie, postaxiale Polydaktylie, Aplasia cutis, Herz- und Nierenfehlbildungen."},
+    {"id": "3", "front": "Wie viele Kinder mit Trisomie 18 erleben das erste Lebensjahr?", "back": "Etwa 5–10 %."},
+    {"id": "4", "front": "Häufigkeit der Trisomien 18 und 13 bei Geburt?", "back": "Trisomie 18 etwa 1/5.000–8.000, Trisomie 13 etwa 1/10.000–16.000."},
+    {"id": "5", "front": "Anteil der Translokationstrisomie bei Trisomie 13, typische Translokation?", "back": "Etwa 20 %, oft rob(13;14); Eltern-Karyotyp."},
+    {"id": "6", "front": "Wiederholungsrisiko nach freier Trisomie 13 oder 18?", "back": "Etwa 1 % bzw. Altersrisiko."},
+    {"id": "7", "front": "NIPT für Trisomie 13 und 18 im Vergleich zu 21?", "back": "Niedrigerer positiver Vorhersagewert; Bestätigung invasiv."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "pid",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Rechtsgrundlage der PID in Deutschland?", "back": "§ 3a Embryonenschutzgesetz (seit 2011) und PID-Verordnung (seit 2014)."},
+    {"id": "2", "front": "Wann ist PID in Deutschland ausnahmsweise zulässig?", "back": "Bei hohem Risiko einer schwerwiegenden Erbkrankheit oder zur Feststellung einer schweren Schädigung, die mit hoher Wahrscheinlichkeit zu Tot- oder Fehlgeburt führt."},
+    {"id": "3", "front": "Voraussetzungen für eine PID?", "back": "Aufklärung und Beratung, schriftliche Einwilligung der Frau, zustimmendes Votum einer Ethikkommission, zugelassenes PID-Zentrum."},
+    {"id": "4", "front": "Warum fällt die Polkörperdiagnostik nicht unter das PID-Verbot, und was ist ihre Grenze?", "back": "Sie untersucht die Eizelle vor Abschluss der Befruchtung; erfasst nur den mütterlichen Anteil."},
+    {"id": "5", "front": "PGT-M, PGT-SR, PGT-A?", "back": "Monogene Erkrankungen, Strukturaberrationen (z. B. balancierte Translokation), Aneuploidien (als allgemeines Screening in Deutschland nicht zulässig)."},
+    {"id": "6", "front": "Übliche Biopsie bei PID?", "back": "Trophektodermbiopsie an Tag 5, dann Kryokonservierung."},
+    {"id": "7", "front": "Grenzen der PID?", "back": "Trophektoderm-Mosaike, Allel-Ausfall (Allele Drop-out); bestätigende Pränataldiagnostik empfohlen."}
+  ]
+}

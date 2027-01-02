@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "topic": "huntington",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Repeat und Lage bei Chorea Huntington?", "back": "HTT (4p16.3), CAG-Expansion in Exon 1, autosomal dominant."},
+    {"id": "2", "front": "Typischer Beginn und Symptome der Chorea Huntington?", "back": "Meist 4.–5. Lebensjahrzehnt: Chorea, psychiatrische Symptome, kognitiver Abbau."},
+    {"id": "3", "front": "Bedeutung von 27–35 CAG-Repeats bei HTT?", "back": "Intermediär: keine Erkrankung, aber Expansion in der nächsten Generation möglich (v. a. väterlich)."},
+    {"id": "4", "front": "Bedeutung von 36–39 CAG-Repeats?", "back": "Reduzierte Penetranz."},
+    {"id": "5", "front": "Juvenile Huntington-Form: Repeatlänge und Herkunft?", "back": "Meist über 60 CAG, überwiegend bei väterlicher Weitergabe."},
+    {"id": "6", "front": "Ist pränatale Huntington-Diagnostik in Deutschland erlaubt?", "back": "Nein (Beginn nach dem 18. Lebensjahr, GenDG); PID nach Votum einer Ethikkommission möglich."}
+  ]
+}

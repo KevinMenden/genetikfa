@@ -4,12 +4,13 @@ title: Erbliche Hörstörungen (GJB2)
 status: entwurf
 sources:
   - https://www.ncbi.nlm.nih.gov/books/NBK1434/
+  - https://fda.gov/news-events/press-announcements/fda-approves-first-ever-gene-therapy-treatment-genetic-hearing-loss-under-national-priority-voucher
 ---
 ## Kernaussagen
 - Etwa 1–2 von 1.000 Neugeborenen mit relevanter Hörstörung; über die Hälfte genetisch. Davon etwa 70 % **nicht-syndromal**, überwiegend **AR**.
 - **GJB2** (Connexin 26) häufigste Ursache; in Europa häufig **c.35delG**. Seltener GJB6-Deletionen.
 - **STRC** (oft Deletion zusammen mit CATSPER2, Pseudogen): mittelgradige Hörstörung; mit Standard-NGS leicht übersehen.
-- **OTOF:** auditorische Neuropathie; Gentherapie in Studien.
+- **OTOF:** auditorische Neuropathie; erste Gentherapie (DB-OTO) im April 2026 in den USA beschleunigt zugelassen (EU-Zulassung noch offen, aktuellen Stand prüfen).
 - Mitochondrial **m.1555A>G (MT-RNR1):** Hörverlust nach **Aminoglykosiden** → diese bei Trägern und mütterlichen Verwandten meiden.
 
 ## Syndromale Formen

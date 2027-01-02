@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "imprinting-pws-as",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Welche Gene in 15q11–q13 sind väterlich exprimiert, und was fehlt beim PWS?", "back": "U. a. SNRPN, SNORD116-Cluster, MAGEL2, NDN; ihr Verlust führt zum Prader-Willi-Syndrom."},
+    {"id": "2", "front": "Welches Gen fehlt funktionell beim Angelman-Syndrom?", "back": "UBE3A (im Gehirn mütterlich exprimiert)."},
+    {"id": "3", "front": "Mechanismen beim PWS mit Anteilen?", "back": "Väterliche Deletion 65–75 %, mütterliche UPD 15 20–30 %, Imprintingdefekt 1–3 %."},
+    {"id": "4", "front": "Mechanismen beim Angelman-Syndrom mit Anteilen?", "back": "Mütterliche Deletion etwa 70 %, väterliche UPD 15 2–7 %, Imprintingdefekt etwa 3 %, UBE3A-Variante etwa 10 %."},
+    {"id": "5", "front": "Erster diagnostischer Schritt bei Verdacht auf PWS oder AS, und was erkennt er?", "back": "Methylierungsanalyse (MS-MLPA): über 99 % bei PWS, etwa 80 % bei AS (nicht die UBE3A-Varianten)."},
+    {"id": "6", "front": "Warum nach positivem Methylierungsbefund den Mechanismus klären?", "back": "Das Wiederholungsrisiko hängt davon ab: Deletion oder UPD de novo unter 1 %, IC-Deletion oder mütterliche UBE3A-Variante bis 50 %."},
+    {"id": "7", "front": "Klinik des Prader-Willi-Syndroms?", "back": "Neonatale Hypotonie und Trinkschwäche, später Hyperphagie und Adipositas, Hypogonadismus, Kleinwuchs."},
+    {"id": "8", "front": "Klinik des Angelman-Syndroms?", "back": "Schwere Entwicklungsstörung ohne aktive Sprache, Ataxie, häufiges Lachen, Epilepsie, Mikrozephalie."}
+  ]
+}

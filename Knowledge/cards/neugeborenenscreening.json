@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "neugeborenenscreening",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Wo ist das Neugeborenenscreening geregelt, und wann wird Blut entnommen?", "back": "Kinder-Richtlinie des G-BA; idealerweise 36–72 Stunden nach der Geburt."},
+    {"id": "2", "front": "Hauptmethode des Neugeborenenscreenings?", "back": "Tandem-Massenspektrometrie (dazu Immunoassays, Enzymtests, molekulare Tests)."},
+    {"id": "3", "front": "Wie werden SCID und SMA im Neugeborenenscreening erfasst?", "back": "SCID über TREC, SMA über die SMN1-Deletion."},
+    {"id": "4", "front": "Wie läuft das Mukoviszidose-Screening ab?", "back": "Eigenes Verfahren mit IRT/PAP, ggf. CFTR-Analyse, Bestätigung per Schweißtest."},
+    {"id": "5", "front": "Nenne Zielkrankheiten des deutschen Neugeborenenscreenings.", "back": "U. a. Hypothyreose, AGS, PKU, MSUD, MCAD-Mangel, Galaktosämie, Biotinidasemangel, Tyrosinämie I, SCID, Sichelzellkrankheit, SMA, Mukoviszidose; seit 2026 auch Vitamin-B12-Mangel, Homocystinurie, Propionazidämie, Methylmalonazidurie."},
+    {"id": "6", "front": "PKU: Gen, Erbgang, Therapie?", "back": "PAH, autosomal rezessiv; lebenslang Phenylalanin-arme Diät."},
+    {"id": "7", "front": "Warum ist die Diät bei PKU vor und in der Schwangerschaft besonders wichtig?", "back": "Maternale PKU schädigt den Fetus."},
+    {"id": "8", "front": "Ist ein auffälliges Screening ein Diagnosebeweis?", "back": "Nein, es folgt Konfirmationsdiagnostik."}
+  ]
+}

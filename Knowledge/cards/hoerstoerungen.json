@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "hoerstoerungen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Wie viele Hörstörungen bei Neugeborenen sind genetisch, und wie verteilt?", "back": "Über die Hälfte; davon etwa 70 % nicht-syndromal, überwiegend AR."},
+    {"id": "2", "front": "Häufigste genetische Ursache einer Hörstörung, und typische Variante in Europa?", "back": "GJB2 (Connexin 26), c.35delG."},
+    {"id": "3", "front": "Warum wird STRC mit Standard-NGS leicht übersehen?", "back": "Oft Deletion zusammen mit CATSPER2 und Pseudogen."},
+    {"id": "4", "front": "Welche mitochondriale Variante führt zu Hörverlust nach Aminoglykosiden?", "back": "m.1555A>G (MT-RNR1); Aminoglykoside bei Trägern und mütterlichen Verwandten meiden."},
+    {"id": "5", "front": "Usher-Syndrom?", "back": "AR (MYO7A, USH2A, CDH23 u. a.): Hörstörung plus Retinitis pigmentosa."},
+    {"id": "6", "front": "Pendred-Syndrom?", "back": "SLC26A4: erweiterter Aquaeductus vestibuli, Struma."},
+    {"id": "7", "front": "Warum bei gehörlosen Kindern ein EKG?", "back": "Um das Jervell-Lange-Nielsen-Syndrom (Long-QT) zu erkennen."},
+    {"id": "8", "front": "Welche nicht-genetische Ursache bei bestätigter Hörstörung des Neugeborenen prüfen?", "back": "Konnatale CMV-Infektion."},
+    {"id": "9", "front": "Waardenburg-Syndrom?", "back": "PAX3, MITF u. a.: Hörstörung mit Pigmentstörungen (weiße Stirnlocke, Heterochromie)."}
+  ]
+}

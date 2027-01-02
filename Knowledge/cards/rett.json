@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "rett",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen und Erbgang beim Rett-Syndrom?", "back": "MECP2 (Xq28), X-chromosomal dominant; über 95 % de novo, meist auf dem väterlichen X."},
+    {"id": "2", "front": "Klassischer Verlauf des Rett-Syndroms?", "back": "Scheinbar normale Entwicklung bis 6–18 Monate, dann Regression mit Verlust von Handfunktion und Sprache, Handstereotypien."},
+    {"id": "3", "front": "Weitere Symptome beim Rett-Syndrom?", "back": "Gangstörung, verlangsamtes Kopfwachstum, Atemauffälligkeiten, Epilepsie, Skoliose, QT-Verlängerung."},
+    {"id": "4", "front": "Folgen einer MECP2-Variante bei Jungen?", "back": "Meist schwere neonatale Enzephalopathie; klassisches Bild bei 47,XXY oder Mosaik."},
+    {"id": "5", "front": "Klinik der MECP2-Duplikation?", "back": "Jungen mit Intelligenzminderung, Hypotonie, Infekten; Mütter meist gesunde Trägerinnen mit verschobener X-Inaktivierung."},
+    {"id": "6", "front": "Differenzialdiagnosen bei Rett-ähnlichem Bild?", "back": "CDKL5-Defizienz (früh beginnende Anfälle), FOXG1 (kongenitale Form), Angelman-Syndrom (Methylierung 15q11)."},
+    {"id": "7", "front": "Wiederholungsrisiko nach De-novo-MECP2-Variante?", "back": "Niedrig (unter 1 %), Keimbahnmosaik möglich; Pränataldiagnostik anbieten."}
+  ]
+}

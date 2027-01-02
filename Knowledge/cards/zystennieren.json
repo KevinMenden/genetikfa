@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "zystennieren",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gene der ADPKD und ihr Verlauf?", "back": "PKD1 (etwa drei Viertel, schwerer, Dialyse im Mittel um 55 Jahre) und PKD2 (milder, später)."},
+    {"id": "2", "front": "Extrarenale Befunde bei ADPKD?", "back": "Leberzysten, intrakranielle Aneurysmen, Hypertonie."},
+    {"id": "3", "front": "Wann bei ADPKD auf intrakranielle Aneurysmen screenen?", "back": "Bei familiärer Häufung von Aneurysmen oder Subarachnoidalblutung."},
+    {"id": "4", "front": "Wann bei ADPKD einen Gentest machen?", "back": "Bei unklarem Ultraschall, jungen Angehörigen und vor Lebendnierenspende."},
+    {"id": "5", "front": "Warum ist die PKD1-Analyse schwierig?", "back": "Wegen Pseudogenen."},
+    {"id": "6", "front": "Medikament bei rasch progredienter ADPKD?", "back": "Tolvaptan."},
+    {"id": "7", "front": "ARPKD: Gen und pränatale Befunde?", "back": "PKHD1 (AR); große echogene Nieren, Oligohydramnion (Potter-Sequenz, Lungenhypoplasie), kongenitale Leberfibrose."},
+    {"id": "8", "front": "Gene und Erbgänge des Alport-Syndroms?", "back": "COL4A5 (XL, häufigste Form), COL4A3/COL4A4 (AR; heterozygot oft Hämaturie)."},
+    {"id": "9", "front": "Klinik des Alport-Syndroms?", "back": "Hämaturie, Proteinurie, Innenohrschwerhörigkeit, Lenticonus anterior; frühe ACE-Hemmer."}
+  ]
+}

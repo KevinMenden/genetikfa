@@ -20,6 +20,7 @@ class StudyRepository(private val db: AppDatabase, private val appVersion: Strin
             cases = db.cases().all().map { it.toRecord() },
             caseAttempts = db.cases().allAttempts().map { it.toRecord() },
             topicChecks = db.topics().all().map { it.toRecord() },
+            errorReports = db.reports().all().map { it.toRecord() },
         )
     }
 
@@ -89,6 +90,12 @@ class StudyRepository(private val db: AppDatabase, private val appVersion: Strin
             val d = MergeDecision.decide(existing?.modifiedAt?.instant(), t.modifiedAt)
             count(d)
             if (d != MergeDecision.SKIP) db.topics().upsert(t.toEntity())
+        }
+        for (r in export.errorReports.orEmpty()) {
+            val existing = db.reports().get(r.id)
+            val d = MergeDecision.decide(existing?.modifiedAt?.instant(), r.modifiedAt)
+            count(d)
+            if (d != MergeDecision.SKIP) db.reports().upsert(r.toEntity())
         }
         ImportSummary(inserted, updated, skipped, unknown)
     }

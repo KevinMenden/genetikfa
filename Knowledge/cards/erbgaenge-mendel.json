@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "erbgaenge-mendel",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Woran erkennt man einen autosomal-dominanten Erbgang im Stammbaum?", "back": "Betroffene in jeder Generation, beide Geschlechter betroffen, Vater-Sohn-Weitergabe möglich."},
+    {"id": "2", "front": "Risiko für ein Kind einer heterozygot betroffenen Person bei AD-Erbgang?", "back": "50 % für jedes Kind."},
+    {"id": "3", "front": "Risiken für die Kinder zweier Anlageträger einer AR-Erkrankung?", "back": "25 % betroffen, 50 % Anlageträger, 25 % ohne Variante."},
+    {"id": "4", "front": "Anlageträger-Wahrscheinlichkeit eines gesunden Geschwisters eines AR-Betroffenen?", "back": "2/3 (das betroffene Viertel fällt weg)."},
+    {"id": "5", "front": "Konduktorin einer XLR-Erkrankung: Risiken für Söhne und Töchter?", "back": "Söhne 50 % betroffen, Töchter 50 % Konduktorinnen."},
+    {"id": "6", "front": "Kinder eines Mannes mit einer XLR-Erkrankung?", "back": "Alle Töchter obligate Konduktorinnen, alle Söhne gesund."},
+    {"id": "7", "front": "Typisches Muster eines X-chromosomal-dominanten Erbgangs beim betroffenen Vater?", "back": "Er gibt die Variante an alle Töchter und an keinen Sohn weiter."},
+    {"id": "8", "front": "Was ist Pseudodominanz?", "back": "Ein AR-Erbgang wirkt dominant, weil eine betroffene Person einen Anlageträger als Partner hat (v. a. bei hoher Heterozygotenfrequenz)."},
+    {"id": "9", "front": "Warum kann ein AD-Erbgang eine Generation „überspringen“?", "back": "Wegen unvollständiger Penetranz."}
+  ]
+}

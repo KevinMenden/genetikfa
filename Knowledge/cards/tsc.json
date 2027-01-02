@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "tsc",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gene der tuberösen Sklerose und ihr Signalweg?", "back": "TSC1 (9q34, Hamartin) und TSC2 (16p13.3, Tuberin); beide hemmen mTOR."},
+    {"id": "2", "front": "Welches TSC-Gen verursacht meist schwerere Verläufe?", "back": "TSC2."},
+    {"id": "3", "front": "Was gilt bei TSC ohne Variante im Blut?", "back": "Bei 10–15 % keine Variante (oft Mosaik); Diagnose dann klinisch."},
+    {"id": "4", "front": "Hautbefunde bei TSC?", "back": "Hypomelanotische Flecken, faziale Angiofibrome, Chagrinleder-Fleck, ungual Fibrome."},
+    {"id": "5", "front": "ZNS-Befunde bei TSC?", "back": "Kortikale Tubera, subependymale Knoten, SEGA, Epilepsie (oft BNS-Krämpfe), Intelligenzminderung, Autismus (TAND)."},
+    {"id": "6", "front": "Pränataler erster Hinweis auf TSC?", "back": "Kardiale Rhabdomyome (bilden sich zurück)."},
+    {"id": "7", "front": "Nieren- und Lungenbefunde bei TSC?", "back": "Angiomyolipome und Zysten; Lymphangioleiomyomatose bei Frauen."},
+    {"id": "8", "front": "Früh schwere Zystennieren bei TSC: Ursache?", "back": "TSC2/PKD1-Contiguous-Gene-Deletion."},
+    {"id": "9", "front": "Medikament der Wahl bei BNS-Krämpfen bei TSC und gezielte Therapie?", "back": "Vigabatrin; mTOR-Inhibitoren (Everolimus, Sirolimus topisch)."}
+  ]
+}

@@ -9,6 +9,8 @@ import de.kevinmenden.genetikfa.core.Knowledge
 import de.kevinmenden.genetikfa.core.cases.CaseGenerator
 import de.kevinmenden.genetikfa.core.cases.CaseIndex
 import de.kevinmenden.genetikfa.core.cases.CaseSpec
+import de.kevinmenden.genetikfa.core.cards.StarterCards
+import de.kevinmenden.genetikfa.core.cards.StarterCatalogue
 import de.kevinmenden.genetikfa.core.research.WebResearch
 import de.kevinmenden.genetikfa.core.research.WebResearcher
 import de.kevinmenden.genetikfa.core.visuals.SpendingLedger
@@ -118,6 +120,8 @@ class KnowledgeBase(private val context: Context) {
     val knowledge: Knowledge by lazy { Knowledge.load(::read) }
     /** Eingebaute Fälle (Knowledge/cases) */
     val cases: List<CaseSpec> by lazy { CaseIndex.loadAll(::read) }
+    /** Fertige Karteikarten je Thema (Knowledge/cards) */
+    val starterCards: StarterCatalogue by lazy { StarterCards.load(knowledge.topics.topics.map { it.id }, ::read) }
     /** Erlaubte Seiten für „Tiefer gehen“ (Knowledge/trusted-sites.json) */
     val trustedSites: WebResearch.TrustedSites by lazy {
         read("trusted-sites.json")?.let { runCatching { WebResearch.TrustedSites.decode(it) }.getOrNull() } ?: WebResearch.TrustedSites()
