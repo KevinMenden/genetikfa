@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "id": "aborte-translokation",
+  "title": "Drei Fehlgeburten in Folge",
+  "topic": "aborte-infertilitaet",
+  "area": "praenatal",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Ein Paar hat drei Fehlgeburten im ersten Trimenon hinter sich.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Anna (32) und Tobias (35), erfundener Fall, hatten drei Fehlgeburten in der 7. bis 9. Woche. Gynäkologisch war alles unauffällig. Tobias' Schwester hat ein Kind mit Entwicklungsverzögerung und Herzfehler.",
+      "question": "Was klärst du in der Anamnese?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Zeitpunkt der Aborte, Befunde am Abortgewebe",
+          "Lebende Kinder, Totgeburten, Kinder mit Fehlbildungen oder Entwicklungsstörung in der Familie",
+          "Gynäkologische Abklärung (Uterus, Gerinnung, Antiphospholipid-Syndrom, Schilddrüse)",
+          "Alter der Partnerin"
+        ]
+      },
+      "explanation": "Habituelle Aborte haben viele Ursachen. Aus genetischer Sicht interessieren vor allem eine balancierte Chromosomenaberration bei einem Partner und Befunde am Abortgewebe."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche genetische Untersuchung veranlasst du?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "karyotype"
+        ],
+        "acceptable": [
+          "array"
+        ]
+      },
+      "explanation": "Karyotyp beider Partner. Bei etwa 2–5 % der Paare mit wiederholten Aborten liegt eine balancierte Strukturaberration vor. Ein Microarray am Abortgewebe ist sinnvoll, bei den Eltern findet es balancierte Umbauten aber nicht."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: 46,XY,t(4;11)(q31;p14) bei Tobias, Anna 46,XX.",
+      "visual": {
+        "title": "Reziproke Translokation t(4;11)",
+        "content": {
+          "kind": "ideogram",
+          "ideogram": {
+            "chromosomes": [
+              "4",
+              "11"
+            ],
+            "regions": [],
+            "translocation": {
+              "kind": "reciprocal",
+              "chromosomeA": "4",
+              "breakpointA": "q31",
+              "chromosomeB": "11",
+              "breakpointB": "p14"
+            },
+            "sex": "XY"
+          }
+        }
+      },
+      "question": "Was bedeutet der Befund?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Balancierte reziproke Translokation, Tobias ist gesund",
+            "correct": true
+          },
+          {
+            "text": "Tobias hat eine unbalancierte Aberration",
+            "correct": false,
+            "note": "Dann wäre er meist selbst auffällig."
+          },
+          {
+            "text": "Der Befund erklärt die Aborte nicht",
+            "correct": false,
+            "note": "Unbalancierte Keimzellen sind eine typische Ursache."
+          },
+          {
+            "text": "Tobias wird die Aberration nie weitergeben",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "Bei einer balancierten Translokation fehlt kein Erbmaterial, der Träger ist gesund. In der Meiose entstehen aber auch unbalancierte Keimzellen: Aborte oder ein Kind mit partieller Trisomie und Monosomie."
+    },
+    {
+      "stage": "counselling",
+      "question": "Welche Möglichkeiten hat das Paar für eine weitere Schwangerschaft?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Spontan weiter versuchen: viele Paare bekommen gesunde Kinder",
+          "Invasive Pränataldiagnostik (Chorionzottenbiopsie oder Amniozentese) mit Karyotyp/Array",
+          "Präimplantationsdiagnostik (PID) nach Votum einer Ethikkommission",
+          "Kinder mit balancierter Translokation sind gesund, tragen sie aber weiter"
+        ]
+      },
+      "explanation": "Das individuelle Risiko hängt von den Bruchpunkten und Segmentgrößen ab. Die PID ist in Deutschland bei hohem Risiko für eine schwerwiegende Erbkrankheit oder Fehl- und Totgeburt nach Antrag erlaubt."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was empfiehlst du Tobias' Familie?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Tobias' Schwester und ihr Kind untersuchen lassen (Kind: Array)",
+          "Eltern von Tobias untersuchen, um die Herkunft zu klären",
+          "Information weitergeben liegt bei Tobias, nicht bei der Ärztin"
+        ]
+      },
+      "explanation": "Das Kind der Schwester könnte eine unbalancierte Form tragen. Das GenDG erlaubt, Angehörige über Tobias zu informieren; den Kontakt übernimmt er selbst."
+    }
+  ],
+  "keyPoints": [
+    "Wiederholte Aborte: Karyotyp beider Partner, balancierte Aberration bei 2–5 %.",
+    "Balancierter Träger gesund, aber unbalancierte Keimzellen möglich.",
+    "Optionen: spontan, Pränataldiagnostik, PID; Kaskadentestung in der Familie."
+  ]
+}

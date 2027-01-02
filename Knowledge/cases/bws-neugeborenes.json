@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "id": "bws-neugeborenes",
+  "title": "Großes Neugeborenes mit großer Zunge",
+  "topic": "imprinting-bws-srs",
+  "area": "epigenetik",
+  "orpha": [
+    116
+  ],
+  "status": "entwurf",
+  "teaser": "Ein Neugeborenes ist sehr groß und hat eine auffallend große Zunge.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Paul, 2 Tage (erfundener Fall), Geburtsgewicht über der 97. Perzentile, ausgeprägte Makroglossie und kleine Nabelhernie. Er hatte zweimal niedrigen Blutzucker. Die Schwangerschaft entstand nach ICSI.",
+      "question": "Worauf achtest du bei der Untersuchung?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Makroglossie, Bauchwanddefekt (Omphalozele, Nabelhernie)",
+          "Seitenunterschied (Hemihyperplasie)",
+          "Blutzucker (neonatale Hypoglykämie)",
+          "Ohrkerben oder -grübchen, Naevus flammeus",
+          "Organvergrößerung im Ultraschall"
+        ]
+      },
+      "explanation": "Makrosomie, Makroglossie und Bauchwanddefekt sind Leitsymptome des Beckwith-Wiedemann-Spektrums. Hypoglykämien müssen früh erkannt werden."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Verdachtsdiagnose stellst du?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Beckwith-Wiedemann-Syndrom",
+            "correct": true
+          },
+          {
+            "text": "Silver-Russell-Syndrom",
+            "correct": false,
+            "note": "Spiegelbild mit Wachstumsrestriktion."
+          },
+          {
+            "text": "Sotos-Syndrom",
+            "correct": false,
+            "note": "Auch Überwuchs, aber keine Makroglossie oder Omphalozele, Makrozephalie im Vordergrund."
+          },
+          {
+            "text": "Trisomie 21",
+            "correct": false,
+            "note": "Große Zunge relativ, aber Hypotonie und andere Dysmorphien."
+          }
+        ]
+      },
+      "explanation": "BWS ist eine Imprintingstörung der Region 11p15.5. Nach assistierter Reproduktion tritt es etwas häufiger auf."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Womit beginnst du die Diagnostik?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "methylation"
+        ],
+        "acceptable": [
+          "upd"
+        ]
+      },
+      "explanation": "Methylierungsanalyse von 11p15 (MS-MLPA) erfasst IC2-Hypomethylierung, IC1-Hypermethylierung und väterliche UPD. Die UPD lässt sich dann mit Markern bestätigen. Wegen Mosaiken ist Blut manchmal unauffällig; dann weiteres Gewebe untersuchen."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: Hypomethylierung von IC2 (KCNQ1OT1).",
+      "question": "Was bedeutet der Befund für die Tumorüberwachung?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Das Tumorrisiko ist bei IC2-Hypomethylierung vergleichsweise gering",
+            "correct": true
+          },
+          {
+            "text": "Es gibt gar kein Tumorrisiko",
+            "correct": false
+          },
+          {
+            "text": "Das Risiko ist so hoch wie bei väterlicher UPD",
+            "correct": false,
+            "note": "UPD und IC1-Hypermethylierung haben das höchste Risiko."
+          }
+        ]
+      },
+      "explanation": "Das Risiko für Wilms-Tumor und Hepatoblastom hängt vom Mechanismus ab: hoch bei UPD 11p15 und IC1-Hypermethylierung, gering bei IC2-Hypomethylierung. Die Überwachung wird nach Mechanismus angepasst."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Wiederholungsrisiko für die Eltern?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Niedrig, IC2-Hypomethylierung entsteht meist sporadisch",
+            "correct": true
+          },
+          {
+            "text": "50 %",
+            "correct": false,
+            "note": "Hohes Risiko gibt es bei mütterlich vererbten CDKN1C-Varianten."
+          },
+          {
+            "text": "25 %",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "IC2-Hypomethylierung ist fast immer sporadisch. Familiär sind vor allem CDKN1C-Varianten (Ausprägung bei Vererbung über die Mutter) und seltene Strukturvarianten in 11p15."
+    }
+  ],
+  "keyPoints": [
+    "BWS: Makrosomie, Makroglossie, Omphalozele, Hemihyperplasie, Hypoglykämie.",
+    "Diagnostik: Methylierung 11p15; häufigster Mechanismus IC2-Hypomethylierung.",
+    "Tumorrisiko hängt vom Mechanismus ab (hoch bei UPD und IC1-Gewinn)."
+  ]
+}

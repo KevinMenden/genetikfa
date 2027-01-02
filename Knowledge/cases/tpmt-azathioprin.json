@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "id": "tpmt-azathioprin",
+  "title": "Azathioprin bei Morbus Crohn",
+  "topic": "pharmakogenetik",
+  "area": "pharmako",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Vor einer Therapie mit Azathioprin fragt die Gastroenterologie nach einer genetischen Testung.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Sarah, 24 (erfundener Fall), hat einen Morbus Crohn. Die Gastroenterologie möchte Azathioprin beginnen.",
+      "question": "Warum interessiert vor Azathioprin die Genetik?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Verminderte TPMT- oder NUDT15-Aktivität führt zu schwerer Myelotoxizität",
+            "correct": true
+          },
+          {
+            "text": "Azathioprin wirkt bei bestimmten Genotypen gar nicht",
+            "correct": false,
+            "note": "Die Gefahr ist die Toxizität."
+          },
+          {
+            "text": "Es geht um eine Allergie gegen den Wirkstoff",
+            "correct": false,
+            "note": "Das wäre eher ein HLA-Thema wie bei Abacavir."
+          }
+        ]
+      },
+      "explanation": "Thiopurine werden über TPMT abgebaut. Bei fehlender Aktivität entstehen zu viele Thioguanin-Nukleotide, die das Knochenmark schädigen. NUDT15-Varianten sind vor allem in Ostasien häufig."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung ist sinnvoll?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "targeted"
+        ],
+        "acceptable": [
+          "biochemical"
+        ]
+      },
+      "explanation": "Genotypisierung der häufigen TPMT- und NUDT15-Varianten, alternativ die TPMT-Aktivität in Erythrozyten (nicht nach Transfusionen verwertbar)."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: TPMT*3A homozygot (kein funktionelles Allel).",
+      "question": "Was empfiehlst du für die Therapie?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Deutlich reduzierte Dosis oder ein anderes Medikament",
+            "correct": true
+          },
+          {
+            "text": "Normale Dosis, engmaschige Kontrollen reichen",
+            "correct": false,
+            "note": "Bei fehlender Aktivität droht lebensbedrohliche Knochenmarkdepression."
+          },
+          {
+            "text": "Doppelte Dosis wegen schnellem Abbau",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "Bei zwei nicht funktionellen Allelen empfehlen CPIC und DPWG, Thiopurine zu meiden oder die Dosis drastisch zu senken. Bei einem Allel (intermediär) startet man mit reduzierter Dosis."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gilt für ihre Angehörigen?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Ihre Kinder erben mindestens ein nicht funktionelles Allel",
+            "correct": true
+          },
+          {
+            "text": "Die Information ist nur relevant, wenn Angehörige Thiopurine bekommen",
+            "correct": true
+          },
+          {
+            "text": "Ihre Geschwister sind sicher homozygot",
+            "correct": false,
+            "note": "Je 1/4 homozygot, 1/2 heterozygot."
+          }
+        ]
+      },
+      "explanation": "Pharmakogenetische Befunde sind für Angehörige nur bei passender Medikation relevant. Sinnvoll ist ein Hinweis im Arztbrief oder ein Pharmakogenetik-Pass."
+    }
+  ],
+  "keyPoints": [
+    "TPMT und NUDT15 vor Thiopurinen: Myelotoxizität bei verminderter Aktivität.",
+    "Kein funktionelles Allel: meiden oder drastisch reduzieren (CPIC, DPWG).",
+    "Befund dokumentieren, Angehörige nur bei passender Medikation betroffen."
+  ]
+}

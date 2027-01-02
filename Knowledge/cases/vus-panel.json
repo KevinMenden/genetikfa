@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "vus-panel",
+  "title": "Unklare Variante im Epilepsie-Panel",
+  "topic": "acmg",
+  "area": "molekular",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Bei einem Kind mit Epilepsie findet das Panel eine seltene Missense-Variante.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Lea, 4 Jahre (erfundener Fall), hat seit dem 2. Lebensjahr fokale Anfälle, die Entwicklung ist altersgerecht. Das Epilepsie-Panel zeigt eine heterozygote Missense-Variante in einem Natriumkanal-Gen. Die Eltern sind gesund.",
+      "question": "Was brauchst du, bevor du eine Variante bewertest?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Genauer Phänotyp (Anfallsart, Beginn, Entwicklung, EEG, MRT)",
+          "Familienanamnese, Eltern gesund?",
+          "Welche Gene wurden untersucht und mit welcher Methode",
+          "Verfügbarkeit elterlicher Proben für die Segregation"
+        ]
+      },
+      "explanation": "Die Bewertung nach ACMG/AMP verbindet Daten zur Variante mit dem Phänotyp und der Familie. Ohne genaue Klinik lässt sich PP4 nicht vergeben."
+    },
+    {
+      "stage": "finding",
+      "info": "Die Variante fehlt in gnomAD. Mehrere Vorhersageprogramme sagen einen schädlichen Effekt voraus. Sie ist in ClinVar nicht verzeichnet.",
+      "visual": {
+        "title": "ACMG: Missense im Natriumkanal-Gen",
+        "content": {
+          "kind": "acmg",
+          "acmg": {
+            "variant": "Missense-Variante in einem Natriumkanal-Gen (erfunden)",
+            "criteria": [
+              "PM2_Supporting",
+              "PP3"
+            ]
+          }
+        }
+      },
+      "question": "Die Variante fehlt in gnomAD, Vorhersageprogramme sehen sie als schädlich. Welche ACMG-Klasse ergibt sich?",
+      "task": {
+        "type": "acmg",
+        "expectedClass": 3
+      },
+      "explanation": "Fehlen in Kontrollen (PM2, unterstützend) und In-silico-Vorhersagen (PP3) sind zwei unterstützende Kriterien. Das reicht nicht für wahrscheinlich pathogen: Variante unklarer Signifikanz (Klasse 3)."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Was hilft als Nächstes am meisten bei der Einordnung?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "segregation"
+        ],
+        "acceptable": []
+      },
+      "explanation": "Die Untersuchung der Eltern. Ist die Variante de novo (mit bestätigter Elternschaft), kommt PS2 dazu; trägt sie ein gesunder Elternteil, spricht das bei einem Gen mit hoher Penetranz eher gegen Pathogenität."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie gehst du mit der Variante unklarer Signifikanz um?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Keine prädiktive Testung von Angehörigen auf diese Variante",
+            "correct": true
+          },
+          {
+            "text": "Therapie nicht an der Variante ausrichten",
+            "correct": true
+          },
+          {
+            "text": "Befund später neu bewerten lassen",
+            "correct": true
+          },
+          {
+            "text": "Der Familie sagen, die Ursache sei gefunden",
+            "correct": false,
+            "note": "Eine VUS ist kein Befund, auf den man Entscheidungen stützt."
+          }
+        ]
+      },
+      "explanation": "Eine VUS wird weder zur Diagnose noch zur Testung von Verwandten genutzt. Neue Daten (Segregation, Funktion, Datenbanken) können sie später hoch- oder herabstufen."
+    }
+  ],
+  "keyPoints": [
+    "Zwei unterstützende Kriterien (PM2_Supporting, PP3) ergeben eine VUS (Klasse 3).",
+    "Segregation und De-novo-Status sind oft der schnellste Weg zur Einordnung.",
+    "VUS nicht für prädiktive Testung oder Therapieentscheidungen nutzen."
+  ]
+}

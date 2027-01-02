@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "rett-maedchen",
+  "title": "Mädchen verliert ihre Fähigkeiten",
+  "topic": "rett",
+  "area": "syndromologie",
+  "orpha": [
+    778
+  ],
+  "status": "entwurf",
+  "teaser": "Ein zweijähriges Mädchen spricht nicht mehr und benutzt die Hände kaum noch.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Mia, 2 Jahre (erfundener Fall), lief mit 13 Monaten und sprach einzelne Wörter. Seit einem halben Jahr spricht sie nicht mehr, greift kaum noch gezielt und macht ständig Waschbewegungen mit den Händen. Der Kopfumfang ist von der 50. auf die 10. Perzentile gefallen.",
+      "question": "Was fragst du und worauf achtest du?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Entwicklung bis zur Regression, Zeitpunkt des Verlusts",
+          "Handstereotypien, Verlust der gezielten Handfunktion",
+          "Kopfumfang im Verlauf",
+          "Anfälle, Atemauffälligkeiten, Schlaf",
+          "Familienanamnese"
+        ]
+      },
+      "explanation": "Eine Regression nach zunächst normaler Entwicklung ist ein Warnzeichen. Verlangsamtes Kopfwachstum und Handstereotypien lenken den Verdacht."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Diagnose vermutest du?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Rett-Syndrom",
+            "correct": true
+          },
+          {
+            "text": "Angelman-Syndrom",
+            "correct": false,
+            "note": "Keine Regression, Lachen und Ataxie im Vordergrund; Abgrenzung über Methylierung 15q11."
+          },
+          {
+            "text": "Autismus-Spektrum-Störung ohne Syndrom",
+            "correct": false,
+            "note": "Handstereotypien und fallender Kopfumfang sprechen dagegen."
+          },
+          {
+            "text": "CDKL5-Defizienz",
+            "correct": false,
+            "note": "Anfälle beginnen meist in den ersten Lebensmonaten."
+          }
+        ]
+      },
+      "explanation": "Regression, Verlust von Sprache und Handfunktion und Handstereotypien sind die Hauptkriterien des klassischen Rett-Syndroms."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du?",
+      "task": {
+        "type": "tests",
+        "required": [
+          "panel"
+        ],
+        "acceptable": [
+          "singleGene",
+          "exome"
+        ]
+      },
+      "explanation": "MECP2 inklusive Deletionen und Duplikationen (Sequenzierung plus MLPA oder ein Panel mit CNV-Analyse). Ein Panel für Rett-ähnliche Bilder (CDKL5, FOXG1) ist sinnvoll."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: pathogene MECP2-Variante, heterozygot. Die Eltern tragen sie nicht (Elternschaft bestätigt).",
+      "question": "Wie ist die Variante entstanden?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "De novo, meist auf dem väterlichen X",
+            "correct": true
+          },
+          {
+            "text": "Von der Mutter vererbt",
+            "correct": false,
+            "note": "Die Mutter trägt sie nicht."
+          },
+          {
+            "text": "Durch uniparentale Disomie",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "Über 95 % der MECP2-Varianten beim Rett-Syndrom sind de novo, meist im väterlichen Keimbahn-X entstanden. Die Ausprägung hängt auch von der X-Inaktivierung ab."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was besprichst du mit den Eltern?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Wiederholungsrisiko niedrig (unter 1 %), Keimbahnmosaik möglich, Pränataldiagnostik anbieten",
+          "Verlauf: Stabilisierung nach der Regression, Epilepsie, Skoliose, Atemregulation, QT-Verlängerung",
+          "Multidisziplinäre Betreuung, Kommunikationshilfen",
+          "Selbsthilfe und Therapiestudien"
+        ]
+      },
+      "explanation": "Nach einer De-novo-Variante ist das Risiko gering, aber nicht null. Regelmäßige EKG-Kontrollen wegen QT-Verlängerung gehören zur Betreuung."
+    }
+  ],
+  "keyPoints": [
+    "Rett: Regression mit Verlust von Sprache und Handfunktion, Handstereotypien, fallender Kopfumfang.",
+    "MECP2, X-chromosomal, über 95 % de novo (meist väterliches X).",
+    "Wiederholungsrisiko unter 1 %, Keimbahnmosaik möglich."
+  ]
+}

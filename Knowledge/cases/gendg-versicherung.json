@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "id": "gendg-versicherung",
+  "title": "Der Versicherer fragt nach dem Gentest",
+  "topic": "gendg",
+  "area": "recht",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Ein Mann mit bekannter BRCA2-Variante will eine Versicherung abschließen und fragt, was er angeben muss.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Michael, 41 (erfundener Fall), ist gesund. Nach der Brustkrebserkrankung seiner Schwester wurde er prädiktiv untersucht und trägt die familiäre BRCA2-Variante. Er möchte eine Berufsunfähigkeitsversicherung mit 20.000 Euro Jahresrente und eine Risikolebensversicherung über 200.000 Euro abschließen.",
+      "question": "Was klärst du zuerst?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Welche Versicherung und welche Versicherungssumme",
+          "Welche Untersuchung wurde wann gemacht (prädiktiv, diagnostisch)",
+          "Bestehen bereits Erkrankungen oder Symptome",
+          "Was genau fragt der Antrag"
+        ]
+      },
+      "explanation": "Das GenDG unterscheidet zwischen genetischen Untersuchungen und bestehenden Erkrankungen. Vorerkrankungen müssen weiterhin angegeben werden."
+    },
+    {
+      "stage": "counselling",
+      "question": "Darf der Versicherer das Ergebnis der prädiktiven Untersuchung verlangen?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Nein, bei diesen Summen nicht",
+            "correct": true,
+            "note": "Die Grenzen (300.000 Euro, 30.000 Euro Jahresrente) werden nicht erreicht."
+          },
+          {
+            "text": "Ja, immer bei Lebensversicherungen",
+            "correct": false
+          },
+          {
+            "text": "Ja, wenn er zustimmt",
+            "correct": false,
+            "note": "Der Versicherer darf es weder verlangen noch entgegennehmen oder verwenden."
+          }
+        ]
+      },
+      "explanation": "Nach § 18 GenDG dürfen Versicherer weder Untersuchungen noch Ergebnisse verlangen, entgegennehmen oder verwenden. Ausnahme: Lebens-, Berufsunfähigkeits-, Erwerbsunfähigkeits- und Pflegerentenversicherungen über 300.000 Euro oder mehr als 30.000 Euro Jahresrente; dann müssen bereits vorgenommene Untersuchungen angegeben werden."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was muss er trotzdem angeben?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Bestehende Erkrankungen und Vorerkrankungen",
+            "correct": true
+          },
+          {
+            "text": "Das Ergebnis des Gentests",
+            "correct": false
+          },
+          {
+            "text": "Die Erkrankung seiner Schwester, wenn danach gefragt wird",
+            "correct": true,
+            "note": "Das GenDG schützt die Familienanamnese nicht ausdrücklich; Fragen danach sind umstritten, werden aber gestellt."
+          }
+        ]
+      },
+      "explanation": "Vorerkrankungen und Symptome müssen angegeben werden. Die Familienanamnese ist im GenDG nicht ausdrücklich geschützt; viele Versicherer fragen danach."
+    },
+    {
+      "stage": "counselling",
+      "question": "Sein Arbeitgeber will bei einer Einstellungsuntersuchung auch „genetische Risiken“ prüfen. Was gilt?",
+      "task": {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Verboten, auch mit Einwilligung",
+            "correct": true
+          },
+          {
+            "text": "Erlaubt, wenn der Betriebsarzt es veranlasst",
+            "correct": false
+          },
+          {
+            "text": "Erlaubt bei Führungspositionen",
+            "correct": false
+          }
+        ]
+      },
+      "explanation": "§ 19 GenDG verbietet Arbeitgebern, genetische Untersuchungen oder Ergebnisse zu verlangen, entgegenzunehmen oder zu verwenden. Es gibt nur enge Ausnahmen im Arbeitsschutz (§ 20)."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was rätst du ihm zu seinen Befunden allgemein?",
+      "task": {
+        "type": "checklist",
+        "points": [
+          "Befund gehört ihm; Weitergabe nur mit seiner Einwilligung (§ 11)",
+          "Aufbewahrung der Unterlagen 10 Jahre in der Praxis (§ 12)",
+          "Unterlagen für Früherkennung und Angehörige selbst aufheben",
+          "Angehörige kann er selbst informieren; die Ärztin darf es nicht ohne ihn"
+        ]
+      },
+      "explanation": "Das Recht auf informationelle Selbstbestimmung steht im Mittelpunkt. Für Männer mit BRCA2 gibt es eigene Früherkennungsempfehlungen (Prostata, Brust)."
+    }
+  ],
+  "keyPoints": [
+    "§ 18 GenDG: Versicherer dürfen keine Gentests oder Ergebnisse verlangen; Ausnahme über 300.000 Euro oder 30.000 Euro Jahresrente.",
+    "Vorerkrankungen sind weiterhin anzugeben.",
+    "§ 19: Arbeitgeber dürfen keine genetischen Untersuchungen verlangen."
+  ]
+}
