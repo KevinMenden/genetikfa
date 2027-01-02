@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "huntington-praediktiv",
+  "title": "Gesunde Frau, Vater mit Bewegungsunruhe",
+  "topic": "huntington",
+  "area": "neuro",
+  "orpha": [399],
+  "status": "entwurf",
+  "teaser": "Eine gesunde 28-Jährige möchte wissen, ob sie die Erkrankung ihres Vaters bekommen wird.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Lena, 28 Jahre, gesund (erfundener Fall). Bei ihrem Vater (55) wurde vor einem Jahr eine Chorea Huntington molekulargenetisch gesichert (CAG 44). Sie lebt in einer Partnerschaft und wünscht sich Kinder. Sie möchte wissen, ob sie die Anlage trägt.",
+      "question": "Was klärst du im ersten Gespräch?",
+      "task": {"type": "checklist", "points": [
+        "Beweggründe und Erwartungen an das Ergebnis",
+        "Wissen über die Erkrankung und den Verlauf beim Vater",
+        "Psychische Verfassung und Unterstützung im Umfeld",
+        "Lebensplanung, Kinderwunsch, Partnerschaft",
+        "Mögliche Folgen eines Ergebnisses (Familie, Beruf, Versicherungen)"
+      ]},
+      "explanation": "Prädiktive Diagnostik bei einer nicht behandelbaren Erkrankung braucht Zeit. Im Vordergrund stehen Motivation, Belastbarkeit und was das Ergebnis für ihr Leben bedeuten würde."
+    },
+    {
+      "stage": "pedigree",
+      "info": "Der Großvater väterlicherseits hatte ab etwa 50 „Zuckungen“ und starb mit 63 in einem Pflegeheim. Die Schwester des Vaters ist 52 und gesund. Lena hat einen jüngeren Bruder.",
+      "visual": {
+        "title": "Stammbaum der Familie",
+        "content": {"kind": "pedigree", "pedigree": {"people": [
+          {"id": "I-1", "sex": "male", "affected": true, "deceased": true, "label": "† 63 J."},
+          {"id": "I-2", "sex": "female"},
+          {"id": "II-1", "sex": "male", "affected": true, "father": "I-1", "mother": "I-2", "label": "Vater, 55 J."},
+          {"id": "II-2", "sex": "female"},
+          {"id": "II-3", "sex": "female", "father": "I-1", "mother": "I-2", "label": "52 J."},
+          {"id": "III-1", "sex": "female", "proband": true, "father": "II-1", "mother": "II-2", "label": "Lena, 28 J."},
+          {"id": "III-2", "sex": "male", "father": "II-1", "mother": "II-2", "label": "24 J."}
+        ]}}
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {"type": "inheritance", "expected": ["AD"]},
+      "explanation": "Vater-Sohn-Weitergabe schließt X-chromosomal und mitochondrial aus. Autosomal-dominant passt, die gesunde Tante kann die Anlage tragen und noch nicht erkrankt sein (altersabhängige Penetranz)."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist Lenas Risiko, die CAG-Expansion geerbt zu haben?",
+      "task": {"type": "risk", "label": "Anlageträgerin", "value": "1/2"},
+      "explanation": "Autosomal-dominant, Vater heterozygot: 50 %."
+    },
+    {
+      "stage": "counselling",
+      "question": "Welche Rahmenbedingungen gelten für die prädiktive Untersuchung?",
+      "task": {"type": "checklist", "points": [
+        "Genetische Beratung vor der Untersuchung und nach dem Ergebnis (GenDG)",
+        "Angemessene Bedenkzeit zwischen Beratung und Blutentnahme",
+        "Schriftliche Einwilligung, jederzeit widerrufbar; Recht auf Nichtwissen",
+        "Ergebnis persönlich mitteilen, Begleitperson anbieten, Nachbetreuung planen",
+        "Keine prädiktive Testung Minderjähriger auf eine Erkrankung, die erst im Erwachsenenalter beginnt"
+      ]},
+      "explanation": "Für Chorea Huntington gibt es etablierte Empfehlungen mit mehreren Gesprächen und psychologischer Begleitung. Das GenDG schreibt bei prädiktiven Untersuchungen die Beratung vor und nach der Untersuchung vor."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du nach Bedenkzeit und Einwilligung?",
+      "task": {"type": "tests", "required": ["repeat"]},
+      "explanation": "Bestimmt wird die Zahl der CAG-Repeats in HTT auf beiden Allelen (PCR-Fragmentlängenanalyse)."
+    },
+    {
+      "stage": "finding",
+      "info": "Ergebnis: 17 und 38 CAG-Repeats in HTT.",
+      "visual": {
+        "title": "HTT-CAG-Repeat-Bereiche",
+        "content": {"kind": "repeatRanges", "repeatRanges": {
+          "gene": "HTT",
+          "repeatUnit": "CAG",
+          "disease": "Chorea Huntington",
+          "ranges": [
+            {"min": 6, "max": 26, "category": "normal"},
+            {"min": 27, "max": 35, "category": "intermediate", "note": "nicht krank, Expansion bei Weitergabe möglich"},
+            {"min": 36, "max": 39, "category": "reducedPenetrance"},
+            {"min": 40, "category": "fullPenetrance"}
+          ],
+          "markers": [{"label": "Lena", "value": 38}, {"label": "Vater", "value": 44}]
+        }}
+      },
+      "question": "Wie ordnest du 38 CAG-Repeats ein?",
+      "task": {"type": "repeatCategory", "count": 38},
+      "explanation": "36 bis 39 Repeats: reduzierte Penetranz. Sie kann erkranken, eher später, muss es aber nicht. Das Ergebnis ist schwer zu vermitteln und braucht ausführliche Nachberatung."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was bedeutet das Ergebnis für ihre Kinder?",
+      "task": {"type": "choice", "options": [
+        {"text": "Jedes Kind erbt das Allel mit 38 Repeats mit 50 %; bei der Weitergabe kann es sich verlängern", "correct": true},
+        {"text": "Kein erhöhtes Risiko, weil die Penetranz reduziert ist", "note": "Das Allel wird mit 50 % weitergegeben und kann länger werden."},
+        {"text": "25 %, weil nur ein Allel verändert ist", "note": "Autosomal-dominant: 50 %."}
+      ]},
+      "explanation": "Bei der Weitergabe kann sich die Repeat-Zahl erhöhen (Antizipation), besonders über den Vater. Pränataldiagnostik und Präimplantationsdiagnostik können besprochen werden."
+    }
+  ],
+  "keyPoints": [
+    "HTT-CAG: bis 26 normal, 27–35 Grauzone, 36–39 reduzierte Penetranz, ab 40 volle Penetranz",
+    "Prädiktive Diagnostik nur mit Beratung vor und nach der Untersuchung und Bedenkzeit (GenDG)",
+    "Keine prädiktive Testung Minderjähriger auf spät beginnende Erkrankungen",
+    "Antizipation, vor allem bei väterlicher Weitergabe"
+  ]
+}

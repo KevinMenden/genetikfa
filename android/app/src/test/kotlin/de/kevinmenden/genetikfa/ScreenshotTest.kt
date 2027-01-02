@@ -104,4 +104,15 @@ class ScreenshotTest {
     @Test fun phoneVisual() = screen("phone-3-visualisierung") {
         RootScreen(container, initialTab = Tab.VISUALS, initialVisual = "example:example.acmg.frameshift")
     }
+
+    @Test fun cases() = shot("tablet-14-faelle", Tab.CASES)
+
+    @Test fun casePlayer() = screen("tablet-15-fall") {
+        RootScreen(container, initialTab = Tab.CASES, initialCase = "dmd-junge")
+    }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phoneCase() = screen("phone-4-fall") {
+        RootScreen(container, initialTab = Tab.CASES, initialCase = "pws-neugeborenes")
+    }
 }

@@ -17,6 +17,8 @@ class StudyRepository(private val db: AppDatabase, private val appVersion: Strin
             cards = db.cards().all().map { it.toRecord() },
             reviews = db.reviews().all().map { it.toRecord() },
             visuals = db.visuals().all().map { it.toRecord() },
+            cases = db.cases().all().map { it.toRecord() },
+            caseAttempts = db.cases().allAttempts().map { it.toRecord() },
         )
     }
 
@@ -68,6 +70,18 @@ class StudyRepository(private val db: AppDatabase, private val appVersion: Strin
             val d = MergeDecision.decide(existing?.modifiedAt?.instant(), v.modifiedAt)
             count(d)
             if (d != MergeDecision.SKIP) db.visuals().upsert(v.toEntity(book(v.bookID)))
+        }
+        for (c in export.cases.orEmpty()) {
+            val existing = db.cases().get(c.id)
+            val d = MergeDecision.decide(existing?.modifiedAt?.instant(), c.modifiedAt)
+            count(d)
+            if (d != MergeDecision.SKIP) db.cases().upsert(c.toEntity())
+        }
+        for (a in export.caseAttempts.orEmpty()) {
+            val existing = db.cases().attempt(a.id)
+            val d = MergeDecision.decide(existing?.modifiedAt?.instant(), a.modifiedAt)
+            count(d)
+            if (d != MergeDecision.SKIP) db.cases().upsertAttempt(a.toEntity())
         }
         ImportSummary(inserted, updated, skipped, unknown)
     }

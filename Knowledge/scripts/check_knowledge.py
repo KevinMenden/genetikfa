@@ -145,7 +145,56 @@ def check(root: Path = ROOT) -> tuple[list[str], list[str]]:
         if rel not in referenced_notes:
             errors.append(f"{rel}: wird in topics.json nicht verwendet")
 
+    check_cases(root, {t["id"]: t for t in topics.get("topics", [])}, codes, errors)
     return errors, warnings
+
+
+CASE_STATUSES = {"entwurf", "geprueft"}
+STAGES = {"presentation", "pedigree", "suspicion", "diagnostics", "finding", "counselling"}
+TASKS = {"checklist", "inheritance", "choice", "tests", "acmg", "risk", "repeatCategory"}
+
+
+def check_cases(root: Path, topics: dict, codes: set[int], errors: list[str]) -> None:
+    """Aufbau der Fälle in cases/. Die berechneten Antworten prüft CaseTest.kt (android/core)."""
+    folder = root / "cases"
+    if not folder.is_dir():
+        return
+    index = load_json(folder / "index.json", errors) or {}
+    listed = index.get("cases", [])
+    files = {p.stem for p in folder.glob("*.json") if p.name != "index.json"}
+    for cid in sorted(set(listed) - files):
+        errors.append(f"cases/index.json: {cid}.json fehlt")
+    for cid in sorted(files - set(listed)):
+        errors.append(f"cases/{cid}.json: fehlt in index.json")
+    if len(listed) != len(set(listed)):
+        errors.append("cases/index.json: doppelte Einträge")
+    for cid in sorted(files & set(listed)):
+        where = f"cases/{cid}.json"
+        c = load_json(folder / f"{cid}.json", errors)
+        if c is None:
+            continue
+        if c.get("id") != cid:
+            errors.append(f"{where}: id passt nicht zum Dateinamen")
+        if c.get("status") not in CASE_STATUSES:
+            errors.append(f"{where}: status muss {sorted(CASE_STATUSES)} sein")
+        topic = topics.get(c.get("topic"))
+        if topic is None:
+            errors.append(f"{where}: unbekanntes Thema {c.get('topic')!r}")
+        elif c.get("area") != topic.get("area"):
+            errors.append(f"{where}: Bereich {c.get('area')!r} passt nicht zum Thema ({topic.get('area')!r})")
+        for code in c.get("orpha", []):
+            if codes and code not in codes:
+                errors.append(f"{where}: ORPHA {code} nicht in diseases.json")
+        steps = c.get("steps") or []
+        if not steps:
+            errors.append(f"{where}: keine Schritte")
+        for i, st in enumerate(steps, 1):
+            if st.get("stage") not in STAGES:
+                errors.append(f"{where} Schritt {i}: unbekannte Stufe {st.get('stage')!r}")
+            if not st.get("question"):
+                errors.append(f"{where} Schritt {i}: Frage fehlt")
+            if (st.get("task") or {}).get("type") not in TASKS:
+                errors.append(f"{where} Schritt {i}: unbekannter Aufgabentyp")
 
 
 def main() -> int:

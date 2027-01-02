@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "id": "pws-neugeborenes",
+  "title": "Schlaffes Neugeborenes mit Trinkschwäche",
+  "topic": "imprinting-pws-as",
+  "area": "epigenetik",
+  "orpha": [739],
+  "status": "entwurf",
+  "teaser": "Ein Neugeborenes ist auffällig hypoton und muss über eine Sonde ernährt werden.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Konsil auf der Neonatologie: Mia, 5 Tage alt (erfundener Fall), reif geboren. Ausgeprägte Muskelhypotonie, schwacher Saugreflex, Ernährung über Magensonde. Die Mutter ist 39, der Vater 41 Jahre alt.",
+      "question": "Was fragst du und worauf achtest du bei der Untersuchung?",
+      "task": {"type": "checklist", "points": [
+        "Schwangerschaft: verminderte Kindsbewegungen, Fruchtwassermenge, Lage",
+        "Geburtsmaße und Verlauf seit der Geburt",
+        "Gesicht: mandelförmige Lidspalten, schmale Stirn, schmales Lippenrot",
+        "Genitale (Hypoplasie) und Hände/Füße",
+        "Familienanamnese, Blutsverwandtschaft, Alter der Eltern"
+      ]},
+      "explanation": "Schwere neonatale Hypotonie mit Trinkschwäche hat viele Ursachen. Pränatale Bewegungsarmut, typische Gesichtszüge und Genitalhypoplasie lenken den Verdacht auf ein Prader-Willi-Syndrom."
+    },
+    {
+      "stage": "suspicion",
+      "info": "Verminderte Kindsbewegungen in der Schwangerschaft. Mandelförmige Lidspalten, schmale Stirn, hypoplastische Labien. Reflexe abgeschwächt, aber auslösbar, keine Zungenfaszikulationen. Keine Auffälligkeiten in der Familie.",
+      "question": "Welche Diagnose ist am wahrscheinlichsten?",
+      "task": {"type": "choice", "options": [
+        {"text": "Prader-Willi-Syndrom", "correct": true},
+        {"text": "Spinale Muskelatrophie Typ 1", "note": "Wichtige Differenzialdiagnose, aber meist Areflexie und Zungenfaszikulationen, keine Dysmorphien."},
+        {"text": "Kongenitale myotone Dystrophie", "note": "Differenzialdiagnose; die Mutter wäre meist selbst (mild) betroffen."},
+        {"text": "Angelman-Syndrom", "note": "Neugeborene meist unauffällig; Entwicklungsstörung und Anfälle zeigen sich später."}
+      ]},
+      "explanation": "Neonatale Hypotonie, Trinkschwäche, typische Gesichtszüge und Genitalhypoplasie sind das klassische neonatale Bild des PWS. SMA und kongenitale myotone Dystrophie bleiben Differenzialdiagnosen."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du zuerst?",
+      "task": {"type": "tests", "required": ["methylation"], "acceptable": ["array"]},
+      "explanation": "Die Methylierungsanalyse in 15q11–q13 (z. B. MS-MLPA) erfasst Deletion, UPD und Imprintingdefekt, also über 99 % der Fälle. Ein Array erkennt nur die Deletion."
+    },
+    {
+      "stage": "finding",
+      "info": "MS-MLPA: nur mütterliches Methylierungsmuster in 15q11–q13, keine Deletion.",
+      "visual": {
+        "title": "Imprinting 15q11–q13",
+        "content": {"kind": "imprinting", "imprinting": {
+          "region": "15q11–q13",
+          "genes": [
+            {"name": "SNRPN", "expressedFrom": "paternal"},
+            {"name": "SNORD116", "expressedFrom": "paternal"},
+            {"name": "MAGEL2", "expressedFrom": "paternal"},
+            {"name": "UBE3A", "expressedFrom": "maternal"}
+          ],
+          "lossOfPaternal": "Prader-Willi-Syndrom",
+          "lossOfMaternal": "Angelman-Syndrom",
+          "mechanisms": [
+            {"type": "normal"},
+            {"type": "deletion", "parent": "paternal"},
+            {"type": "upd", "parent": "maternal"},
+            {"type": "imprintingDefect", "parent": "maternal"}
+          ]
+        }}
+      },
+      "question": "Welcher Mechanismus ist am wahrscheinlichsten?",
+      "task": {"type": "choice", "options": [
+        {"text": "Maternale uniparentale Disomie 15", "correct": true},
+        {"text": "Deletion 15q11–q13 auf dem väterlichen Chromosom", "note": "Die MS-MLPA zeigt keine Deletion."},
+        {"text": "Imprintingdefekt", "note": "Möglich, aber selten (wenige Prozent); erst nach Ausschluss einer UPD."}
+      ]},
+      "explanation": "Nur mütterliches Muster ohne Deletion: UPD oder Imprintingdefekt. Die maternale UPD ist viel häufiger (etwa ein Viertel aller PWS-Fälle) und tritt gehäuft bei höherem mütterlichem Alter auf (Trisomie-Rettung)."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Womit klärst du den Mechanismus?",
+      "task": {"type": "tests", "required": ["upd"], "acceptable": ["karyotype"]},
+      "explanation": "Mikrosatelliten-Analyse mit Proben beider Eltern weist die UPD nach. Ein Karyotyp kann eine seltene (Robertson-)Translokation als Ursache aufdecken."
+    },
+    {
+      "stage": "counselling",
+      "info": "Die Mikrosatelliten-Analyse bestätigt eine maternale UPD 15. Die Karyotypen der Eltern sind unauffällig.",
+      "question": "Wie hoch ist das Wiederholungsrisiko für die Eltern?",
+      "task": {"type": "choice", "options": [
+        {"text": "Unter 1 %", "correct": true},
+        {"text": "25 %", "note": "Das wäre ein autosomal-rezessiver Erbgang."},
+        {"text": "Bis zu 50 %", "note": "Gilt, wenn der Vater eine Deletion des Imprintingzentrums trägt, nicht bei UPD."}
+      ]},
+      "explanation": "Die UPD entsteht meist zufällig (Trisomie-Rettung). Bei unauffälligen Karyotypen ist das Wiederholungsrisiko sehr niedrig."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch in die Beratung?",
+      "task": {"type": "checklist", "points": [
+        "Ursache UPD und das niedrige Wiederholungsrisiko erklären",
+        "Verlauf: später Hyperphagie und Adipositasgefahr, Entwicklungsverzögerung",
+        "Wachstumshormontherapie und Ernährungsberatung früh einplanen",
+        "Multidisziplinäre Betreuung (Pädiatrie, Endokrinologie, Therapien)",
+        "Kontakt zu Selbsthilfe"
+      ]},
+      "explanation": "Die Beratung verbindet Ursache, Wiederholungsrisiko und Prognose mit konkreter Hilfe."
+    }
+  ],
+  "keyPoints": [
+    "Methylierungsanalyse zuerst: erfasst Deletion, UPD und Imprintingdefekt",
+    "Mechanismus klären: Deletion, UPD (Mikrosatelliten mit Elternproben), Imprintingdefekt",
+    "Wiederholungsrisiko hängt vom Mechanismus ab: Deletion und UPD unter 1 %, Imprintingzentrum-Deletion bis 50 %",
+    "Maternale UPD häufiger bei höherem mütterlichem Alter"
+  ]
+}

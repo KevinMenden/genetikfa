@@ -1,6 +1,7 @@
 package de.kevinmenden.genetikfa.data
 
 import de.kevinmenden.genetikfa.core.CardPhase
+import de.kevinmenden.genetikfa.core.GenetikJson
 import de.kevinmenden.genetikfa.core.Ink
 import de.kevinmenden.genetikfa.core.MemoryState
 import de.kevinmenden.genetikfa.core.Rating
@@ -39,6 +40,20 @@ fun VisualEntity.toRecord() = StudyExport.VisualRecord(
     id, title, specJson, bookId, highlightId, exampleId, noteText, favorite, createdAt.instant(), modifiedAt.instant(),
 )
 
+fun CaseEntity.toRecord() = StudyExport.CaseRecord(id, title, specJson, createdAt.instant(), modifiedAt.instant())
+
+fun CaseAttemptEntity.toRecord() = StudyExport.CaseAttemptRecord(
+    id, caseId, CaseSteps.decode(stepsJson), startedAt.instant(), finishedAt?.instant(), modifiedAt.instant(),
+)
+
+/** Schrittergebnisse eines Durchgangs als JSON (in der Datenbank) */
+object CaseSteps {
+    private val serializer = kotlinx.serialization.builtins.ListSerializer(StudyExport.CaseStepRecord.serializer())
+    fun decode(json: String): List<StudyExport.CaseStepRecord> =
+        runCatching { GenetikJson.decodeFromString(serializer, json) }.getOrDefault(emptyList())
+    fun encode(steps: List<StudyExport.CaseStepRecord>): String = GenetikJson.encodeToString(serializer, steps)
+}
+
 // Import
 
 /** Handschrift aus dem Export hat Vorrang; fehlt sie (z. B. Export von iOS), bleibt die vorhandene erhalten. */
@@ -59,4 +74,10 @@ fun StudyExport.ReviewRecord.toEntity() = ReviewEntity(id, cardID, rating.value,
 
 fun StudyExport.VisualRecord.toEntity(bookId: String?) = VisualEntity(
     id, title, spec, bookId, highlightID, exampleID, noteText, favorite, createdAt.toEpochMilli(), modifiedAt.toEpochMilli(),
+)
+
+fun StudyExport.CaseRecord.toEntity() = CaseEntity(id, title, spec, createdAt.toEpochMilli(), modifiedAt.toEpochMilli())
+
+fun StudyExport.CaseAttemptRecord.toEntity() = CaseAttemptEntity(
+    id, caseID, CaseSteps.encode(steps), startedAt.toEpochMilli(), finishedAt?.toEpochMilli(), modifiedAt.toEpochMilli(),
 )

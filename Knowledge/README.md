@@ -10,6 +10,7 @@ Plattformneutrale Wissensbasis (JSON und Markdown, UTF-8, ohne Kommentare). Die 
 | `notes/<id>.md` | Eigene deutsche Themennotizen mit Kopf (`id`, `title`, `status`, `sources`) |
 | `orphanet/diseases.json` | 8.494 Erkrankungen aus Orphanet: deutsche Namen und Definitionen, Erbgang, Beginn, Prävalenz, Gene, OMIM-Nummern |
 | `trusted-sites.json` | Seiten, die die spätere Websuche („Tiefer gehen“) verwenden darf |
+| `cases/<id>.json` | Erfundene Patientenfälle für das Falltraining (Android), Liste in `cases/index.json`; Aufbau in `android/core/.../cases/CaseSpec.kt`, berechnete Antworten prüft `CaseTest.kt` |
 | `context-cases.json` | Gemeinsame Testfälle für die Themenauswahl (Python und Android) |
 | `scripts/` | `build_orphanet.py` (Orphanet neu erzeugen), `build_context.py` (Referenz für den Prompt), `check_knowledge.py` (Prüfung), Tests |
 
@@ -50,3 +51,10 @@ Diese Angaben muss die App in den Einstellungen anzeigen (maschinenlesbar in `or
 - **Orphanet:** Orphadata: Free access data from Orphanet. © INSERM 1999. Verfügbar unter https://www.orphadata.com. Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Für GenetikFA gekürzt und in ein eigenes Format umgewandelt; die Datenversion steht in `diseases.json` unter `source.release`. Orphanet-Daten ersetzen keine ärztliche Beurteilung.
 - **Themennotizen und Themenliste:** eigene Texte für GenetikFA. Die Gliederung folgt den Weiterbildungsinhalten der (Muster-)Weiterbildungsordnung der Bundesärztekammer; Wortlaut nicht übernommen.
 - Bewusst **nicht** eingebaut, nur verlinkt oder später über die Websuche gelesen: GeneReviews (nur nichtkommerzielle Nutzung, keine Änderungen), OMIM (Lizenz nötig), AWMF-Leitlinien (urheberrechtlich geschützt).
+
+## Fälle
+
+- Nur erfundene Patienten, kein Buchtext, keine Übernahmen aus GeneReviews, OMIM oder AWMF. Status `entwurf` oder `geprueft` wie bei den Notizen.
+- Schritte: `presentation`, `pedigree`, `suspicion`, `diagnostics`, `finding`, `counselling`. Aufgaben: `checklist` (Selbstkontrolle), `inheritance`, `choice`, `tests` (Kennungen aus `DiagnosticTest`), `acmg`, `risk`, `repeatCategory`.
+- Wo es geht, rechnet die App die Lösung selbst aus der Visualisierung des Schritts (oder der letzten davor). Angaben wie `expected` oder `value` dienen nur der Kontrolle: `CaseTest.kt` schlägt fehl, wenn sie nicht zur Rechnung passen.
+- Neuer Fall: Datei anlegen, in `cases/index.json` eintragen, `python3 Knowledge/scripts/check_knowledge.py` und `cd android/core && ../gradlew test` ausführen.
