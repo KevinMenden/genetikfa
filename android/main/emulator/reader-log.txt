@@ -1,0 +1,11 @@
+--------- beginning of main
+01-02 11:19:39.769  1574  2746 W chromium: [0102/111939.769761:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 11:19:39.769  1574  2746 W chromium: 
+01-02 11:19:41.539  2706  2857 I chromium: [0102/111941.528782:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:19:41.540  2706  2857 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:19:41.756  2706  2864 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:19:42.872  2866  2929 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 11:19:42.873  2866  2929 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 11:19:43.355  2706  2706 D Reader  : Kapitel geladen: OEBPS/kap1.xhtml
+01-02 11:19:43.421  2706  2706 D Reader  : Skript bereit
+01-02 11:19:43.485  2706  2706 D Reader  : Markierungen gesetzt: 2/2
