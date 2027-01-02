@@ -1,0 +1,15 @@
+--------- beginning of main
+01-02 07:20:17.414  2176  2419 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 07:20:17.418  2176  2419 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 07:20:17.593  2176  2442 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 07:20:17.630  2176  2453 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.kevinmenden.genetikfa.debug/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 07:20:17.630  2176  2453 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 07:20:17.994  1519  2471 W chromium: [0102/072017.994814:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 07:20:17.994  1519  2471 W chromium: 
+01-02 07:20:19.023  2462  2500 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 07:20:19.023  2462  2500 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 07:20:19.261  2176  2176 D Reader  : Kapitel geladen: OEBPS/kap1.xhtml
+01-02 07:20:19.293  2176  2176 D Reader  : Skript bereit
+01-02 07:20:19.319  2176  2176 D Reader  : Markierungen gesetzt: 2/2
+01-02 07:20:19.937  1519  2643 W chromium: [0102/072019.937407:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 07:20:19.937  1519  2643 W chromium: 
