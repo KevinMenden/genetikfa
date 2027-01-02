@@ -1,6 +1,6 @@
 # Android: main
 
-Lauf 36, Commit 5a39f7c
+Lauf 39, Commit f457ae0
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
