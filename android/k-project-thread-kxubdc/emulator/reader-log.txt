@@ -1,0 +1,15 @@
+--------- beginning of main
+01-02 11:32:24.125  1505  2640 W chromium: [0102/113224.125207:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 11:32:24.125  1505  2640 W chromium: 
+01-02 11:32:25.881  1505  2718 W chromium: [0102/113225.881575:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 11:32:25.881  1505  2718 W chromium: 
+01-02 11:32:27.984  2680  2856 I chromium: [0102/113227.978312:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:32:27.986  2680  2856 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:32:28.512  2680  2888 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:32:30.918  2893  2948 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 11:32:30.918  2893  2948 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 11:32:31.158  2893  3077 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 11:32:31.182  2893  3077 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 11:32:31.239  2680  2680 D Reader  : Kapitel geladen: OEBPS/kap1.xhtml
+01-02 11:32:31.378  2680  2680 D Reader  : Skript bereit
+01-02 11:32:31.705  2680  2680 D Reader  : Markierungen gesetzt: 2/2
