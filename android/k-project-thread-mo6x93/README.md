@@ -1,6 +1,6 @@
 # Android: k/project-thread-mo6x93
 
-Lauf 67, Commit 7e128e5
+Lauf 70, Commit a0adb90
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
