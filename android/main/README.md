@@ -1,6 +1,6 @@
 # Android: main
 
-Lauf 44, Commit 978a82c
+Lauf 49, Commit f18e3ad
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
@@ -13,6 +13,7 @@ Lauf 44, Commit 978a82c
 ![tablet-13-ki](tablet-13-ki.png)
 ![tablet-14-faelle](tablet-14-faelle.png)
 ![tablet-15-fall](tablet-15-fall.png)
+![tablet-16-pruefungsmodus](tablet-16-pruefungsmodus.png)
 ![tablet-2-bibliothek](tablet-2-bibliothek.png)
 ![tablet-3-karten](tablet-3-karten.png)
 ![tablet-4-notizen](tablet-4-notizen.png)

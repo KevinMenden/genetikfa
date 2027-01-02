@@ -1,6 +1,0 @@
---------- beginning of main
-01-02 09:07:48.910  1328  2026 W chromium: [0102/090748.910092:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
-01-02 09:08:02.144  1548  2833 W chromium: [0102/090802.144544:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
-01-02 09:08:02.144  1548  2833 W chromium: 
-01-02 09:08:21.523  1548  3767 W chromium: [0102/090821.523067:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
-01-02 09:08:21.523  1548  3767 W chromium: 
