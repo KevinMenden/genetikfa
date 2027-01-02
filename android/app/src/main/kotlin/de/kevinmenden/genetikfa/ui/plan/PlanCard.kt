@@ -86,8 +86,8 @@ fun PlanCard(
             }
             day.reading?.let { r ->
                 val book = plan.book
-                Goal(r.done, "Im Buch lesen bis ${percent(r.targetProgress)}",
-                    "Jetzt bei ${percent(r.currentProgress)} · heute +${percentFine(r.targetProgress - r.startProgress)}",
+                Goal(r.done, "Im Buch lesen bis ${percentFine(r.targetProgress)}",
+                    "Jetzt bei ${percentFine(r.currentProgress)} · heute +${percentFine(r.targetProgress - r.startProgress)}",
                     "Lesen") { book?.let { onOpenBook(it.id) } }
             }
         }
