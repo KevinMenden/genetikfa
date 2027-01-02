@@ -118,4 +118,29 @@ interface VisualDao {
     @Delete suspend fun delete(visual: VisualEntity)
 }
 
+@Dao
+interface CaseDao {
+    @Query("SELECT * FROM cases ORDER BY modifiedAt DESC")
+    fun observeAll(): Flow<List<CaseEntity>>
+
+    @Query("SELECT * FROM cases")
+    suspend fun all(): List<CaseEntity>
+
+    @Query("SELECT * FROM cases WHERE id = :id")
+    suspend fun get(id: String): CaseEntity?
+
+    @Upsert suspend fun upsert(case: CaseEntity)
+
+    @Query("SELECT * FROM case_attempts ORDER BY startedAt DESC")
+    fun observeAttempts(): Flow<List<CaseAttemptEntity>>
+
+    @Query("SELECT * FROM case_attempts")
+    suspend fun allAttempts(): List<CaseAttemptEntity>
+
+    @Query("SELECT * FROM case_attempts WHERE id = :id")
+    suspend fun attempt(id: String): CaseAttemptEntity?
+
+    @Upsert suspend fun upsertAttempt(attempt: CaseAttemptEntity)
+}
+
 data class FirstReview(val cardId: String, val firstReviewedAt: Long)

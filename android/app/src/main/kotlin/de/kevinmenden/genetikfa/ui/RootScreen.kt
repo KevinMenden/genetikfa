@@ -3,6 +3,7 @@ package de.kevinmenden.genetikfa.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoGraph
 import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.MedicalServices
 import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.WbSunny
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import de.kevinmenden.genetikfa.AppContainer
 import de.kevinmenden.genetikfa.ui.cards.CardsScreen
+import de.kevinmenden.genetikfa.ui.cases.CasesScreen
 import de.kevinmenden.genetikfa.ui.cards.ReviewScreen
 import de.kevinmenden.genetikfa.ui.reader.ReaderScreen
 import de.kevinmenden.genetikfa.ui.reader.ReaderTarget
@@ -33,6 +35,7 @@ enum class Tab(val key: String, val label: String, val icon: ImageVector) {
     CARDS("cards", "Karten", Icons.Outlined.Style),
     NOTES("notes", "Notizen", Icons.Outlined.EditNote),
     VISUALS("visuals", "Visualisierungen", Icons.Outlined.AutoGraph),
+    CASES("cases", "Fälle", Icons.Outlined.MedicalServices),
 }
 
 /** Hauptnavigation: auf dem Tablet als Leiste links, auf dem Handy unten. */
@@ -45,6 +48,7 @@ fun RootScreen(
     initiallyReviewing: Boolean = false,
     initialVisual: String? = null,
     initiallyCreatingVisual: Boolean = false,
+    initialCase: String? = null,
 ) {
     var tab by rememberSaveable { mutableStateOf(initialTab) }
     var showData by rememberSaveable { mutableStateOf(initiallyShowData) }
@@ -74,6 +78,7 @@ fun RootScreen(
             Tab.NOTES -> NotesScreen(container, onOpenReader = { reader = it })
             Tab.VISUALS -> VisualsScreen(container, initialVisual, initiallyCreatingVisual,
                 onOpenPassage = { reader = ReaderTarget(it.bookId, it.id) })
+            Tab.CASES -> CasesScreen(container, initialCase)
         }
     }
     if (showData) DataScreen(container, onDismiss = { showData = false })

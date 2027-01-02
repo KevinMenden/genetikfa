@@ -92,3 +92,27 @@ data class VisualEntity(
     val createdAt: Long,
     val modifiedAt: Long,
 )
+
+/** Eigener oder KI-Fall (eingebaute Fälle kommen aus den Assets, Knowledge/cases) */
+@Entity(tableName = "cases")
+data class CaseEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    /** CaseSpec als JSON-Text, unverändert gespeichert */
+    val specJson: String,
+    val createdAt: Long,
+    val modifiedAt: Long,
+)
+
+/** Ein Durchgang durch einen Fall (eingebaut oder eigener) */
+@Entity(tableName = "case_attempts", indices = [Index("caseId")])
+data class CaseAttemptEntity(
+    @PrimaryKey val id: String,
+    val caseId: String,
+    /** Ergebnisse je Schritt: JSON-Liste von StudyExport.CaseStepRecord */
+    val stepsJson: String,
+    val startedAt: Long,
+    /** null = noch nicht fertig */
+    val finishedAt: Long?,
+    val modifiedAt: Long,
+)

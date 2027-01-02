@@ -5,17 +5,20 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
  * Versionen:
  * 1 = App 0.5 (Bücher, Markierungen mit Strichen, Karten, Wiederholungen, Visualisierungen)
+ * 2 = Falltraining (+ cases, case_attempts)
  *
  * Neue Version: Entities ändern, `version` erhöhen, Migration unten ergänzen (oder AutoMigration),
  * Schema-Datei unter app/schemas einchecken, Test in MigrationTest. Nie destruktiv migrieren.
  */
 @Database(
-    entities = [BookEntity::class, HighlightEntity::class, CardEntity::class, ReviewEntity::class, VisualEntity::class],
-    version = 1,
+    entities = [BookEntity::class, HighlightEntity::class, CardEntity::class, ReviewEntity::class, VisualEntity::class,
+        CaseEntity::class, CaseAttemptEntity::class],
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -24,12 +27,23 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun cards(): CardDao
     abstract fun reviews(): ReviewDao
     abstract fun visuals(): VisualDao
+    abstract fun cases(): CaseDao
 
     companion object {
         const val NAME = "genetikfa.db"
 
         /** Alle Migrationen in Reihenfolge. Hier ergänzen, nie entfernen. */
-        val MIGRATIONS: Array<Migration> = arrayOf()
+        val MIGRATIONS: Array<Migration> = arrayOf(
+            object : Migration(1, 2) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("CREATE TABLE IF NOT EXISTS `cases` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `specJson` TEXT NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `modifiedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS `case_attempts` (`id` TEXT NOT NULL, `caseId` TEXT NOT NULL, `stepsJson` TEXT NOT NULL, " +
+                        "`startedAt` INTEGER NOT NULL, `finishedAt` INTEGER, `modifiedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_case_attempts_caseId` ON `case_attempts` (`caseId`)")
+                }
+            },
+        )
 
         fun build(context: Context, name: String = NAME): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, name)

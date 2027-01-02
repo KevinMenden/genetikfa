@@ -16,7 +16,9 @@ class Knowledge(
     /** Liest eine Datei relativ zu `Knowledge/` (Notizen), null wenn sie fehlt */
     private val readFile: (String) -> String?,
 ) {
-    @Serializable data class Topics(val version: Int = 1, val topics: List<Topic> = emptyList())
+    @Serializable data class Topics(val version: Int = 1, val areas: List<Area> = emptyList(), val topics: List<Topic> = emptyList())
+
+    @Serializable data class Area(val id: String, val title: String)
 
     @Serializable
     data class Topic(
@@ -124,6 +126,9 @@ class Knowledge(
         val t = matchTopics(query)
         return Match(t, matchDiseases(query, t))
     }
+
+    /** Text der Themennotiz ohne Kopf, null wenn es keine gibt */
+    fun note(topicId: String): String? = topics.topics.firstOrNull { it.id == topicId }?.let(::noteBody)
 
     private fun noteBody(topic: Topic): String? {
         val path = topic.note ?: return null

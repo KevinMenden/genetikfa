@@ -6,6 +6,8 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import de.kevinmenden.genetikfa.core.GenetikJson
 import de.kevinmenden.genetikfa.core.Knowledge
+import de.kevinmenden.genetikfa.core.cases.CaseIndex
+import de.kevinmenden.genetikfa.core.cases.CaseSpec
 import de.kevinmenden.genetikfa.core.visuals.SpendingLedger
 import de.kevinmenden.genetikfa.core.visuals.VisualGeneration
 import de.kevinmenden.genetikfa.core.visuals.VisualGenerator
@@ -99,9 +101,10 @@ class AiSettings(context: Context) {
 
 /** Referenzwissen aus den Assets (Ordner Knowledge/ im Repo), einmal geladen */
 class KnowledgeBase(private val context: Context) {
-    val knowledge: Knowledge by lazy {
-        Knowledge.load { path -> runCatching { context.assets.open(path).bufferedReader().use { it.readText() } }.getOrNull() }
-    }
+    private fun read(path: String): String? = runCatching { context.assets.open(path).bufferedReader().use { it.readText() } }.getOrNull()
+    val knowledge: Knowledge by lazy { Knowledge.load(::read) }
+    /** Eingebaute Fälle (Knowledge/cases) */
+    val cases: List<CaseSpec> by lazy { CaseIndex.loadAll(::read) }
     val orphanetAttribution: String? get() = knowledge.diseases.license?.attribution
     val diseaseCount: Int get() = knowledge.diseases.diseases.size
     val topicCount: Int get() = knowledge.topics.topics.size

@@ -6,6 +6,7 @@ import de.kevinmenden.genetikfa.core.Ink
 import de.kevinmenden.genetikfa.core.InkStroke
 import de.kevinmenden.genetikfa.core.MemoryState
 import de.kevinmenden.genetikfa.core.Rating
+import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.TextAnchor
 import de.kevinmenden.genetikfa.core.visuals.VisualExamples
 import java.time.Duration
@@ -73,5 +74,13 @@ object DemoData {
                 bookId = if (ex.id == "example.pedigree.ad") book.id else null, highlightId = if (ex.id == "example.pedigree.ad") "DEMO-HL-0" else null,
                 exampleId = ex.id, noteText = "", favorite = ex.id.contains("bayes"), createdAt = t, modifiedAt = t))
         }
+        // Falltraining: ein begonnener und ein abgeschlossener Durchgang
+        db.cases().upsertAttempt(CaseAttemptEntity("DEMO-CASE-1", "dmd-junge", CaseSteps.encode(listOf(
+            StudyExport.CaseStepRecord(0, "partial", 0.6, "Meilensteine, Familie · 3 von 5 Punkten"),
+            StudyExport.CaseStepRecord(1, "right", 1.0, "Autosomal-rezessiv, X-chromosomal-rezessiv"),
+        )), t - 600_000L, null, t - 300_000L))
+        db.cases().upsertAttempt(CaseAttemptEntity("DEMO-CASE-2", "huntington-praediktiv", CaseSteps.encode(
+            (0 until 7).map { StudyExport.CaseStepRecord(it, if (it == 5) "wrong" else "right", if (it == 5) 0.0 else 1.0) },
+        ), t - 86_400_000L, t - 86_000_000L, t - 86_000_000L))
     }
 }
