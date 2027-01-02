@@ -1,0 +1,9 @@
+--------- beginning of main
+01-02 11:38:59.550  2847  3038 I chromium: [0102/113859.545702:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:38:59.553  2847  3038 I chromium: [0102/113859.553969:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 11:39:00.038  2847  3062 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 11:39:02.067  3095  3118 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 11:39:02.067  3095  3118 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 11:39:02.526  2847  2847 D Reader  : Kapitel geladen: OEBPS/kap1.xhtml
+01-02 11:39:02.553  2847  2847 D Reader  : Skript bereit
+01-02 11:39:02.581  2847  2847 D Reader  : Markierungen gesetzt: 2/2
