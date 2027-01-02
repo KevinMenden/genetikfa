@@ -22,4 +22,7 @@ tasks.test {
     useJUnit()
     // Gemeinsame Testdaten mit der Swift-Version (Tests/Fixtures im Repo)
     systemProperty("fixtures", rootDir.resolve("../../Tests/Fixtures").absolutePath)
+    // Tests lesen Knowledge/ und Tests/Fixtures: bei Änderungen dort neu ausführen
+    inputs.dir(rootDir.resolve("../../Knowledge"))
+    inputs.dir(rootDir.resolve("../../Tests/Fixtures"))
 }

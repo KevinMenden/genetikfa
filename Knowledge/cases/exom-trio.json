@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "exom-trio",
+  "title": "Entwicklungsverzögerung ohne Diagnose",
+  "topic": "ngs",
+  "area": "molekular",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Ein Kleinkind entwickelt sich verzögert; bisherige Untersuchungen blieben ohne Befund.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Ben, 2 Jahre (erfundener Fall): freies Laufen mit 22 Monaten, noch keine Worte, leichte Gesichtsauffälligkeiten. Ein Mikroarray und die Fragiles-X-Untersuchung waren unauffällig. Die Eltern sind gesund und nicht verwandt.",
+      "question": "Welche Untersuchung schlägst du vor?",
+      "task": {"type": "tests", "required": ["exome"], "acceptable": ["genome"]},
+      "explanation": "Bei Entwicklungsstörung ohne Diagnose nach unauffälligem Array ist eine Trio-Exom- oder Genomsequenzierung (Kind und Eltern) der nächste Schritt. Das Trio findet de-novo-Varianten schnell."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was besprichst du vor der Exomsequenzierung?",
+      "task": {"type": "checklist", "points": [
+        "Chancen: eine Diagnose wird in etwa jedem dritten Fall gefunden",
+        "Möglicher Ausgang: Diagnose, unklare Varianten (VUS) oder kein Befund",
+        "Zusatzbefunde: ob die Eltern über behandelbare Befunde informiert werden möchten",
+        "Elternschaft kann sich unerwartet zeigen",
+        "Schriftliche Einwilligung nach GenDG"
+      ]},
+      "explanation": "Die Einwilligung muss klären, welche Befunde mitgeteilt werden."
+    },
+    {
+      "stage": "finding",
+      "info": "Trio-Exom: heterozygote Missense-Variante in einem Gen für Entwicklungsstörungen, bei beiden Eltern nicht vorhanden (Elternschaft bestätigt), in Populationsdatenbanken nicht gefunden, in einer funktionell wichtigen Domäne, Vorhersageprogramme schädlich.",
+      "visual": {
+        "title": "ACMG: de-novo-Missense-Variante",
+        "content": {"kind": "acmg", "acmg": {
+          "variant": "Missense-Variante, de novo (erfunden)",
+          "criteria": ["PS2", "PM1", "PM2_Supporting", "PP3"]
+        }}
+      },
+      "question": "Welche ACMG-Klasse hat die Variante?",
+      "task": {"type": "acmg", "expectedClass": 4},
+      "explanation": "PS2 (de novo, Elternschaft bestätigt), PM1 (kritische Domäne), PM2 als unterstützend und PP3: ein starkes, ein mittleres und zwei unterstützende Kriterien ergeben wahrscheinlich pathogen."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Wiederholungsrisiko für die Eltern?",
+      "task": {"type": "choice", "options": [
+        {"text": "Gering, aber wegen eines möglichen Keimzellmosaiks etwa 1 bis 2 %", "correct": true},
+        {"text": "50 %", "note": "Die Variante stammt von keinem Elternteil."},
+        {"text": "0 %", "note": "Ein Keimzellmosaik bei einem Elternteil ist nicht auszuschließen."}
+      ]},
+      "explanation": "Bei de-novo-Varianten wird meist ein Wiederholungsrisiko von etwa 1–2 % genannt."
+    }
+  ],
+  "keyPoints": [
+    "Nach unauffälligem Array: Trio-Exom oder -Genom",
+    "De novo mit bestätigter Elternschaft = PS2",
+    "Einwilligung vorab: VUS, Zusatzbefunde, Elternschaft",
+    "Wiederholungsrisiko bei de novo etwa 1–2 % (Keimzellmosaik)"
+  ]
+}

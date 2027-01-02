@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "id": "mukoviszidose-paar",
+  "title": "Kinderwunsch, Schwester mit Mukoviszidose",
+  "topic": "mukoviszidose",
+  "area": "stoffwechsel",
+  "orpha": [586],
+  "status": "entwurf",
+  "teaser": "Ein Paar plant ein Kind; die Schwester des Mannes ist erkrankt.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Tim (31) und Sara (29), erfundenes Paar, planen ihr erstes Kind. Tims Schwester hat Mukoviszidose (CFTR: F508del homozygot). Beide sind gesund und nicht miteinander verwandt.",
+      "question": "Was klärst du im ersten Gespräch?",
+      "task": {"type": "checklist", "points": [
+        "Befund der Schwester (welche CFTR-Varianten) anfordern",
+        "Stammbaum beider Partner, Blutsverwandtschaft",
+        "Herkunft der Partnerin (Trägerhäufigkeit je nach Bevölkerung)",
+        "Was das Paar wissen möchte und wie es mit einem Ergebnis umgehen würde",
+        "Zeitpunkt: vor einer Schwangerschaft bleiben mehr Möglichkeiten"
+      ]},
+      "explanation": "Die familiären Varianten machen eine gezielte Untersuchung möglich. Herkunft und Blutsverwandtschaft bestimmen das Risiko der Partnerin."
+    },
+    {
+      "stage": "pedigree",
+      "visual": {
+        "title": "Stammbaum",
+        "content": {"kind": "pedigree", "pedigree": {"people": [
+          {"id": "I-1", "sex": "male"},
+          {"id": "I-2", "sex": "female"},
+          {"id": "II-1", "sex": "female", "affected": true, "father": "I-1", "mother": "I-2", "label": "Schwester"},
+          {"id": "II-2", "sex": "male", "proband": true, "father": "I-1", "mother": "I-2", "label": "Tim"},
+          {"id": "II-3", "sex": "female", "label": "Sara"}
+        ], "partners": [["II-2", "II-3"]]}}
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {"type": "inheritance", "expected": ["AR"]},
+      "explanation": "Eine betroffene Tochter gesunder Eltern: autosomal-rezessiv. X-chromosomal-rezessiv ist ausgeschlossen, weil ihr Vater gesund ist."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie wahrscheinlich ist Tim Anlageträger?",
+      "task": {"type": "risk", "label": "Tim Anlageträger", "value": "2/3"},
+      "explanation": "Beide Eltern sind Anlageträger. Von den drei möglichen Genotypen eines gesunden Kindes (AA, Aa, aA) sind zwei heterozygot: 2/3."
+    },
+    {
+      "stage": "counselling",
+      "info": "Die Trägerhäufigkeit für CF in Mitteleuropa liegt bei etwa 1/25.",
+      "question": "Wie hoch ist das Risiko für ein erkranktes Kind, bevor jemand getestet wird?",
+      "task": {"type": "risk", "label": "Erkranktes Kind", "value": "1/150"},
+      "explanation": "2/3 (Tim) × 1/25 (Sara) × 1/4 = 1/150."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchungen bietest du an?",
+      "task": {"type": "tests", "required": ["targeted"], "acceptable": ["singleGene", "panel"]},
+      "explanation": "Tim wird gezielt auf die familiäre Variante F508del untersucht. Ist er Anlageträger, folgt bei Sara eine CFTR-Analyse (Sequenzierung des Gens oder ein Panel)."
+    },
+    {
+      "stage": "finding",
+      "info": "Tim trägt F508del heterozygot. Bei Sara findet die Sequenzierung von CFTR keine pathogene Variante.",
+      "question": "Was sagst du dem Paar zum Risiko?",
+      "task": {"type": "choice", "options": [
+        {"text": "Das Risiko sinkt deutlich, ist aber nicht null, weil nicht jede Variante erfasst wird", "correct": true},
+        {"text": "Ein erkranktes Kind ist ausgeschlossen", "note": "Ein Restrisiko bleibt (nicht erfasste Varianten, z. B. tief intronisch)."},
+        {"text": "Das Risiko bleibt 1/150", "note": "Der unauffällige Befund bei Sara senkt ihr Trägerrisiko stark."}
+      ]},
+      "explanation": "Ein unauffälliges Ergebnis senkt das Trägerrisiko der Partnerin auf einen kleinen Rest. Diesen Rest ehrlich benennen."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch in die Beratung?",
+      "task": {"type": "checklist", "points": [
+        "Kinder sind mit 1/2 Anlageträger wie Tim, erkranken aber nicht",
+        "Angehörige von Tim können sich testen lassen (Kaskadentestung)",
+        "Mukoviszidose ist Teil des Neugeborenenscreenings",
+        "Hätten beide Varianten: Optionen wie Pränatal- oder Präimplantationsdiagnostik",
+        "Schriftlicher Befund mit Restrisiko"
+      ]},
+      "explanation": "Eine gute Beratung ordnet Zahlen ein und nennt die Optionen, ohne eine Entscheidung vorzugeben (nichtdirektiv)."
+    }
+  ],
+  "keyPoints": [
+    "Gesunde Geschwister eines AR-Betroffenen sind mit 2/3 Anlageträger",
+    "Kindrisiko = Trägerrisiko Partner 1 × Trägerrisiko Partner 2 × 1/4",
+    "Erst die familiäre Variante gezielt testen, dann den Partner",
+    "Unauffälliger Befund: Restrisiko bleibt"
+  ]
+}

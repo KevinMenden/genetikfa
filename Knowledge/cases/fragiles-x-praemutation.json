@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "fragiles-x-praemutation",
+  "title": "Bruder mit geistiger Behinderung",
+  "topic": "fragiles-x",
+  "area": "syndromologie",
+  "orpha": [908],
+  "status": "entwurf",
+  "teaser": "Eine junge Frau möchte wissen, was die Diagnose ihres Bruders für ihre Kinder bedeutet.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Anna, 30 Jahre (erfundener Fall), wünscht sich Kinder. Bei ihrem Bruder (26, geistige Behinderung, Autismus-Merkmale) wurde ein Fragiles-X-Syndrom mit Vollmutation in FMR1 gesichert. Ihr Großvater mütterlicherseits hat seit einigen Jahren ein Zittern und Gangunsicherheit.",
+      "question": "Was willst du wissen?",
+      "task": {"type": "checklist", "points": [
+        "Befund des Bruders (Repeatzahl, Methylierung)",
+        "Stammbaum der mütterlichen Linie",
+        "Zyklus und Fruchtbarkeit (Hinweis auf vorzeitige Ovarialinsuffizienz)",
+        "Neurologische Symptome bei älteren Verwandten (Großvater)",
+        "Kinderwunsch und Zeitplanung"
+      ]},
+      "explanation": "Die Mutter eines Sohnes mit Vollmutation trägt mindestens eine Prämutation. Zittern und Ataxie beim Großvater passen zu FXTAS bei Prämutation."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du bei Anna?",
+      "task": {"type": "tests", "required": ["repeat"], "acceptable": ["targeted"]},
+      "explanation": "Bestimmt wird die Zahl der CGG-Repeats in FMR1 (PCR, bei großen Allelen TP-PCR oder Southern-Blot)."
+    },
+    {
+      "stage": "finding",
+      "info": "Ergebnis: 30 und 85 CGG-Repeats in FMR1.",
+      "visual": {
+        "title": "FMR1-CGG-Repeat-Bereiche",
+        "content": {"kind": "repeatRanges", "repeatRanges": {
+          "gene": "FMR1",
+          "repeatUnit": "CGG",
+          "disease": "Fragiles-X-Syndrom",
+          "ranges": [
+            {"min": 5, "max": 44, "category": "normal"},
+            {"min": 45, "max": 54, "category": "intermediate"},
+            {"min": 55, "max": 200, "category": "premutation", "note": "FXPOI, FXTAS; bei mütterlicher Weitergabe Expansion möglich"},
+            {"min": 201, "category": "fullMutation"}
+          ],
+          "markers": [{"label": "Anna", "value": 85}]
+        }}
+      },
+      "question": "Wie ordnest du 85 CGG-Repeats ein?",
+      "task": {"type": "repeatCategory", "count": 85},
+      "explanation": "55 bis 200 Repeats: Prämutation. Anna ist Anlageträgerin."
+    },
+    {
+      "stage": "counselling",
+      "question": "Mit welcher Wahrscheinlichkeit erbt ein Kind Annas Allel mit 85 Repeats?",
+      "task": {"type": "risk", "label": "Kind erbt das veränderte Allel", "value": "1/2"},
+      "explanation": "Jedes Kind erhält eines ihrer beiden X-Chromosomen: 1/2."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was passiert mit dem Allel bei der Weitergabe?",
+      "task": {"type": "choice", "options": [
+        {"text": "Es kann sich bei mütterlicher Weitergabe zur Vollmutation verlängern; das Risiko steigt mit der Repeatzahl und ist bei 85 hoch", "correct": true},
+        {"text": "Prämutationen bleiben immer stabil", "note": "Über die Mutter sind Prämutationen instabil."},
+        {"text": "Verlängerungen gibt es nur über den Vater", "note": "Umgekehrt: Väter geben die Prämutation meist unverändert an alle Töchter weiter."}
+      ]},
+      "explanation": "Die Expansion zur Vollmutation geschieht praktisch nur bei mütterlicher Weitergabe. Söhne mit Vollmutation sind betroffen, Töchter je nach X-Inaktivierung oft milder."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was besprichst du außerdem?",
+      "task": {"type": "checklist", "points": [
+        "Risiko für vorzeitige Ovarialinsuffizienz (FXPOI), Familienplanung nicht zu lange aufschieben",
+        "Risiko für FXTAS im höheren Alter, besonders bei Männern mit Prämutation",
+        "Pränataldiagnostik und Präimplantationsdiagnostik als Optionen",
+        "Testung weiterer Verwandter (Schwestern, Tanten) anbieten",
+        "Kontakt zu Selbsthilfe"
+      ]},
+      "explanation": "Die Prämutation ist nicht nur ein Trägerstatus: Sie hat eigene gesundheitliche Folgen."
+    }
+  ],
+  "keyPoints": [
+    "FMR1-CGG: unter 45 normal, 45–54 Grauzone, 55–200 Prämutation, über 200 Vollmutation",
+    "Expansion zur Vollmutation nur bei mütterlicher Weitergabe, Risiko steigt mit der Repeatzahl",
+    "Prämutation: FXPOI bei Frauen, FXTAS vor allem bei älteren Männern",
+    "Diagnostik: Repeat-Analyse, nicht Sequenzierung"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "nf1-kind",
+  "title": "Kleinkind mit braunen Flecken",
+  "topic": "nf1",
+  "area": "neuro",
+  "orpha": [636],
+  "status": "entwurf",
+  "teaser": "Einer Kinderärztin fallen bei der Vorsorge viele hellbraune Hautflecken auf.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Emil, 3 Jahre (erfundener Fall). Bei der Vorsorgeuntersuchung: acht hellbraune, glatt begrenzte Flecken über 5 mm am Rumpf und Sommersprossen in beiden Achseln. Entwicklung altersgerecht. Beide Eltern haben keine Auffälligkeiten an der Haut.",
+      "question": "Worauf achtest du?",
+      "task": {"type": "checklist", "points": [
+        "Zahl und Größe der Café-au-lait-Flecken",
+        "Freckling in Achseln oder Leisten",
+        "Neurofibrome, Knochenveränderungen, Kopfumfang",
+        "Augenuntersuchung (Lisch-Knötchen, Optikusgliom)",
+        "Haut der Eltern untersuchen"
+      ]},
+      "explanation": "Die diagnostischen Kriterien für NF1 (revidiert 2021) zählen unter anderem mindestens sechs Café-au-lait-Flecken, Freckling, Neurofibrome, Optikusgliom, Lisch-Knötchen, typische Knochenveränderungen und einen NF1-Befund."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Welche Diagnose vermutest du zuerst?",
+      "task": {"type": "choice", "options": [
+        {"text": "Neurofibromatose Typ 1", "correct": true},
+        {"text": "Legius-Syndrom", "note": "Wichtige Differenzialdiagnose (SPRED1) mit Flecken und Freckling, aber ohne Neurofibrome und Tumoren; klinisch im Kleinkindalter kaum abgrenzbar."},
+        {"text": "McCune-Albright-Syndrom", "note": "Wenige, große Flecken mit unregelmäßigem Rand."},
+        {"text": "Neurofibromatose Typ 2", "note": "Vestibularisschwannome, kaum Café-au-lait-Flecken."}
+      ]},
+      "explanation": "Mindestens sechs Flecken und Freckling sind zwei Kriterien. Das Legius-Syndrom bleibt bis zum genetischen Befund eine Differenzialdiagnose."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche genetische Untersuchung veranlasst du?",
+      "task": {"type": "tests", "required": ["panel"], "acceptable": ["singleGene", "mlpa"]},
+      "explanation": "Ein Panel mit NF1 und SPRED1 einschließlich Deletionsanalyse (NF1-Mikrodeletion) grenzt das Legius-Syndrom ab."
+    },
+    {
+      "stage": "counselling",
+      "info": "Bei Emil wird eine pathogene NF1-Variante gefunden. Beide Eltern tragen sie nicht.",
+      "question": "Wie hoch ist das Wiederholungsrisiko für die Eltern?",
+      "task": {"type": "choice", "options": [
+        {"text": "Gering, aber nicht null (Keimzellmosaik möglich)", "correct": true},
+        {"text": "50 %", "note": "Gilt, wenn ein Elternteil die Variante trägt."},
+        {"text": "25 %", "note": "NF1 ist autosomal-dominant."}
+      ]},
+      "explanation": "Etwa die Hälfte der NF1-Fälle entsteht de novo. Wegen eines möglichen Keimzellmosaiks ist das Risiko leicht erhöht. Emils eigene Kinder haben ein Risiko von 50 %."
+    },
+    {
+      "stage": "counselling",
+      "question": "Welche Kontrollen empfiehlst du?",
+      "task": {"type": "checklist", "points": [
+        "Jährliche kinderärztliche Untersuchung mit Blutdruck, Wachstum, Wirbelsäule",
+        "Augenärztliche Kontrollen (Optikusgliom) besonders in den ersten Lebensjahren",
+        "Förderung bei Lern- und Aufmerksamkeitsproblemen",
+        "Warnzeichen für maligne Nerventumoren erklären (Schmerz, schnelles Wachstum)",
+        "Therapie plexiformer Neurofibrome mit MEK-Hemmern in Fachzentren"
+      ]},
+      "explanation": "NF1 ist sehr variabel, selbst innerhalb einer Familie. Die Betreuung erfolgt am besten in einer NF-Sprechstunde."
+    }
+  ],
+  "keyPoints": [
+    "NF1-Kriterien: ≥6 Café-au-lait-Flecken, Freckling, Neurofibrome, Optikusgliom, Lisch-Knötchen, Knochenzeichen, Variante",
+    "Etwa 50 % de novo, Penetranz nahezu vollständig, Ausprägung sehr variabel",
+    "Legius-Syndrom (SPRED1) genetisch abgrenzen",
+    "Kontrollen: Augen, Blutdruck, Wirbelsäule, Entwicklung"
+  ]
+}

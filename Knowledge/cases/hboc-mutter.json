@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "hboc-mutter",
+  "title": "Mutter mit Eierstockkrebs",
+  "topic": "hboc",
+  "area": "tumor",
+  "orpha": [145],
+  "status": "entwurf",
+  "teaser": "Eine gesunde Frau sorgt sich wegen Krebserkrankungen in ihrer Familie.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Julia, 36 Jahre, gesund (erfundener Fall). Ihre Mutter (58) hatte mit 52 ein Ovarialkarzinom und lebt. Eine Schwester der Mutter hatte mit 44 Brustkrebs.",
+      "question": "Was klärst du?",
+      "task": {"type": "checklist", "points": [
+        "Tumorarten, Alter bei Diagnose und Histologie bei allen Betroffenen",
+        "Ob bei einer erkrankten Verwandten schon eine genetische Untersuchung erfolgt ist",
+        "Einschlusskriterien für eine Testung (z. B. Kriterien des Deutschen Konsortiums)",
+        "Herkunft der Familie",
+        "Julias Wünsche und Lebensplanung"
+      ]},
+      "explanation": "Ovarialkarzinom und früher Brustkrebs in einer Linie erfüllen die Kriterien für eine Testung."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Wen untersuchst du zuerst?",
+      "task": {"type": "choice", "options": [
+        {"text": "Die erkrankte Mutter (Indexpatientin)", "correct": true},
+        {"text": "Julia", "note": "Ein unauffälliges Ergebnis bei ihr wäre ohne bekannte familiäre Variante kaum aussagekräftig."},
+        {"text": "Alle Frauen der Familie gleichzeitig", "note": "Erst die Variante bei einer Erkrankten finden, dann gezielt testen."}
+      ]},
+      "explanation": "Die Untersuchung beginnt bei einer erkrankten Person. Wird dort eine Variante gefunden, können Gesunde gezielt und aussagekräftig getestet werden."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du bei der Mutter?",
+      "task": {"type": "tests", "required": ["panel"], "acceptable": ["singleGene", "mlpa"]},
+      "explanation": "Ein Panel mit BRCA1, BRCA2 und weiteren Risikogenen (z. B. PALB2, RAD51C, RAD51D) einschließlich Deletionsanalyse."
+    },
+    {
+      "stage": "finding",
+      "info": "Die Mutter trägt eine pathogene Nonsense-Variante in BRCA1.",
+      "question": "Wie hoch ist Julias Risiko, die Variante geerbt zu haben?",
+      "task": {"type": "risk", "label": "Julia trägt die Variante", "value": "1/2"},
+      "explanation": "Autosomal-dominant: 1/2."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört in die Beratung vor Julias prädiktiver Testung?",
+      "task": {"type": "checklist", "points": [
+        "Beratung vor und nach der Untersuchung, Bedenkzeit (GenDG)",
+        "Bei positivem Ergebnis: intensiviertes Früherkennungsprogramm mit MRT",
+        "Risikoreduzierende Entfernung von Eileitern und Eierstöcken nach abgeschlossener Familienplanung",
+        "Option einer risikoreduzierenden Mastektomie",
+        "Bei negativem Ergebnis: Risiko wie in der Allgemeinbevölkerung (bezogen auf diese Variante)"
+      ]},
+      "explanation": "Für Ovarialkarzinome gibt es keine wirksame Früherkennung, deshalb ist die prophylaktische Operation so wichtig."
+    }
+  ],
+  "keyPoints": [
+    "Zuerst eine erkrankte Person testen, dann Gesunde gezielt",
+    "BRCA1/2: hohes Risiko für Brust- und Eierstockkrebs, autosomal-dominant",
+    "Maßnahmen: MRT-Früherkennung, risikoreduzierende Salpingo-Oophorektomie, ggf. Mastektomie",
+    "Prädiktive Untersuchung: Beratung vor und nach der Untersuchung (GenDG)"
+  ]
+}

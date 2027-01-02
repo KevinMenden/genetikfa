@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "nipt-auffaellig",
+  "title": "Auffälliger NIPT in der 12. Woche",
+  "topic": "nipt",
+  "area": "praenatal",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Ein Bluttest in der Schwangerschaft zeigt ein hohes Risiko für Trisomie 21.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Nina, 31 Jahre (erfundener Fall), 12+3 SSW. Ein NIPT zeigt ein hohes Risiko für Trisomie 21. Der Ultraschall der Frauenärztin war bisher unauffällig. Nina ist verunsichert und möchte wissen, was das heißt.",
+      "question": "Was klärst du im Gespräch?",
+      "task": {"type": "checklist", "points": [
+        "Was sie über den Test weiß und was sie jetzt wissen möchte",
+        "Befund genau ansehen (fetale Fraktion, welche Chromosomen)",
+        "Vorgeschichte, frühere Schwangerschaften, Familienanamnese",
+        "Ihr Recht auf Nichtwissen und auf Bedenkzeit",
+        "Unterstützung (Partner, psychosoziale Beratung nach Schwangerschaftskonfliktgesetz)"
+      ]},
+      "explanation": "Nach einem auffälligen NIPT ist eine ruhige, ergebnisoffene Beratung wichtig, bevor Entscheidungen fallen."
+    },
+    {
+      "stage": "suspicion",
+      "question": "Wie sicher ist die Diagnose nach dem NIPT?",
+      "task": {"type": "choice", "options": [
+        {"text": "Nicht sicher: Der NIPT ist ein Suchtest. Der positive Vorhersagewert hängt vom Vorabrisiko (Alter) ab und liegt bei 31 Jahren deutlich unter 100 %", "correct": true},
+        {"text": "Sicher, weil der Test über 99 % Sensitivität hat", "note": "Die Sensitivität sagt nichts über den Vorhersagewert bei niedriger Prävalenz."},
+        {"text": "Bedeutungslos, weil der Ultraschall unauffällig ist", "note": "Ein unauffälliger Ultraschall senkt das Risiko etwas, ersetzt aber keine Abklärung."}
+      ]},
+      "explanation": "Falsch-positive Ergebnisse entstehen u. a. durch ein Plazentamosaik, einen vanishing twin oder mütterliche Befunde. Je niedriger das Vorabrisiko, desto mehr positive Befunde sind falsch-positiv."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Womit bestätigst du den Befund?",
+      "task": {"type": "tests", "required": ["invasive"], "acceptable": ["karyotype", "fish", "array"]},
+      "explanation": "Eine invasive Diagnostik mit Chromosomenanalyse ist nötig. Eine Amniozentese (ab etwa 15 SSW) ist bei NIPT-Befunden oft besser als eine Chorionzottenbiopsie, weil ein auf die Plazenta beschränktes Mosaik sonst erneut irreführen kann."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört in die weitere Beratung?",
+      "task": {"type": "checklist", "points": [
+        "Fehlgeburtsrisiko der invasiven Untersuchung nennen",
+        "Keine Entscheidung über den Schwangerschaftsverlauf allein aufgrund des NIPT",
+        "Information über das Leben mit Down-Syndrom, Kontakt zu Selbsthilfe und Familien",
+        "Hinweis auf psychosoziale Beratung",
+        "Beratungspflicht und Regelungen des GenDG zu vorgeburtlichen Untersuchungen"
+      ]},
+      "explanation": "Vorgeburtliche genetische Untersuchungen setzen eine genetische Beratung voraus (GenDG). Die Entscheidung liegt bei der Schwangeren."
+    }
+  ],
+  "keyPoints": [
+    "NIPT ist ein Suchtest; auffällige Ergebnisse immer invasiv bestätigen",
+    "Positiver Vorhersagewert hängt vom Vorabrisiko ab",
+    "Falsch-positiv u. a. durch Plazentamosaik; daher oft Amniozentese",
+    "Beratung vor und nach vorgeburtlicher Untersuchung, ergebnisoffen"
+  ]
+}

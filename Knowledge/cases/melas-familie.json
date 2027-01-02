@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "melas-familie",
+  "title": "Junge Frau mit schlaganfallähnlicher Episode",
+  "topic": "mitochondrial",
+  "area": "grundlagen",
+  "orpha": [550],
+  "status": "entwurf",
+  "teaser": "Eine 24-Jährige hat eine Episode wie bei einem Schlaganfall; in der Familie gibt es Diabetes und Schwerhörigkeit.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Sophie, 24 Jahre (erfundener Fall), hatte eine Episode mit Sehstörung, Kopfschmerz und Verwirrtheit. Das MRT zeigt eine Läsion, die keinem Gefäßgebiet folgt. Laktat ist erhöht. Ihre Mutter hat Diabetes und eine Innenohrschwerhörigkeit.",
+      "question": "Was fragst du in der Familienanamnese?",
+      "task": {"type": "checklist", "points": [
+        "Diabetes, Schwerhörigkeit, Muskelschwäche, Kleinwuchs in der mütterlichen Linie",
+        "Ob Erkrankungen auch über Männer weitergegeben wurden",
+        "Herz (Kardiomyopathie) und Krampfanfälle",
+        "Sehr unterschiedlich schwere Ausprägung in der Familie",
+        "Medikamente (z. B. Valproat) und Belastungen, die Episoden auslösen"
+      ]},
+      "explanation": "Schlaganfallähnliche Episoden mit Laktaterhöhung und mütterlicher Diabetes mit Schwerhörigkeit lassen an MELAS denken."
+    },
+    {
+      "stage": "pedigree",
+      "visual": {
+        "title": "Stammbaum",
+        "content": {"kind": "pedigree", "pedigree": {"people": [
+          {"id": "I-1", "sex": "male"},
+          {"id": "I-2", "sex": "female", "affected": true, "label": "Schwerhörigkeit"},
+          {"id": "II-1", "sex": "female", "affected": true, "father": "I-1", "mother": "I-2", "label": "Diabetes"},
+          {"id": "II-2", "sex": "male"},
+          {"id": "II-3", "sex": "male", "affected": true, "father": "I-1", "mother": "I-2", "label": "Muskelschwäche"},
+          {"id": "II-4", "sex": "female"},
+          {"id": "III-1", "sex": "female", "affected": true, "proband": true, "father": "II-2", "mother": "II-1", "label": "Sophie"},
+          {"id": "III-2", "sex": "female", "father": "II-3", "mother": "II-4"},
+          {"id": "III-3", "sex": "male", "father": "II-3", "mother": "II-4"}
+        ]}}
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {"type": "inheritance", "expected": ["AD", "MT"]},
+      "explanation": "Keine Weitergabe über Männer, die Kinder des betroffenen Onkels sind gesund: passt zu mitochondrialer Vererbung. Autosomal-dominant ist allein aus dem Stammbaum nicht auszuschließen. X-chromosomal-dominant ist ausgeschlossen (gesunde Tochter eines betroffenen Vaters)."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung veranlasst du?",
+      "task": {"type": "tests", "required": ["mtdna"], "acceptable": ["targeted", "genome"]},
+      "explanation": "Gezielte Untersuchung der mtDNA auf m.3243A>G, besser aus Urin-Epithelzellen oder Muskel als aus Blut, weil der Anteil mutierter mtDNA im Blut mit dem Alter sinkt."
+    },
+    {
+      "stage": "finding",
+      "info": "m.3243A>G in MT-TL1: Heteroplasmie 45 % im Urin, 12 % im Blut.",
+      "question": "Wie erklärst du die unterschiedlichen Werte?",
+      "task": {"type": "choice", "options": [
+        {"text": "Heteroplasmie: Der Anteil mutierter mtDNA unterscheidet sich zwischen Geweben und nimmt im Blut mit dem Alter ab", "correct": true},
+        {"text": "Messfehler, die Untersuchung muss wiederholt werden", "note": "Gewebeunterschiede sind bei m.3243A>G typisch."},
+        {"text": "Zwei verschiedene Varianten", "note": "Es ist dieselbe Variante in unterschiedlichem Anteil."}
+      ]},
+      "explanation": "Der Schweregrad hängt grob vom Heteroplasmiegrad im betroffenen Gewebe ab; eine genaue Vorhersage ist nicht möglich."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was sagst du Sophie zu ihren künftigen Kindern?",
+      "task": {"type": "choice", "options": [
+        {"text": "Alle Kinder erben mtDNA von ihr; wie viel mutierte mtDNA und wie schwer sie erkranken, lässt sich kaum vorhersagen", "correct": true},
+        {"text": "Jedes Kind hat ein Risiko von 50 %", "note": "Das gilt für autosomal-dominante Erkrankungen."},
+        {"text": "Kein Risiko, weil Mitochondrien vom Vater kommen", "note": "Umgekehrt: mtDNA wird mütterlich vererbt."}
+      ]},
+      "explanation": "Der Flaschenhals bei der Eizellbildung führt zu sehr unterschiedlichen Heteroplasmiegraden bei den Kindern. Pränatal- und Präimplantationsdiagnostik sind nur eingeschränkt aussagekräftig; Mitochondrien-Ersatztherapie ist in Deutschland nicht erlaubt."
+    },
+    {
+      "stage": "counselling",
+      "question": "Welche Betreuung empfiehlst du?",
+      "task": {"type": "checklist", "points": [
+        "Kontrollen von Herz, Gehör, Blutzucker, Augen und Nieren",
+        "Valproat meiden",
+        "Bei Episoden frühe Vorstellung; L-Arginin wird in der Akutphase eingesetzt",
+        "Untersuchung der Mutter und weiterer Verwandter mütterlicherseits anbieten",
+        "Anbindung an ein Zentrum für mitochondriale Erkrankungen"
+      ]},
+      "explanation": "Mitochondriale Erkrankungen betreffen viele Organe; die Betreuung ist multidisziplinär."
+    }
+  ],
+  "keyPoints": [
+    "Mitochondrial: nur mütterliche Weitergabe, variable Ausprägung durch Heteroplasmie",
+    "m.3243A>G: MELAS, aber auch Diabetes mit Schwerhörigkeit (MIDD)",
+    "Untersuchung aus Urin oder Muskel; im Blut sinkt der Anteil mit dem Alter",
+    "Wiederholungsrisiko für Kinder einer Trägerin kaum vorhersagbar"
+  ]
+}

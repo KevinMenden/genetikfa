@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "robertson-trisomie21",
+  "title": "Down-Syndrom beim ersten Kind",
+  "topic": "translokationen",
+  "area": "zytogenetik",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Eltern fragen nach dem Wiederholungsrisiko nach einem Kind mit Trisomie 21.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Ein Paar (Mutter 27, Vater 30, erfunden) hat eine Tochter mit Down-Syndrom. Der Karyotyp des Kindes: 46,XX,der(14;21)(q10;q10),+21. Die Eltern wünschen sich ein weiteres Kind.",
+      "question": "Was fällt am Karyotyp auf?",
+      "task": {"type": "choice", "options": [
+        {"text": "Translokationstrisomie 21: 46 Chromosomen, das zusätzliche Chromosom 21 hängt an einem Chromosom 14", "correct": true},
+        {"text": "Freie Trisomie 21", "note": "Dann wäre der Karyotyp 47,XX,+21."},
+        {"text": "Mosaik-Trisomie 21", "note": "Ein Mosaik zeigt zwei Zelllinien (z. B. 47,XX,+21/46,XX)."}
+      ]},
+      "explanation": "Etwa 4 % der Trisomie 21 sind Translokationstrisomien. Bei ihnen muss ein Elternteil untersucht werden, weil er Träger einer balancierten Robertson-Translokation sein kann."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchung bietest du den Eltern an?",
+      "task": {"type": "tests", "required": ["karyotype"], "acceptable": ["fish"]},
+      "explanation": "Chromosomenanalyse beider Eltern. Etwa die Hälfte bis zwei Drittel der Translokationen sind de novo, die übrigen von einem Elternteil ererbt."
+    },
+    {
+      "stage": "finding",
+      "info": "Karyotyp der Mutter: 45,XX,der(14;21)(q10;q10). Der Vater ist unauffällig.",
+      "visual": {
+        "title": "Robertson-Translokation 14;21 der Mutter",
+        "content": {"kind": "ideogram", "ideogram": {
+          "chromosomes": ["14", "21"],
+          "translocation": {"kind": "robertsonian", "chromosomeA": "14", "breakpointA": "q10", "chromosomeB": "21", "breakpointB": "q10"},
+          "sex": "XX"
+        }}
+      },
+      "question": "Wie hoch ist das Risiko für ein weiteres Kind mit Down-Syndrom?",
+      "task": {"type": "choice", "options": [
+        {"text": "Etwa 10 bis 15 % (empirisch)", "correct": true},
+        {"text": "Etwa 1 %", "note": "Das gilt ungefähr, wenn der Vater Träger ist."},
+        {"text": "1/3, wie es die Theorie nahelegt", "note": "Viele unbalancierte Embryonen gehen früh verloren; empirisch liegt das Risiko niedriger."},
+        {"text": "100 %", "note": "Gilt nur bei einer Robertson-Translokation 21;21."}
+      ]},
+      "explanation": "Das empirische Risiko hängt vom Geschlecht des Trägers ab: bei Trägerinnen etwa 10–15 %, bei Trägern etwa 1 %. Bei der seltenen rob(21;21) sind alle lebend geborenen Kinder betroffen."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch in die Beratung?",
+      "task": {"type": "checklist", "points": [
+        "Balancierte Trägerin ist selbst gesund, hat aber ein erhöhtes Fehlgeburtsrisiko",
+        "Gesunde Kinder können ebenfalls balancierte Träger sein",
+        "Pränataldiagnostik (Chorionzotten, Fruchtwasser) oder Präimplantationsdiagnostik als Optionen",
+        "Untersuchung weiterer Verwandter der Mutter anbieten",
+        "NIPT erkennt die Trisomie, nicht aber die balancierte Translokation"
+      ]},
+      "explanation": "Die Familie der Trägerin kann weitere Träger enthalten, für die dieselben Fragen gelten."
+    }
+  ],
+  "keyPoints": [
+    "Translokationstrisomie 21: 46 Chromosomen, immer Karyotyp der Eltern",
+    "Empirisches Risiko: Mutter Trägerin 10–15 %, Vater Träger etwa 1 %",
+    "rob(21;21): alle lebend geborenen Kinder betroffen",
+    "Balancierte Träger: erhöhtes Fehlgeburtsrisiko"
+  ]
+}

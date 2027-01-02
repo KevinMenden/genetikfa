@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "long-qt-familie",
+  "title": "Plötzlicher Tod beim Schwimmen",
+  "topic": "arrhythmien",
+  "area": "herz",
+  "orpha": [768],
+  "status": "entwurf",
+  "teaser": "Nach dem plötzlichen Tod eines Jugendlichen fragt die Familie nach ihrem Risiko.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Der 16-jährige Bruder von Lea (erfundener Fall) starb plötzlich beim Schwimmen. Die Obduktion ergab keine Ursache. Lea (19) hatte zweimal eine kurze Bewusstlosigkeit beim Erschrecken durch den Wecker.",
+      "question": "Was klärst du?",
+      "task": {"type": "checklist", "points": [
+        "Obduktionsbefund, ob Gewebe oder DNA des Bruders aufbewahrt wurde (molekulare Autopsie)",
+        "Synkopen, Krampfanfälle, plötzliche Todesfälle in der Familie",
+        "Auslöser der Ereignisse (Schwimmen, Schreck, Schlaf)",
+        "EKG bei allen erstgradigen Verwandten",
+        "Medikamente, die das QT-Intervall verlängern"
+      ]},
+      "explanation": "Tod beim Schwimmen und Synkopen bei plötzlichem Schreck sind typisch für ein Long-QT-Syndrom (Typ 1 beim Schwimmen, Typ 2 bei akustischen Reizen)."
+    },
+    {
+      "stage": "suspicion",
+      "info": "Leas EKG: QTc 490 ms.",
+      "question": "Welche Diagnose vermutest du?",
+      "task": {"type": "choice", "options": [
+        {"text": "Kongenitales Long-QT-Syndrom", "correct": true},
+        {"text": "Brugada-Syndrom", "note": "Typisches EKG mit ST-Hebung in V1–V2, Ereignisse eher in Ruhe und Schlaf, häufiger bei Männern."},
+        {"text": "Hypertrophe Kardiomyopathie", "note": "Die Obduktion hätte eine Verdickung des Herzmuskels gezeigt."},
+        {"text": "Vasovagale Synkope", "note": "Passt nicht zur verlängerten QTc und zum Todesfall."}
+      ]},
+      "explanation": "Verlängerte QTc, typische Auslöser und ein plötzlicher Tod in der Familie sprechen für ein Long-QT-Syndrom."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche genetische Untersuchung veranlasst du?",
+      "task": {"type": "tests", "required": ["panel"], "acceptable": ["singleGene", "exome"]},
+      "explanation": "Ein Panel für Ionenkanalerkrankungen (KCNQ1, KCNH2, SCN5A u. a.) bei Lea als erkrankter Person; falls möglich auch DNA des Bruders."
+    },
+    {
+      "stage": "counselling",
+      "info": "Bei Lea wird eine pathogene Variante in KCNH2 gefunden.",
+      "question": "Wie hoch ist das Risiko für ihre Eltern, die Variante zu tragen, wenn einer von beiden Anlageträger ist?",
+      "task": {"type": "risk", "label": "Kind einer Anlageträgerin oder eines Anlageträgers erbt die Variante", "value": "1/2"},
+      "explanation": "Autosomal-dominant: Jedes Kind eines Anlageträgers erbt die Variante mit 1/2. Beide Eltern werden gezielt getestet und erhalten ein EKG."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was empfiehlst du der Familie?",
+      "task": {"type": "checklist", "points": [
+        "Kardiologische Betreuung, meist Betablocker",
+        "QT-verlängernde Medikamente meiden (Liste mitgeben)",
+        "Auslöser meiden (bei KCNH2 z. B. laute Weckgeräusche), Elektrolyte ausgleichen",
+        "Kaskadentestung und EKG bei allen erstgradigen Verwandten",
+        "Notfallplan, Defibrillator bei hohem Risiko"
+      ]},
+      "explanation": "Mit Therapie ist die Prognose gut. Die Penetranz ist unvollständig: Auch Anlageträger mit normalem EKG werden betreut."
+    }
+  ],
+  "keyPoints": [
+    "Plötzlicher Herztod junger Menschen: molekulare Autopsie und Familienuntersuchung",
+    "LQT1 Schwimmen/Belastung, LQT2 Schreck/akustisch, LQT3 Ruhe/Schlaf",
+    "Autosomal-dominant mit unvollständiger Penetranz",
+    "Betablocker, QT-verlängernde Medikamente meiden"
+  ]
+}

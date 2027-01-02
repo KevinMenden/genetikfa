@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.AlertDialog
@@ -30,6 +31,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -48,6 +50,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,6 +76,7 @@ import de.kevinmenden.genetikfa.data.CaseSteps
 import de.kevinmenden.genetikfa.ui.SoftCard
 import de.kevinmenden.genetikfa.ui.visuals.render.StatusIcon
 import de.kevinmenden.genetikfa.ui.visuals.render.VisualRenderer
+import de.kevinmenden.genetikfa.ui.visuals.render.VisualStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -80,18 +84,23 @@ import kotlinx.coroutines.withContext
 /**
  * Ein Fall zum Durcharbeiten. Links die Fallakte (wächst mit jedem Schritt), rechts der aktuelle Schritt.
  * Nach jedem Schritt wird der Durchgang gespeichert; ein unfertiger Durchgang wird fortgesetzt.
+ * Im Prüfungsmodus gibt es keine Auflösung, Erklärung oder Themennotiz unterwegs, alles kommt erst am Ende.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntity?, onBack: (() -> Unit)? = null) {
+fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntity?, onBack: (() -> Unit)? = null,
+               initialExam: Boolean = false) {
     var attemptId by remember { mutableStateOf(latest?.id ?: newId()) }
     var startedAt by remember { mutableLongStateOf(latest?.startedAt ?: System.currentTimeMillis()) }
+    var finishedAt by remember { mutableStateOf(latest?.finishedAt) }
     val records = remember {
         mutableStateListOf<StudyExport.CaseStepRecord>().apply {
             addAll(latest?.let { CaseSteps.decode(it.stepsJson) }.orEmpty().take(case.steps.size))
         }
     }
     var showNote by remember { mutableStateOf(false) }
+    // Ein Durchgang mit offenen Checklisten stammt aus dem Prüfungsmodus
+    var exam by rememberSaveable(case.id) { mutableStateOf(initialExam || records.any { it.grade == Grade.OPEN }) }
     val scope = rememberCoroutineScope()
     val current = records.size
     val finished = current >= case.steps.size
@@ -99,14 +108,16 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
     var revealedCurrent by remember { mutableStateOf(false) }
 
     fun save(done: Boolean) {
+        if (done && finishedAt == null) finishedAt = System.currentTimeMillis()
         val entity = CaseAttemptEntity(attemptId, case.id, CaseSteps.encode(records.toList()), startedAt,
-            if (done) System.currentTimeMillis() else null, System.currentTimeMillis())
+            if (done) finishedAt else null, System.currentTimeMillis())
         scope.launch { withContext(Dispatchers.IO) { container.db.cases().upsertAttempt(entity) } }
     }
 
     fun restart() {
         attemptId = newId()
         startedAt = System.currentTimeMillis()
+        finishedAt = null
         records.clear()
         revealedCurrent = false
     }
@@ -118,14 +129,18 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
             title = {
                 Column {
                     Text(case.title, style = MaterialTheme.typography.titleLarge)
-                    Text(listOfNotNull(if (case.status == "geprueft") "Geprüfter Fall" else "Entwurf, noch nicht fachlich geprüft",
+                    Text(listOfNotNull(if (exam) "Prüfungsmodus" else null,
+                        if (case.status == "geprueft") "Geprüfter Fall" else "Entwurf, noch nicht fachlich geprüft",
                         "erfunden").joinToString(" · "), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
             navigationIcon = { if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Zurück") } },
             actions = {
-                if (note != null) IconButton(onClick = { showNote = true }) { Icon(Icons.AutoMirrored.Outlined.MenuBook, "Themennotiz") }
+                if (current == 0) IconToggleButton(exam, { exam = it }) {
+                    Icon(Icons.Outlined.Quiz, if (exam) "Prüfungsmodus aus" else "Prüfungsmodus an")
+                }
+                if (note != null && (!exam || finished)) IconButton(onClick = { showNote = true }) { Icon(Icons.AutoMirrored.Outlined.MenuBook, "Themennotiz") }
                 if (current > 0) IconButton(onClick = { restart() }) { Icon(Icons.Outlined.Replay, "Neu beginnen") }
             },
         )
@@ -135,9 +150,11 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val wide = maxWidth >= 720.dp
                 val stepPanel: @Composable (Modifier) -> Unit = { m ->
-                    if (finished) Summary(case, records, m, onRestart = { restart() }, onNote = if (note != null) ({ showNote = true }) else null)
+                    if (finished) Summary(case, records, exam, m, onRestart = { restart() },
+                        onNote = if (note != null) ({ showNote = true }) else null,
+                        onRate = { i, r -> records[i] = r; save(done = true) })
                     else key(attemptId, current) {
-                        StepPanel(case, current, m, onReveal = { revealedCurrent = true }) { record ->
+                        StepPanel(case, current, exam, m, onReveal = { revealedCurrent = true }) { record ->
                             records.add(record)
                             revealedCurrent = false
                             save(done = records.size >= case.steps.size)
@@ -185,7 +202,8 @@ private fun Dossier(case: CaseSpec, current: Int, revealed: Boolean, modifier: M
 
 /** Der aktuelle Schritt: Frage, Antwort, Auflösung */
 @Composable
-private fun StepPanel(case: CaseSpec, index: Int, modifier: Modifier, onReveal: () -> Unit, onNext: (StudyExport.CaseStepRecord) -> Unit) {
+private fun StepPanel(case: CaseSpec, index: Int, exam: Boolean, modifier: Modifier, onReveal: () -> Unit,
+                      onNext: (StudyExport.CaseStepRecord) -> Unit) {
     val step = case.steps[index]
     var text by remember { mutableStateOf("") }
     var ticked by remember { mutableStateOf(setOf<Int>()) }
@@ -220,6 +238,7 @@ private fun StepPanel(case: CaseSpec, index: Int, modifier: Modifier, onReveal: 
     }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (exam && index == 0) ExamHint()
         Text("Schritt ${index + 1} von ${case.steps.size} · ${step.stage.label}", style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary)
         Text(step.question, style = MaterialTheme.typography.headlineSmall)
@@ -285,7 +304,13 @@ private fun StepPanel(case: CaseSpec, index: Int, modifier: Modifier, onReveal: 
             is CaseTask.Unsupported -> Text("Diese Aufgabe stammt aus einer neueren App-Version.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
-        if (!revealed) {
+        if (exam) {
+            Button(onClick = {
+                val a = answer()
+                onNext(if (step.task is CaseTask.Checklist) StudyExport.CaseStepRecord(index, Grade.OPEN, 0.0, text.trim())
+                else CaseChecker.check(case, index, a).let { r -> StudyExport.CaseStepRecord(index, r.grade.json, r.score, describe(step.task, a)) })
+            }, enabled = canReveal) { Text(if (index + 1 >= case.steps.size) "Abgeben und auswerten" else "Antwort abgeben") }
+        } else if (!revealed) {
             Button(onClick = { revealed = true; onReveal() }, enabled = canReveal) { Text("Auflösen") }
         } else if (result != null) {
             ResultCard(step, result)
@@ -314,25 +339,52 @@ private fun ResultCard(step: CaseStep, result: StepResult) {
     }
 }
 
-/** Zusammenfassung am Ende */
 @Composable
-private fun Summary(case: CaseSpec, records: List<StudyExport.CaseStepRecord>, modifier: Modifier, onRestart: () -> Unit, onNote: (() -> Unit)?) {
+private fun ExamHint() {
+    Text("Prüfungsmodus: keine Auflösung unterwegs. Lösungen, Erklärungen und die Selbstbewertung der freien Antworten kommen am Ende.",
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/**
+ * Zusammenfassung am Ende. Nach dem Prüfungsmodus mit Lösung und Erklärung zu jedem Schritt;
+ * freie Antworten werden hier abgehakt ([onRate] speichert die neue Bewertung).
+ */
+@Composable
+private fun Summary(case: CaseSpec, records: List<StudyExport.CaseStepRecord>, exam: Boolean, modifier: Modifier,
+                    onRestart: () -> Unit, onNote: (() -> Unit)?, onRate: (Int, StudyExport.CaseStepRecord) -> Unit) {
     val score = if (records.isEmpty()) 0.0 else records.sumOf { it.score } / records.size
+    val open = records.count { it.grade == Grade.OPEN }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Fall abgeschlossen", style = MaterialTheme.typography.headlineSmall)
         Text("${(score * 100).toInt()} % der Punkte", style = MaterialTheme.typography.titleLarge,
             color = (if (score >= 0.7) Grade.RIGHT else if (score >= 0.4) Grade.PARTIAL else Grade.WRONG).color())
+        if (open > 0) Text(if (open == 1) "Eine freie Antwort ist noch nicht bewertet: hake unten ab, was du genannt hast."
+            else "$open freie Antworten sind noch nicht bewertet: hake unten ab, was du genannt hast.",
+            style = MaterialTheme.typography.bodyMedium, color = VisualStyle.carrier)
         SoftCard(Modifier.fillMaxWidth()) {
-            records.forEach { r ->
-                val step = case.steps.getOrNull(r.index) ?: return@forEach
-                val grade = Grade.of(r.grade) ?: Grade.PARTIAL
+            records.forEachIndexed { pos, r ->
+                val step = case.steps.getOrNull(r.index) ?: return@forEachIndexed
+                val grade = Grade.of(r.grade)
                 Row(verticalAlignment = Alignment.Top) {
-                    StatusIcon(when (grade) { Grade.RIGHT -> true; Grade.WRONG -> false; Grade.PARTIAL -> null }, Modifier.size(20.dp))
+                    StatusIcon(when (grade) { Grade.RIGHT -> true; Grade.WRONG -> false; else -> null }, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Column {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("${r.index + 1}. ${step.stage.label}: ${step.question}", style = MaterialTheme.typography.bodyMedium)
                         if (r.answer.isNotBlank()) Text("Deine Antwort: ${r.answer}", style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        val task = step.task
+                        if (r.grade == Grade.OPEN && task is CaseTask.Checklist) {
+                            SelfRating(task) { ticked ->
+                                val a = CaseAnswer.Text(r.answer, ticked)
+                                val res = CaseChecker.check(case, r.index, a)
+                                onRate(pos, StudyExport.CaseStepRecord(r.index, res.grade.json, res.score, describe(task, a)))
+                            }
+                        } else if (exam) {
+                            val solution = CaseChecker.solution(case, r.index)
+                            if (solution.isNotBlank() && task !is CaseTask.Checklist) Text("Lösung: $solution",
+                                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                            if (step.explanation.isNotBlank()) Text(step.explanation, style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
             }
@@ -352,6 +404,21 @@ private fun Summary(case: CaseSpec, records: List<StudyExport.CaseStepRecord>, m
             if (onNote != null) OutlinedButton(onClick = onNote) { Text("Themennotiz lesen") }
         }
     }
+}
+
+/** Checkliste zum Abhaken nach dem Prüfungsmodus */
+@Composable
+private fun SelfRating(task: CaseTask.Checklist, onDone: (Set<Int>) -> Unit) {
+    var ticked by remember { mutableStateOf(setOf<Int>()) }
+    Text("Was hast du genannt? Abhaken:", style = MaterialTheme.typography.titleSmall)
+    task.points.forEachIndexed { i, point ->
+        Row(Modifier.fillMaxWidth().clickable { ticked = if (i in ticked) ticked - i else ticked + i },
+            verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(i in ticked, { ticked = if (it) ticked + i else ticked - i })
+            Text(point, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+    OutlinedButton(onClick = { onDone(ticked) }) { Text("Bewertung speichern") }
 }
 
 @Composable

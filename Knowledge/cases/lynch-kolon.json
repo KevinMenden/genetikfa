@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "id": "lynch-kolon",
+  "title": "Darmkrebs mit 42",
+  "topic": "lynch",
+  "area": "tumor",
+  "orpha": [144],
+  "status": "entwurf",
+  "teaser": "Ein Mann mit frühem Darmkrebs und auffälliger Familie wird überwiesen.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Markus, 42 Jahre (erfundener Fall), wurde an einem Kolonkarzinom operiert. Sein Vater hatte Darmkrebs mit 50, eine Schwester des Vaters ein Endometriumkarzinom mit 48, der Großvater väterlicherseits Darmkrebs mit 60.",
+      "question": "Was fragst du und welche Kriterien prüfst du?",
+      "task": {"type": "checklist", "points": [
+        "Tumorarten und Erkrankungsalter aller Verwandten über drei Generationen",
+        "Amsterdam-II- und Bethesda-Kriterien",
+        "Befund des Tumors: Mikrosatelliten-Status, Immunhistochemie der Mismatch-Reparatur-Proteine",
+        "Anzahl der Polypen bei der Koloskopie",
+        "Weitere Tumoren beim Patienten selbst"
+      ]},
+      "explanation": "Drei Verwandte mit Lynch-typischen Tumoren in zwei Generationen, einer unter 50: Amsterdam-II ist erfüllt."
+    },
+    {
+      "stage": "pedigree",
+      "visual": {
+        "title": "Stammbaum",
+        "content": {"kind": "pedigree", "pedigree": {"people": [
+          {"id": "I-1", "sex": "male", "affected": true, "deceased": true, "label": "Darm 60"},
+          {"id": "I-2", "sex": "female"},
+          {"id": "II-1", "sex": "male", "affected": true, "father": "I-1", "mother": "I-2", "label": "Darm 50"},
+          {"id": "II-2", "sex": "female"},
+          {"id": "II-3", "sex": "female", "affected": true, "father": "I-1", "mother": "I-2", "label": "Endometrium 48"},
+          {"id": "III-1", "sex": "male", "affected": true, "proband": true, "father": "II-1", "mother": "II-2", "label": "Markus, Darm 42"},
+          {"id": "III-2", "sex": "female", "father": "II-1", "mother": "II-2", "label": "38 J."}
+        ]}}
+      },
+      "question": "Welche Erbgänge sind mit dem Stammbaum vereinbar?",
+      "task": {"type": "inheritance", "expected": ["AD"]},
+      "explanation": "Betroffene in drei Generationen mit Vater-Sohn-Weitergabe: autosomal-dominant."
+    },
+    {
+      "stage": "suspicion",
+      "info": "Koloskopie: einzelner Tumor, zwei kleine Adenome, keine Polyposis.",
+      "question": "Welche Diagnose vermutest du?",
+      "task": {"type": "choice", "options": [
+        {"text": "Lynch-Syndrom", "correct": true},
+        {"text": "Familiäre adenomatöse Polyposis", "note": "Dafür wären Hunderte Adenome typisch."},
+        {"text": "Li-Fraumeni-Syndrom", "note": "Typisch sind Sarkome, Brustkrebs, Hirntumoren, Nebennierenrindenkarzinom."},
+        {"text": "Erblicher Brust- und Eierstockkrebs", "note": "Passt nicht zu Darm- und Endometriumkarzinomen."}
+      ]},
+      "explanation": "Darm- und Endometriumkarzinome in jungem Alter ohne Polyposis sind das klassische Bild des Lynch-Syndroms."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Womit beginnst du die Diagnostik?",
+      "task": {"type": "tests", "required": ["tumor"], "acceptable": ["panel"]},
+      "explanation": "Zuerst das Tumorgewebe: Immunhistochemie der vier MMR-Proteine und Mikrosatelliten-Analyse. Das Muster zeigt, welches Gen in der Keimbahn untersucht werden muss. Bei MLH1-Verlust erst somatische Ursachen (BRAF, MLH1-Promotor-Methylierung) ausschließen."
+    },
+    {
+      "stage": "finding",
+      "info": "Tumor: MSI-hoch, Verlust von MSH2 und MSH6 in der Immunhistochemie. Keimbahn-Panel: Frameshift-Variante in MSH2, in Populationsdatenbanken nicht gefunden, in Lynch-Familien beschrieben.",
+      "visual": {
+        "title": "ACMG: MSH2-Frameshift",
+        "content": {"kind": "acmg", "acmg": {
+          "variant": "MSH2, Frameshift-Variante (erfunden)",
+          "criteria": ["PVS1", "PM2_Supporting", "PP4"]
+        }}
+      },
+      "question": "Welche ACMG-Klasse hat die Variante?",
+      "task": {"type": "acmg", "expectedClass": 5},
+      "explanation": "PVS1 (Nullvariante in einem Gen mit Funktionsverlust als Mechanismus) plus zwei unterstützende Kriterien ergibt pathogen."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko der Schwester, die Variante zu tragen?",
+      "task": {"type": "risk", "label": "Schwester trägt die Variante", "value": "1/2"},
+      "explanation": "Autosomal-dominant, der Vater ist Anlageträger: 1/2. Die gezielte Testung klärt es."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was empfiehlst du Anlageträgern?",
+      "task": {"type": "checklist", "points": [
+        "Intensivierte Koloskopie in kurzen Abständen ab dem jungen Erwachsenenalter",
+        "Für Frauen: gynäkologische Vorsorge, nach abgeschlossener Familienplanung prophylaktische Operation besprechen",
+        "Kaskadentestung aller erstgradigen Verwandten",
+        "Bei Tumoren: MSI-Status kann für eine Immuntherapie wichtig sein",
+        "Vorsorge in spezialisiertem Zentrum"
+      ]},
+      "explanation": "Früherkennung senkt die Sterblichkeit bei Lynch-Syndrom deutlich. Die genauen Intervalle richten sich nach dem Gen und der aktuellen Leitlinie."
+    }
+  ],
+  "keyPoints": [
+    "Amsterdam-II: 3 Verwandte mit Lynch-Tumoren, 2 Generationen, einer unter 50, FAP ausgeschlossen",
+    "Erst Tumorgewebe (IHC, MSI), dann gezielt die Keimbahn",
+    "MSH2/MSH6-Verlust weist auf MSH2 (oder EPCAM), MLH1/PMS2-Verlust auf MLH1 oder somatische Methylierung",
+    "Anlageträger: engmaschige Koloskopie, gynäkologische Vorsorge"
+  ]
+}

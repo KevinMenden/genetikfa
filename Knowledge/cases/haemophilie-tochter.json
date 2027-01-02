@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "haemophilie-tochter",
+  "title": "Vater mit Hämophilie, Tochter schwanger",
+  "topic": "haemophilie",
+  "area": "blut",
+  "orpha": [98878],
+  "status": "entwurf",
+  "teaser": "Die Tochter eines Mannes mit Hämophilie A ist schwanger.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Clara, 29 Jahre (erfundener Fall), ist in der 9. Woche schwanger. Ihr Vater hat eine schwere Hämophilie A. Sie selbst bekommt leicht blaue Flecken und hat starke Regelblutungen.",
+      "question": "Was klärst du?",
+      "task": {"type": "checklist", "points": [
+        "Befund des Vaters (Variante in F8, Schweregrad)",
+        "Eigene Blutungsneigung, Faktor-VIII-Aktivität von Clara",
+        "Geburtsplanung in einem Zentrum mit Hämostaseologie",
+        "Wünsche zur Geschlechtsbestimmung und Pränataldiagnostik",
+        "Weitere Verwandte (Schwestern, Tanten)"
+      ]},
+      "explanation": "Töchter eines Mannes mit Hämophilie sind obligate Anlageträgerinnen. Manche haben selbst erniedrigte Faktor-VIII-Werte."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie wahrscheinlich ist Clara Anlageträgerin?",
+      "task": {"type": "risk", "label": "Clara Anlageträgerin", "value": "1"},
+      "explanation": "Ihr Vater gibt sein einziges X-Chromosom an alle Töchter weiter: obligate Anlageträgerin (100 %)."
+    },
+    {
+      "stage": "counselling",
+      "question": "Wie hoch ist das Risiko, dass ihr Kind ein Junge mit Hämophilie ist?",
+      "task": {"type": "risk", "label": "Betroffener Sohn", "value": "1/4"},
+      "explanation": "1/2 (Junge) × 1/2 (erbt das X mit der Variante) = 1/4. Für einen Jungen allein beträgt das Risiko 1/2."
+    },
+    {
+      "stage": "diagnostics",
+      "question": "Welche Untersuchungen kommen in der Schwangerschaft infrage?",
+      "task": {"type": "tests", "required": ["nipt"], "acceptable": ["invasive", "targeted"]},
+      "explanation": "Die Bestimmung des fetalen Geschlechts aus mütterlichem Blut ist früh möglich. Bei einem Jungen kann, wenn gewünscht, invasiv gezielt auf die familiäre Variante untersucht werden."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört in die Geburtsplanung?",
+      "task": {"type": "checklist", "points": [
+        "Faktor-VIII-Spiegel der Mutter vor der Geburt bestimmen",
+        "Bei einem möglicherweise betroffenen Jungen: keine Saugglocke, keine Kopfschwartenelektrode",
+        "Nabelschnurblut für die Faktor-VIII-Bestimmung beim Neugeborenen",
+        "Geburt in einem Zentrum mit Hämophilie-Erfahrung",
+        "Heute gute Therapie: Faktor-Prophylaxe, Emicizumab, Gentherapie"
+      ]},
+      "explanation": "Die größte Gefahr bei der Geburt eines betroffenen Jungen ist eine Hirnblutung; die Geburtsplanung verringert das Risiko."
+    }
+  ],
+  "keyPoints": [
+    "Töchter eines Mannes mit X-rezessiver Erkrankung sind obligate Anlageträgerinnen",
+    "Risiko betroffener Sohn: 1/4 für jede Schwangerschaft, 1/2 für jeden Sohn",
+    "Anlageträgerinnen können selbst Blutungsneigung haben",
+    "Geburtsplanung: keine vaginal-operativen Eingriffe, Nabelschnurblut"
+  ]
+}

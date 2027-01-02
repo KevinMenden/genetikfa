@@ -1,4 +1,26 @@
 {
   "version": 1,
-  "cases": ["dmd-junge", "pws-neugeborenes", "huntington-praediktiv"]
+  "cases": [
+    "dmd-junge",
+    "pws-neugeborenes",
+    "huntington-praediktiv",
+    "mukoviszidose-paar",
+    "fragiles-x-praemutation",
+    "lynch-kolon",
+    "hboc-mutter",
+    "robertson-trisomie21",
+    "marfan-sportler",
+    "nf1-kind",
+    "sma-paar",
+    "mikrodeletion-22q11",
+    "melas-familie",
+    "konsanguinitaet-cousins",
+    "nipt-auffaellig",
+    "exom-trio",
+    "long-qt-familie",
+    "haemophilie-tochter",
+    "zystennieren",
+    "dpyd-chemo",
+    "zusatzbefund-exom"
+  ]
 }

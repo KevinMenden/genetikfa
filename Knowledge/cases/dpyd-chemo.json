@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "dpyd-chemo",
+  "title": "Vor der Chemotherapie mit Capecitabin",
+  "topic": "pharmakogenetik",
+  "area": "pharmako",
+  "orpha": [],
+  "status": "entwurf",
+  "teaser": "Eine Patientin soll mit Capecitabin behandelt werden.",
+  "steps": [
+    {
+      "stage": "presentation",
+      "info": "Frau K., 61 Jahre (erfundener Fall), soll nach einer Darmkrebsoperation eine Chemotherapie mit Capecitabin erhalten. Die Onkologie fragt, was vorher genetisch zu klären ist.",
+      "question": "Welche Untersuchung ist vor Therapiebeginn empfohlen?",
+      "task": {"type": "choice", "options": [
+        {"text": "Bestimmung relevanter DPYD-Varianten (oder der DPD-Aktivität)", "correct": true},
+        {"text": "TPMT-Genotypisierung", "note": "Wichtig vor Thiopurinen wie Azathioprin, nicht vor Fluoropyrimidinen."},
+        {"text": "HLA-B*57:01", "note": "Vor Abacavir."},
+        {"text": "Keine, die Dosis richtet sich nur nach der Körperoberfläche", "note": "Seit 2020 empfiehlt die EMA die Testung vor Fluoropyrimidinen."}
+      ]},
+      "explanation": "Fluoropyrimidine (5-FU, Capecitabin) werden über das Enzym DPD abgebaut. Eine verminderte DPD-Aktivität führt zu schweren, teils tödlichen Nebenwirkungen."
+    },
+    {
+      "stage": "finding",
+      "info": "Befund: heterozygot für DPYD c.1905+1G>A (DPYD*2A), sonst keine der untersuchten Varianten. Aktivitätsscore 1.",
+      "question": "Was empfiehlst du?",
+      "task": {"type": "choice", "options": [
+        {"text": "Therapie mit etwa 50 % der Startdosis beginnen und je nach Verträglichkeit anpassen", "correct": true},
+        {"text": "Normale Dosis, weil nur ein Allel betroffen ist", "note": "Heterozygote haben ein deutlich erhöhtes Toxizitätsrisiko."},
+        {"text": "Fluoropyrimidine ganz meiden", "note": "Das gilt bei fehlender DPD-Aktivität (Aktivitätsscore 0)."}
+      ]},
+      "explanation": "Nach Aktivitätsscore: 2 normale Dosis, 1 oder 1,5 Dosis um 50 % reduziert, 0 Fluoropyrimidine meiden. Dosis anschließend nach Verträglichkeit steigern oder senken."
+    },
+    {
+      "stage": "counselling",
+      "question": "Was gehört noch dazu?",
+      "task": {"type": "checklist", "points": [
+        "Befund in den Arztbrief und den Medikationsplan, gilt lebenslang",
+        "Nicht untersuchte seltene Varianten sind nicht ausgeschlossen",
+        "Auf Nebenwirkungen achten (Durchfall, Mukositis, Blutbild)",
+        "Erstgradige Verwandte tragen die Variante mit 1/2",
+        "Untersuchung nach GenDG als diagnostische Untersuchung mit Einwilligung"
+      ]},
+      "explanation": "Pharmakogenetische Befunde sind für das ganze Leben und auch für Verwandte relevant."
+    }
+  ],
+  "keyPoints": [
+    "Vor 5-FU und Capecitabin: DPYD testen (EMA 2020)",
+    "Aktivitätsscore 1–1,5: Startdosis 50 %; 0: meiden",
+    "TPMT/NUDT15 vor Thiopurinen, HLA-B*57:01 vor Abacavir",
+    "Befund lebenslang dokumentieren"
+  ]
+}
