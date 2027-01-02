@@ -10,6 +10,8 @@ import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.TextAnchor
 import de.kevinmenden.genetikfa.core.visuals.VisualExamples
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.core.reports.ReportReason
 import de.kevinmenden.genetikfa.core.cards.StarterCard
 import de.kevinmenden.genetikfa.core.cards.StarterCatalogue
 import de.kevinmenden.genetikfa.core.cards.StarterDeck
@@ -182,5 +184,30 @@ class StudyActionsTest {
         val again = actions.saveVisual(example.spec)
         val export = StudyRepository(db, "test").export()
         assertEquals(again.specJson, export.visuals!!.single { it.id == again.id }.spec)
+    }
+
+    @Test fun errorReportsCanBeResolvedReopenedAndExported() = runTest {
+        val t0 = Instant.parse("2020-01-10T10:00:00Z")
+        val r = actions.report(ReportKind.CARD, "C1", "pku", " Häufigkeit? ", "Häufigkeit?\n→ 1 : 100", "Knowledge/cards/pku.json, Karte 4",
+            ReportReason.WRONG, " Eher 1 : 8000 ", t0)
+        assertEquals("Häufigkeit?", r.title)
+        assertEquals("Eher 1 : 8000", r.comment)
+        assertNull(r.resolvedAt)
+        actions.setReportResolved(r.id, true)
+        val done = db.reports().get(r.id)!!
+        assertNotNull(done.resolvedAt)
+        assertTrue(done.modifiedAt > t0.toEpochMilli())
+        // Erneut „erledigt“ ändert nichts
+        actions.setReportResolved(r.id, true)
+        assertEquals(done, db.reports().get(r.id))
+        actions.setReportResolved(r.id, false)
+        assertNull(db.reports().get(r.id)!!.resolvedAt)
+
+        val export = StudyRepository(db, "test").export()
+        assertEquals("wrong", export.errorReports!!.single().reason)
+        assertEquals("Knowledge/cards/pku.json, Karte 4", export.errorReports!!.single().source)
+
+        actions.deleteReport(r.id)
+        assertTrue(db.reports().all().isEmpty())
     }
 }

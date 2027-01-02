@@ -10,6 +10,10 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import de.kevinmenden.genetikfa.ui.cards.ReviewScreen
 import de.kevinmenden.genetikfa.ui.cards.StarterCardsSheet
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.ui.reports.ReportDialog
+import de.kevinmenden.genetikfa.ui.reports.ReportTarget
+import de.kevinmenden.genetikfa.ui.reports.ReportsScreen
 import de.kevinmenden.genetikfa.ui.ink.InkEditor
 import de.kevinmenden.genetikfa.ui.notes.HighlightEditor
 import de.kevinmenden.genetikfa.ui.theme.HighlightColors
@@ -142,4 +146,15 @@ class ScreenshotTest {
     @Test fun phonePlan() = screen("phone-5-lernplan") {
         RootScreen(container, initialTab = Tab.TODAY, initiallyShowPlan = true)
     }
+
+    @Test fun reportDialog() = screen("tablet-20-fehler-melden") {
+        ReviewScreen(container, onClose = {}, startRevealed = true)
+        ReportDialog(container, ReportTarget(ReportKind.CARD, "DEMO-CARD-0", null, "Wiederholungsrisiko bei autosomal-dominantem Erbgang?",
+            "Wiederholungsrisiko bei autosomal-dominantem Erbgang?\n→ 50 % für jedes Kind", "eigene Karte"), onDismiss = {})
+    }
+
+    @Test fun reports() = screen("tablet-21-fehlermeldungen") { ReportsScreen(container, onDismiss = {}) }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phoneReports() = screen("phone-6-fehlermeldungen") { ReportsScreen(container, onDismiss = {}) }
 }

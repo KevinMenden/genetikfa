@@ -87,5 +87,15 @@ object DemoData {
             val at = t - (20L - 4 * i) * 86_400_000L
             db.topics().upsert(TopicCheckEntity("DEMO-TOPIC-$i", topic, rating, at, at))
         }
+        // Fehlermeldungen: zwei offene, eine erledigte
+        db.reports().upsert(ErrorReportEntity("DEMO-REPORT-1", "card", "DEMO-CARD-3", null,
+            "A-posteriori-Risiko nach drei gesunden Söhnen (a priori 1/2)?", "A-posteriori-Risiko nach drei gesunden Söhnen (a priori 1/2)?\n→ 1/9",
+            "eigene Karte", "unclear", "Nicht klar, ob die Mutter oder die Tochter gemeint ist.", t - 7_200_000L, null, t - 7_200_000L))
+        db.reports().upsert(ErrorReportEntity("DEMO-REPORT-2", "note", "hardy-weinberg", "hardy-weinberg", "Hardy-Weinberg-Gleichgewicht und Populationsgenetik",
+            "XLR-Erkrankung: Konduktorinnen ≈ 2q", "Knowledge/notes/hardy-weinberg.md", "unclear",
+            "Hier fehlt „für seltene Allele“ wie in der Zeile darüber.", t - 3_600_000L, null, t - 3_600_000L))
+        db.reports().upsert(ErrorReportEntity("DEMO-REPORT-3", "case", "dmd-junge", "dmd-bmd", "Vierjähriger mit Gangstörung",
+            "Schritt 2 (Stammbaum): Welche Erbgänge sind mit dem Stammbaum vereinbar?", "Knowledge/cases/dmd-junge.json, Schritt 2", "typo", "", t - 86_400_000L,
+            t - 43_200_000L, t - 43_200_000L))
     }
 }
