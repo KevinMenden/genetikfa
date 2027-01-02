@@ -1,13 +1,14 @@
 # Android: k/project-thread-beyet3
 
-Lauf 60, Commit e7e376b
+Lauf 76, Commit 1c579d1
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
 ![phone-3-visualisierung](phone-3-visualisierung.png)
 ![phone-4-fall](phone-4-fall.png)
 ![phone-5-lernplan](phone-5-lernplan.png)
-![phone-6-tiefer-gehen](phone-6-tiefer-gehen.png)
+![phone-6-fehlermeldungen](phone-6-fehlermeldungen.png)
+![phone-7-tiefer-gehen](phone-7-tiefer-gehen.png)
 ![tablet-1-heute](tablet-1-heute.png)
 ![tablet-10-handschrift](tablet-10-handschrift.png)
 ![tablet-11-visualisierung](tablet-11-visualisierung.png)
@@ -18,8 +19,11 @@ Lauf 60, Commit e7e376b
 ![tablet-16-pruefungsmodus](tablet-16-pruefungsmodus.png)
 ![tablet-17-lernplan](tablet-17-lernplan.png)
 ![tablet-18-thema](tablet-18-thema.png)
-![tablet-19-tiefer-gehen](tablet-19-tiefer-gehen.png)
+![tablet-19-fertige-karten](tablet-19-fertige-karten.png)
 ![tablet-2-bibliothek](tablet-2-bibliothek.png)
+![tablet-20-fehler-melden](tablet-20-fehler-melden.png)
+![tablet-21-fehlermeldungen](tablet-21-fehlermeldungen.png)
+![tablet-22-tiefer-gehen](tablet-22-tiefer-gehen.png)
 ![tablet-3-karten](tablet-3-karten.png)
 ![tablet-4-notizen](tablet-4-notizen.png)
 ![tablet-5-visualisierungen](tablet-5-visualisierungen.png)
