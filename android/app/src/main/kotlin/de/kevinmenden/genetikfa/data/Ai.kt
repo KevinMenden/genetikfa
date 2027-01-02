@@ -6,6 +6,7 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import de.kevinmenden.genetikfa.core.GenetikJson
 import de.kevinmenden.genetikfa.core.Knowledge
+import de.kevinmenden.genetikfa.core.cases.CaseGenerator
 import de.kevinmenden.genetikfa.core.cases.CaseIndex
 import de.kevinmenden.genetikfa.core.cases.CaseSpec
 import de.kevinmenden.genetikfa.core.visuals.SpendingLedger
@@ -84,6 +85,11 @@ class AiSettings(context: Context) {
         get() = prefs.getBoolean("aiUseKnowledge", true)
         set(v) = prefs.edit().putBoolean("aiUseKnowledge", v).apply()
 
+    /** KI im Falltraining: neue Fälle und Rückmeldung zu freien Antworten */
+    var caseAi: Boolean
+        get() = prefs.getBoolean("aiCases", true)
+        set(v) = prefs.edit().putBoolean("aiCases", v).apply()
+
     var ledger: SpendingLedger
         get() = (prefs.getString("aiLedger", null)?.let { runCatching { GenetikJson.decodeFromString(SpendingLedger.serializer(), it) }.getOrNull() }
             ?: SpendingLedger()).current(Instant.now())
@@ -124,6 +130,23 @@ class AiService(private val secrets: SecretStore, private val settings: AiSettin
         )
         return generator.generate(topic, kind, settings.model, context)
     }
+
+    private fun caseGenerator(): CaseGenerator {
+        val key = secrets.apiKey ?: throw VisualGeneration.GenerationException.NoKey()
+        if (settings.ledger.total >= settings.monthlyLimit) throw VisualGeneration.GenerationException.BudgetExceeded()
+        return CaseGenerator(send = { body -> post(key, body) },
+            onReply = { settings.ledger = settings.ledger.adding(it.cost, Instant.now()) })
+    }
+
+    /** Neuer KI-Fall; nur geprüfte Fälle kommen zurück. Blockierend, auf Dispatchers.IO aufrufen. */
+    fun generateCase(topic: String): CaseGenerator.Result {
+        VisualGeneration.checkTopic(topic)
+        return caseGenerator().generate(topic, settings.model, knowledge.knowledge, useContext = settings.useKnowledge)
+    }
+
+    /** Kurze Rückmeldung zu einer freien Antwort. Gesendet werden Fall, Frage, erwartete Punkte und ihre Antwort. */
+    fun caseFeedback(case: CaseSpec, index: Int, answer: String): String =
+        caseGenerator().feedback(case, index, answer, settings.model, if (settings.useKnowledge) knowledge.knowledge else null).content.trim()
 
     private fun post(key: String, body: String): VisualGeneration.Reply {
         val c = URL(VisualGeneration.ENDPOINT).openConnection() as HttpURLConnection

@@ -21,12 +21,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -62,6 +65,7 @@ import de.kevinmenden.genetikfa.AppContainer
 import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.cases.CaseAnswer
 import de.kevinmenden.genetikfa.core.cases.CaseChecker
+import de.kevinmenden.genetikfa.core.cases.CaseGeneration
 import de.kevinmenden.genetikfa.core.cases.CaseSpec
 import de.kevinmenden.genetikfa.core.cases.CaseStep
 import de.kevinmenden.genetikfa.core.cases.CaseTask
@@ -89,7 +93,7 @@ import kotlinx.coroutines.withContext
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntity?, onBack: (() -> Unit)? = null,
-               initialExam: Boolean = false) {
+               initialExam: Boolean = false, onDeleted: () -> Unit = {}) {
     var attemptId by remember { mutableStateOf(latest?.id ?: newId()) }
     var startedAt by remember { mutableLongStateOf(latest?.startedAt ?: System.currentTimeMillis()) }
     var finishedAt by remember { mutableStateOf(latest?.finishedAt) }
@@ -123,6 +127,11 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
     }
 
     val note = remember(case.topic) { case.topic?.let { container.knowledge.knowledge.note(it) } }
+    val own = remember(case.id) { container.knowledge.cases.none { it.id == case.id } }
+    var confirmDelete by remember { mutableStateOf(false) }
+    val feedback: (suspend (Int, String) -> String)? = if (container.aiSettings.caseAi && container.secrets.apiKey != null) {
+        { index, answer -> withContext(Dispatchers.IO) { container.ai.caseFeedback(case, index, answer) } }
+    } else null
 
     Scaffold(topBar = {
         TopAppBar(
@@ -130,7 +139,11 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
                 Column {
                     Text(case.title, style = MaterialTheme.typography.titleLarge)
                     Text(listOfNotNull(if (exam) "Prüfungsmodus" else null,
-                        if (case.status == "geprueft") "Geprüfter Fall" else "Entwurf, noch nicht fachlich geprüft",
+                        when (case.status) {
+                            "geprueft" -> "Geprüfter Fall"
+                            CaseGeneration.STATUS -> "KI-Fall, nicht geprüft"
+                            else -> "Entwurf, noch nicht fachlich geprüft"
+                        },
                         "erfunden").joinToString(" · "), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -142,6 +155,7 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
                 }
                 if (note != null && (!exam || finished)) IconButton(onClick = { showNote = true }) { Icon(Icons.AutoMirrored.Outlined.MenuBook, "Themennotiz") }
                 if (current > 0) IconButton(onClick = { restart() }) { Icon(Icons.Outlined.Replay, "Neu beginnen") }
+                if (own) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, "Fall löschen") }
             },
         )
     }) { p ->
@@ -154,7 +168,7 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
                         onNote = if (note != null) ({ showNote = true }) else null,
                         onRate = { i, r -> records[i] = r; save(done = true) })
                     else key(attemptId, current) {
-                        StepPanel(case, current, exam, m, onReveal = { revealedCurrent = true }) { record ->
+                        StepPanel(case, current, exam, m, feedback, onReveal = { revealedCurrent = true }) { record ->
                             records.add(record)
                             revealedCurrent = false
                             save(done = records.size >= case.steps.size)
@@ -177,6 +191,16 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
         }
     }
     if (showNote && note != null) NoteDialog(note) { showNote = false }
+    if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false },
+        title = { Text("Fall löschen?") },
+        text = { Text("Der Fall verschwindet aus der Liste. Deine Durchgänge bleiben gespeichert und im Export enthalten.") },
+        confirmButton = {
+            TextButton(onClick = {
+                confirmDelete = false
+                scope.launch { withContext(Dispatchers.IO) { container.db.cases().delete(case.id) }; onDeleted() }
+            }) { Text("Löschen") }
+        },
+        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Abbrechen") } })
 }
 
 /** Fallakte: alle bisherigen Angaben und Befunde */
@@ -202,7 +226,8 @@ private fun Dossier(case: CaseSpec, current: Int, revealed: Boolean, modifier: M
 
 /** Der aktuelle Schritt: Frage, Antwort, Auflösung */
 @Composable
-private fun StepPanel(case: CaseSpec, index: Int, exam: Boolean, modifier: Modifier, onReveal: () -> Unit,
+private fun StepPanel(case: CaseSpec, index: Int, exam: Boolean, modifier: Modifier, feedback: (suspend (Int, String) -> String)?,
+                      onReveal: () -> Unit,
                       onNext: (StudyExport.CaseStepRecord) -> Unit) {
     val step = case.steps[index]
     var text by remember { mutableStateOf("") }
@@ -214,6 +239,9 @@ private fun StepPanel(case: CaseSpec, index: Int, exam: Boolean, modifier: Modif
     var risk by remember { mutableStateOf("") }
     var repeat by remember { mutableStateOf<RepeatRanges.Category?>(null) }
     var revealed by remember { mutableStateOf(false) }
+    var aiText by remember { mutableStateOf<String?>(null) }
+    var aiBusy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     fun answer(): CaseAnswer = when (step.task) {
         is CaseTask.Checklist -> CaseAnswer.Text(text, ticked)
@@ -314,6 +342,34 @@ private fun StepPanel(case: CaseSpec, index: Int, exam: Boolean, modifier: Modif
             Button(onClick = { revealed = true; onReveal() }, enabled = canReveal) { Text("Auflösen") }
         } else if (result != null) {
             ResultCard(step, result)
+            if (feedback != null && step.task is CaseTask.Checklist && text.isNotBlank()) {
+                when {
+                    aiText != null -> SoftCard(Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Rückmeldung der KI", style = MaterialTheme.typography.titleSmall)
+                        }
+                        Text(aiText!!, style = MaterialTheme.typography.bodyMedium)
+                        Text("KI-Antwort, kann fachlich falsch sein.", style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.outline)
+                    }
+                    aiBusy -> Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                        Spacer(Modifier.width(10.dp)); Text("KI liest deine Antwort …")
+                    }
+                    else -> OutlinedButton(onClick = {
+                        aiBusy = true
+                        scope.launch {
+                            aiText = try { feedback(index, text) } catch (e: Exception) { e.message ?: e.toString() }
+                            aiBusy = false
+                        }
+                    }) {
+                        Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp)); Text("Rückmeldung der KI")
+                    }
+                }
+            }
             Button(onClick = {
                 val r = CaseChecker.check(case, index, answer())
                 onNext(StudyExport.CaseStepRecord(index, r.grade.json, r.score, describe(step.task, answer())))

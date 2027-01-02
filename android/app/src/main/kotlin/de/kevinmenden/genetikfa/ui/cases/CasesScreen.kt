@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.MedicalServices
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -35,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.kevinmenden.genetikfa.AppContainer
 import de.kevinmenden.genetikfa.core.IntervalFormatter
+import de.kevinmenden.genetikfa.core.cases.CaseGeneration
 import de.kevinmenden.genetikfa.core.cases.CaseReview
 import de.kevinmenden.genetikfa.core.cases.CaseSpec
 import de.kevinmenden.genetikfa.core.cases.Grade
@@ -101,19 +105,28 @@ fun CasesScreen(container: AppContainer, initialCase: String? = null, openCase: 
     // Aufruf von außen (z. B. „Fall des Tages“ auf Heute)
     LaunchedEffect(openCase) { if (openCase != null) { selected = openCase; onOpened() } }
     val current = cases.firstOrNull { it.id == selected }
+    var creating by remember { mutableStateOf(false) }
+    val caseAi = remember { container.aiSettings.caseAi }
 
     @Composable
     fun player(case: CaseSpec, onBack: (() -> Unit)?) {
         val loaded = attempts ?: return
         key(case.id) {
-            CasePlayer(container, case, loaded.filter { it.caseId == case.id }.maxByOrNull { it.startedAt }, onBack = onBack, initialExam = initialExam)
+            CasePlayer(container, case, loaded.filter { it.caseId == case.id }.maxByOrNull { it.startedAt }, onBack = onBack,
+                initialExam = initialExam, onDeleted = { selected = null })
         }
     }
 
     @Composable
-    fun list(modifier: Modifier) = Scaffold(modifier, topBar = { TopAppBar(title = { Text("Fälle") }) }) { p ->
+    fun list(modifier: Modifier) = Scaffold(modifier, topBar = {
+        TopAppBar(title = { Text("Fälle") }, actions = {
+            if (caseAi) IconButton(onClick = { creating = true }) { Icon(Icons.Outlined.AutoAwesome, "Neuer Fall mit KI") }
+        })
+    }) { p ->
         CaseList(container, statuses, selected, Modifier.padding(p)) { selected = it.id }
     }
+
+    if (creating) CaseCreateDialog(container, onDismiss = { creating = false }) { c -> creating = false; selected = c.id }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (maxWidth >= 840.dp) {
@@ -159,7 +172,10 @@ private fun CaseList(container: AppContainer, overviews: List<CaseReview.Status>
                 ListItem(
                     modifier = Modifier.clickable { onSelect(o.case) },
                     headlineContent = { Text(o.case.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                    supportingContent = { Text(o.case.teaser, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                    supportingContent = {
+                        Text((if (o.case.status == CaseGeneration.STATUS) "KI-Fall · " else "") + o.case.teaser,
+                            maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    },
                     trailingContent = { Text(o.label(), style = MaterialTheme.typography.labelMedium, color = o.color()) },
                     colors = if (isSelected) ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
                     else ListItemDefaults.colors(),
