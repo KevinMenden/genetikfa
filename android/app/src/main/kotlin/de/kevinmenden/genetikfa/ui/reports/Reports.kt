@@ -109,8 +109,9 @@ fun ReportDialog(container: AppContainer, target: ReportTarget, initialReason: R
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("${target.kind.label}: ${target.title}", style = MaterialTheme.typography.titleSmall, maxLines = 3,
                     overflow = TextOverflow.Ellipsis)
-                if (target.excerpt.isNotBlank() && target.excerpt != target.title) {
-                    Text(target.excerpt, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                val shownExcerpt = excerptWithoutTitle(target.excerpt, target.title)
+                if (shownExcerpt.isNotBlank()) {
+                    Text(shownExcerpt, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 6, overflow = TextOverflow.Ellipsis)
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -214,7 +215,8 @@ private fun ReportRow(r: ErrorReportEntity, topicTitles: Map<String, String>, on
         r.topicId?.let { topicTitles[it] }?.takeIf { it != r.title }?.let {
             Text("Thema: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (r.excerpt.isNotBlank() && r.excerpt != r.title) Text(r.excerpt, style = MaterialTheme.typography.bodyMedium,
+        val shownExcerpt = excerptWithoutTitle(r.excerpt, r.title)
+        if (shownExcerpt.isNotBlank()) Text(shownExcerpt, style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 5, overflow = TextOverflow.Ellipsis)
         if (r.comment.isNotBlank()) Text(r.comment, style = MaterialTheme.typography.bodyLarge)
         r.source?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline) }
@@ -228,6 +230,10 @@ private fun ReportRow(r: ErrorReportEntity, topicTitles: Map<String, String>, on
         }
     }
 }
+
+/** Bei Karten beginnt der Inhalt mit der Frage, die schon als Titel dasteht: dann nur den Rest zeigen */
+private fun excerptWithoutTitle(excerpt: String, title: String): String =
+    if (title.isNotBlank() && excerpt.startsWith(title)) excerpt.removePrefix(title).trim() else excerpt.trim()
 
 /** Android-Teilen: die Meldungen als Text (Mail, Messenger, Notizen …) */
 fun shareReports(context: Context, container: AppContainer, reports: List<ErrorReportEntity>, topicTitles: Map<String, String>) {

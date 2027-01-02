@@ -149,8 +149,8 @@ class ScreenshotTest {
 
     @Test fun reportDialog() = screen("tablet-20-fehler-melden") {
         ReviewScreen(container, onClose = {}, startRevealed = true)
-        ReportDialog(container, ReportTarget(ReportKind.CARD, "DEMO-CARD-0", null, "Wiederholungsrisiko bei autosomal-dominantem Erbgang?",
-            "Wiederholungsrisiko bei autosomal-dominantem Erbgang?\n→ 50 % für jedes Kind", "eigene Karte"), onDismiss = {})
+        ReportDialog(container, ReportTarget(ReportKind.CARD, "DEMO-CARD-1", null, "Welcher Test steht bei Verdacht auf PWS/AS am Anfang?",
+            "Welcher Test steht bei Verdacht auf PWS/AS am Anfang?\n→ Methylierungsanalyse", "eigene Karte"), onDismiss = {})
     }
 
     @Test fun reports() = screen("tablet-21-fehlermeldungen") { ReportsScreen(container, onDismiss = {}) }
