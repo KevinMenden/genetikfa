@@ -50,6 +50,7 @@ fun AiSettingsCard(container: AppContainer, onMessage: (String) -> Unit) {
     var limit by remember { mutableStateOf(settings.monthlyLimit.toString().removeSuffix(".0")) }
     var useKnowledge by remember { mutableStateOf(settings.useKnowledge) }
     var caseAi by remember { mutableStateOf(settings.caseAi) }
+    var webSearch by remember { mutableStateOf(settings.webSearch) }
     val ledger = remember { settings.ledger }
 
     SoftCard(Modifier.fillMaxWidth()) {
@@ -106,6 +107,15 @@ fun AiSettingsCard(container: AppContainer, onMessage: (String) -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(caseAi, { caseAi = it; settings.caseAi = it })
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Tiefer gehen (Websuche)")
+                Text("Sucht zu einem Thema oder einer Visualisierung nur auf vertrauenswürdigen Seiten (NCBI, Orphanet, AWMF, GfH …). " +
+                    "Etwa 1 bis 3 Cent je Suche. Gesendet werden Thema und deine Frage.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(webSearch, { webSearch = it; settings.webSearch = it })
         }
     }
 }

@@ -9,6 +9,8 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import de.kevinmenden.genetikfa.ui.cards.ReviewScreen
+import de.kevinmenden.genetikfa.core.research.WebResearch
+import de.kevinmenden.genetikfa.ui.research.DeeperDialog
 import de.kevinmenden.genetikfa.ui.ink.InkEditor
 import de.kevinmenden.genetikfa.ui.notes.HighlightEditor
 import de.kevinmenden.genetikfa.ui.theme.HighlightColors
@@ -132,4 +134,25 @@ class ScreenshotTest {
     @Test fun phonePlan() = screen("phone-5-lernplan") {
         RootScreen(container, initialTab = Tab.TODAY, initiallyShowPlan = true)
     }
+
+    /** „Tiefer gehen“ mit einer Beispielantwort (ohne Netz) */
+    @Test fun deeper() = screen("tablet-19-tiefer-gehen") { DeeperDialog(container, "Chorea Huntington", onDismiss = {}, initial = demoAnswer) }
+
+    @Config(qualifiers = PHONE)
+    @Test fun phoneDeeper() = screen("phone-6-tiefer-gehen") { DeeperDialog(container, "Chorea Huntington", onDismiss = {}, initial = demoAnswer) }
+
+    private val demoAnswer = WebResearch.Answer(
+        question = "Chorea Huntington: reduzierte Penetranz",
+        summary = "- 36 bis 39 CAG-Repeats: reduzierte Penetranz, Träger können lebenslang gesund bleiben (GeneReviews).\n" +
+            "- Ab 40 Repeats: volle Penetranz; je länger der Repeat, desto früher meist der Beginn (GeneReviews).\n" +
+            "- 27 bis 35 Repeats (intermediär): keine Erkrankung, aber Expansion bei väterlicher Weitergabe möglich (Orphanet).\n" +
+            "- Prädiktive Diagnostik nur nach genetischer Beratung und Bedenkzeit, wie im GenDG vorgesehen (Gesetze im Internet).",
+        sources = listOf(
+            WebResearch.Source("https://www.ncbi.nlm.nih.gov/books/NBK1305/", "Huntington Disease – GeneReviews", "NCBI (GeneReviews, MedGen, ClinVar)"),
+            WebResearch.Source("https://www.orpha.net/de/disease/detail/399", "Chorea Huntington", "Orphanet"),
+            WebResearch.Source("https://www.gesetze-im-internet.de/gendg/__10.html", "GenDG § 10 Genetische Beratung", "Gesetze im Internet (GenDG)"),
+        ),
+        rejected = 1, searches = 2, cost = 0.0164, costEstimated = false, model = "mistralai/mistral-5-flash",
+        date = "2027-01-02T12:00:00Z",
+    )
 }

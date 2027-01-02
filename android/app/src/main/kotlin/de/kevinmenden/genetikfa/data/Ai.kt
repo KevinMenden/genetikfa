@@ -9,6 +9,8 @@ import de.kevinmenden.genetikfa.core.Knowledge
 import de.kevinmenden.genetikfa.core.cases.CaseGenerator
 import de.kevinmenden.genetikfa.core.cases.CaseIndex
 import de.kevinmenden.genetikfa.core.cases.CaseSpec
+import de.kevinmenden.genetikfa.core.research.WebResearch
+import de.kevinmenden.genetikfa.core.research.WebResearcher
 import de.kevinmenden.genetikfa.core.visuals.SpendingLedger
 import de.kevinmenden.genetikfa.core.visuals.VisualGeneration
 import de.kevinmenden.genetikfa.core.visuals.VisualGenerator
@@ -90,6 +92,11 @@ class AiSettings(context: Context) {
         get() = prefs.getBoolean("aiCases", true)
         set(v) = prefs.edit().putBoolean("aiCases", v).apply()
 
+    /** „Tiefer gehen“: Websuche auf vertrauenswürdigen Seiten */
+    var webSearch: Boolean
+        get() = prefs.getBoolean("aiWebSearch", true)
+        set(v) = prefs.edit().putBoolean("aiWebSearch", v).apply()
+
     var ledger: SpendingLedger
         get() = (prefs.getString("aiLedger", null)?.let { runCatching { GenetikJson.decodeFromString(SpendingLedger.serializer(), it) }.getOrNull() }
             ?: SpendingLedger()).current(Instant.now())
@@ -111,6 +118,10 @@ class KnowledgeBase(private val context: Context) {
     val knowledge: Knowledge by lazy { Knowledge.load(::read) }
     /** Eingebaute Fälle (Knowledge/cases) */
     val cases: List<CaseSpec> by lazy { CaseIndex.loadAll(::read) }
+    /** Erlaubte Seiten für „Tiefer gehen“ (Knowledge/trusted-sites.json) */
+    val trustedSites: WebResearch.TrustedSites by lazy {
+        read("trusted-sites.json")?.let { runCatching { WebResearch.TrustedSites.decode(it) }.getOrNull() } ?: WebResearch.TrustedSites()
+    }
     val orphanetAttribution: String? get() = knowledge.diseases.license?.attribution
     val diseaseCount: Int get() = knowledge.diseases.diseases.size
     val topicCount: Int get() = knowledge.topics.topics.size
@@ -148,8 +159,28 @@ class AiService(private val secrets: SecretStore, private val settings: AiSettin
     fun caseFeedback(case: CaseSpec, index: Int, answer: String): String =
         caseGenerator().feedback(case, index, answer, settings.model, if (settings.useKnowledge) knowledge.knowledge else null).content.trim()
 
-    private fun post(key: String, body: String): VisualGeneration.Reply {
-        val c = URL(VisualGeneration.ENDPOINT).openConnection() as HttpURLConnection
+    /**
+     * „Tiefer gehen“: Websuche nur auf den erlaubten Seiten. Gesendet werden Thema, ihre Frage und (falls eingeschaltet)
+     * das Referenzwissen, nie Buchtext. Blockierend, auf Dispatchers.IO aufrufen.
+     */
+    fun research(topic: String, own: String?): WebResearcher.Result {
+        val question = WebResearch.question(topic, own)
+        val key = secrets.apiKey ?: throw VisualGeneration.GenerationException.NoKey()
+        if (settings.ledger.total >= settings.monthlyLimit) throw VisualGeneration.GenerationException.BudgetExceeded()
+        val sites = knowledge.trustedSites
+        check(sites.sites.isNotEmpty()) { "Die Liste der erlaubten Seiten fehlt." }
+        val context = if (settings.useKnowledge) knowledge.knowledge.buildContext(question) else null
+        return WebResearcher(
+            send = { body -> post(key, body, WebResearch.ENDPOINT, WebResearch::parseReply) },
+            onCost = { settings.ledger = settings.ledger.adding(it, Instant.now()) },
+        ).research(question, settings.model, sites, context)
+    }
+
+    private fun post(key: String, body: String): VisualGeneration.Reply =
+        post(key, body, VisualGeneration.ENDPOINT, VisualGeneration::parseReply)
+
+    private fun <T> post(key: String, body: String, endpoint: String, parse: (Int, String) -> T): T {
+        val c = URL(endpoint).openConnection() as HttpURLConnection
         try {
             c.requestMethod = "POST"
             c.connectTimeout = 20_000
@@ -159,7 +190,7 @@ class AiService(private val secrets: SecretStore, private val settings: AiSettin
             c.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
             val status = c.responseCode
             val text = (if (status in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() }.orEmpty()
-            return VisualGeneration.parseReply(status, text)
+            return parse(status, text)
         } finally {
             c.disconnect()
         }
