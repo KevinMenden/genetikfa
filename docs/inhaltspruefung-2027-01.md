@@ -50,3 +50,7 @@ Diese Punkte sind nicht falsch im engeren Sinn, aber Zahlen oder Einordnungen, b
 10. **Fall Versicherung:** Dass die Familienanamnese angegeben werden muss, wenn danach gefragt wird, ist rechtlich umstritten.
 11. **Rett (Trofinetid)** und **OTOF-Gentherapie:** Stand der EU-Zulassung prüfen.
 12. **Allgemein:** Prozentangaben sind gerundet (Ausbeuten von Microarray und Exom, Häufigkeiten, Anteile von Mechanismen). Wo eine Prüfung eine bestimmte Lehrbuchzahl erwartet, bitte an Schaaf/Zschocke angleichen.
+
+## Zweiter Durchgang
+
+Der Quellenabgleich je Thema steht in [quellenabgleich-2027-01.md](quellenabgleich-2027-01.md).

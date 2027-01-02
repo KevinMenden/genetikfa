@@ -4,7 +4,7 @@
   "status": "entwurf",
   "cards": [
     {"id": "1", "front": "Welcher Signalweg ist bei RASopathien aktiviert?", "back": "Der RAS-MAPK-Signalweg."},
-    {"id": "2", "front": "Häufigstes Gen beim Noonan-Syndrom?", "back": "PTPN11, etwa 50 % (danach SOS1 etwa 10 %, RAF1 und RIT1 je etwa 5 %)."},
+    {"id": "2", "front": "Häufigstes Gen beim Noonan-Syndrom?", "back": "PTPN11, etwa 50 % (danach SOS1 etwa 10–15 %, RAF1 und RIT1 je etwa 5–10 %)."},
     {"id": "3", "front": "Typische Herzbefunde beim Noonan-Syndrom?", "back": "Pulmonalstenose mit dysplastischer Klappe; hypertrophe Kardiomyopathie (häufiger bei RAF1, RIT1)."},
     {"id": "4", "front": "Weitere Merkmale des Noonan-Syndroms?", "back": "Kleinwuchs, Hypertelorismus, Ptosis, tiefsitzende rotierte Ohren, Pterygium colli, Thoraxdeformität, Kryptorchismus, Gerinnungsstörungen."},
     {"id": "5", "front": "Pränataler Hinweis auf Noonan-Syndrom?", "back": "Erhöhte Nackentransparenz oder Hygroma colli bei unauffälligem Karyotyp → RASopathie-Panel."},

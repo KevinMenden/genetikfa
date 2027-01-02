@@ -8,7 +8,7 @@ sources:
 ---
 ## Kernaussagen
 - Prädiktiv = Untersuchung gesunder Personen auf eine später auftretende Erkrankung oder Anlageträgerschaft.
-- Nach GenDG nur durch Fachärztinnen/Fachärzte für Humangenetik oder Ärztinnen/Ärzte mit Qualifikation zur fachgebundenen genetischen Beratung; **Beratung vor und nach der Untersuchung ist Pflicht**, mit angemessener Bedenkzeit (das GenDG nennt keine Frist; bei Chorea Huntington nach nationaler und internationaler Übereinkunft mindestens vier Wochen zwischen erster Beratung und Blutentnahme).
+- Nach GenDG nur durch Fachärztinnen/Fachärzte für Humangenetik oder Ärztinnen/Ärzte mit Qualifikation zur fachgebundenen genetischen Beratung; **Beratung vor und nach der Untersuchung ist Pflicht** (nur nach schriftlicher Information im Einzelfall schriftlich verzichtbar), mit angemessener Bedenkzeit (das GenDG nennt keine Frist; bei Chorea Huntington nach nationaler und internationaler Übereinkunft mindestens vier Wochen zwischen erster Beratung und Blutentnahme).
 - Bewährtes Vorgehen (Huntington): mehrere Termine, Begleitperson empfohlen, psychologische/psychiatrische Mitbetreuung anbieten, Befundmitteilung persönlich.
 - Möglichst zuerst die Variante bei einem betroffenen Familienmitglied sichern.
 

@@ -3,7 +3,7 @@
   "topic": "haemophilie",
   "status": "entwurf",
   "cards": [
-    {"id": "1", "front": "Gene, Faktoren und Häufigkeit der Hämophilie A und B?", "back": "A: F8, Faktor VIII, etwa 1/5.000 Jungen. B: F9, Faktor IX, etwa 1/25.000–30.000."},
+    {"id": "1", "front": "Gene, Faktoren und Häufigkeit der Hämophilie A und B?", "back": "A: F8, Faktor VIII, etwa 1/4.000–5.000 Jungen. B: F9, Faktor IX, etwa 1/20.000–30.000."},
     {"id": "2", "front": "Schweregrade der Hämophilie nach Restaktivität?", "back": "Schwer < 1 %, mittelschwer 1–5 %, leicht 5–40 %."},
     {"id": "3", "front": "Häufigste Ursache der schweren Hämophilie A?", "back": "Intron-22-Inversion von F8 (etwa 45 %); Nachweis mit Inverse- oder Long-Range-PCR."},
     {"id": "4", "front": "Warum ist die Mutter eines Jungen mit F8-Intron-22-Inversion meist Konduktorin?", "back": "Die Inversion entsteht fast immer in der männlichen Keimbahn (Großvater mütterlicherseits)."},

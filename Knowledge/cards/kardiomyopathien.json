@@ -3,7 +3,7 @@
   "topic": "kardiomyopathien",
   "status": "entwurf",
   "cards": [
-    {"id": "1", "front": "Häufigste Gene bei hypertropher Kardiomyopathie?", "back": "MYBPC3 und MYH7 (Sarkomergene); genetische Ausbeute etwa 30–40 %."},
+    {"id": "1", "front": "Häufigste Gene bei hypertropher Kardiomyopathie?", "back": "MYBPC3 und MYH7 (Sarkomergene); genetische Ausbeute etwa 30–50 %."},
     {"id": "2", "front": "Häufigkeit und Erbgang der HCM?", "back": "Etwa 1 auf 500, meist autosomal dominant."},
     {"id": "3", "front": "Phänokopien der HCM?", "back": "Fabry, Danon (LAMP2), PRKAG2, Transthyretin-Amyloidose, Noonan, Friedreich-Ataxie, mitochondriale Erkrankungen."},
     {"id": "4", "front": "Gezielte medikamentöse HCM-Therapie?", "back": "Myosin-Inhibitor Mavacamten (daneben Betablocker, ICD nach Risikoscore)."},

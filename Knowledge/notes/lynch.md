@@ -4,6 +4,7 @@ title: Lynch-Syndrom (HNPCC)
 status: entwurf
 sources:
   - https://www.ncbi.nlm.nih.gov/books/NBK1211/
+  - https://www.uniklinik-freiburg.de/fileadmin/mediapool/09_zentren/cccf/pdf/Clinical_Pathways/Pathway_Erblicher_Darmkrebs.pdf
 ---
 ## Kernaussagen
 - AD, Keimbahnvarianten in Mismatch-Reparatur-Genen **MLH1, MSH2, MSH6, PMS2** oder 3′-Deletionen in **EPCAM** (schalten MSH2 ab).
@@ -16,5 +17,5 @@ sources:
 - Ausfall von MSH2/MSH6 spricht eher für Keimbahnursache.
 
 ## Vorsorge
-- Koloskopie meist jährlich bis zweijährlich ab etwa 25 Jahren (genabhängig), gynäkologische Vorsorge, ggf. prophylaktische Hysterektomie und Adnexektomie nach abgeschlossener Familienplanung. ASS senkt das Darmkrebsrisiko.
+- Koloskopie alle 1–2 Jahre, Beginn genabhängig: MLH1/MSH2 ab 20–25, MSH6/PMS2 ab 30–35 Jahren (S3-Leitlinie Kolorektales Karzinom), ÖGD ab etwa 30, gynäkologische Vorsorge, ggf. prophylaktische Hysterektomie und Adnexektomie nach abgeschlossener Familienplanung. ASS senkt das Darmkrebsrisiko.
 - MSI-hohe Tumoren sprechen gut auf Checkpoint-Inhibitoren an.
