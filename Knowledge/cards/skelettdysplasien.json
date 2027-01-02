@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "topic": "skelettdysplasien",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen und typische Variante der Achondroplasie?", "back": "FGFR3, fast immer p.(Gly380Arg) (Funktionsgewinn), autosomal dominant."},
+    {"id": "2", "front": "Wie oft ist Achondroplasie de novo, und welcher Effekt ist bekannt?", "back": "Etwa 80 %; väterlicher Alterseffekt."},
+    {"id": "3", "front": "Klinik der Achondroplasie?", "back": "Rhizomele Verkürzung, Makrozephalie, Mittelgesichtshypoplasie, Dreizackhand."},
+    {"id": "4", "front": "Gefährlichste Komplikation der Achondroplasie im Säuglingsalter?", "back": "Foramen-magnum-Stenose (Apnoen, plötzlicher Tod)."},
+    {"id": "5", "front": "Zwei Eltern mit Achondroplasie: Risiken für ein Kind?", "back": "25 % homozygot (letal), 50 % Achondroplasie, 25 % normal groß."},
+    {"id": "6", "front": "Medikamentöse Therapie der Achondroplasie?", "back": "Vosoritid (Analogon des C-Typ-natriuretischen Peptids)."},
+    {"id": "7", "front": "Welche allelischen FGFR3-Erkrankungen gibt es?", "back": "Thanatophore Dysplasie (letal) und Hypochondroplasie (mild, z. B. p.(Asn540Lys))."},
+    {"id": "8", "front": "Häufigste Ursache der Osteogenesis imperfecta?", "back": "AD-Varianten in COL1A1/COL1A2 (Kollagen Typ I), etwa 85–90 %."},
+    {"id": "9", "front": "OI-Typen nach Sillence?", "back": "I mild (blaue Skleren, Schwerhörigkeit), II perinatal letal, III progredient deformierend, IV mittelschwer."},
+    {"id": "10", "front": "Wichtige Differenzialdiagnose bei unklaren Frakturen im Kindesalter?", "back": "Kindesmisshandlung vs. Osteogenesis imperfecta."}
+  ]
+}

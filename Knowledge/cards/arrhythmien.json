@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "arrhythmien",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Long-QT: Gene und typische Auslöser von LQT1–3?", "back": "LQT1 KCNQ1: Belastung, v. a. Schwimmen. LQT2 KCNH2: akustische Reize, nach der Geburt. LQT3 SCN5A: Ruhe und Schlaf."},
+    {"id": "2", "front": "Therapie des Long-QT-Syndroms?", "back": "Betablocker (bei LQT3 weniger wirksam, zusätzlich Mexiletin), ICD bei hohem Risiko, QT-verlängernde Medikamente meiden."},
+    {"id": "3", "front": "Was ist das Jervell-Lange-Nielsen-Syndrom?", "back": "AR (biallelisch KCNQ1 oder KCNE1): angeborene Innenohrschwerhörigkeit plus schweres LQTS."},
+    {"id": "4", "front": "EKG und Auslöser beim Brugada-Syndrom?", "back": "Gewölbte ST-Hebung in V1–V2 (spontan oder nach Ajmalin); Kammerflimmern in Ruhe oder bei Fieber."},
+    {"id": "5", "front": "Welches Gen ist beim Brugada-Syndrom beteiligt, und wie oft?", "back": "SCN5A (Funktionsverlust) bei etwa 20 %."},
+    {"id": "6", "front": "Was ist CPVT, und welche Gene?", "back": "Belastungsinduzierte bidirektionale Kammertachykardien; RYR2 (AD), CASQ2 (AR). Betablocker, Flecainid."},
+    {"id": "7", "front": "Vorgehen nach plötzlichem Herztod eines jungen Menschen?", "back": "Molekulare Autopsie und Untersuchung der Angehörigen (EKG, Belastungs-EKG, Ajmalin-Test)."},
+    {"id": "8", "front": "Häufigkeit des Long-QT-Syndroms?", "back": "Etwa 1 auf 2.000."}
+  ]
+}

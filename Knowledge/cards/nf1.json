@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "nf1",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Erbgang und Häufigkeit der NF1?", "back": "NF1 (17q11.2, Neurofibromin), autosomal dominant, etwa 1 auf 3.000; etwa die Hälfte de novo."},
+    {"id": "2", "front": "NF1-Diagnosekriterien (2021): wie viele sind nötig, und welche gibt es?", "back": "Mindestens zwei: ≥ 6 Café-au-lait-Flecken, Freckling, Neurofibrome, Optikusgliom, Lisch-Knötchen, typische Knochenläsion, NF1-Variante mit Allelanteil um 50 %."},
+    {"id": "3", "front": "Größe der Café-au-lait-Flecken für das NF1-Kriterium?", "back": "> 5 mm vor, > 15 mm nach der Pubertät (mindestens sechs)."},
+    {"id": "4", "front": "Was bedeutet eine NF1-Mikrodeletion klinisch?", "back": "Schwererer Verlauf, mehr Neurofibrome, höheres MPNST-Risiko (etwa 5 % der Fälle)."},
+    {"id": "5", "front": "Wichtige Komplikationen der NF1?", "back": "MPNST, Lernstörungen, Skoliose, Hypertonie (Nierenarterienstenose, Phäochromozytom), erhöhtes Brustkrebsrisiko bei Frauen unter 50."},
+    {"id": "6", "front": "Medikament bei inoperablen plexiformen Neurofibromen?", "back": "Selumetinib (MEK-Inhibitor)."},
+    {"id": "7", "front": "Café-au-lait-Flecken und Freckling ohne Tumoren, NF1 negativ: woran denken?", "back": "Legius-Syndrom (SPRED1)."},
+    {"id": "8", "front": "Was ist eine segmentale NF1?", "back": "Ein somatisches Mosaik."}
+  ]
+}

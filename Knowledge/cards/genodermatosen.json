@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "topic": "genodermatosen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Nach welchem Prinzip teilt man die Epidermolysis bullosa ein?", "back": "Nach der Spaltebene."},
+    {"id": "2", "front": "EB simplex: Spaltebene und Gene?", "back": "Intraepidermal; meist AD, KRT5/KRT14, oft mild."},
+    {"id": "3", "front": "Junktionale EB: Spaltebene, Erbgang und Gene?", "back": "Lamina lucida; AR, LAMA3, LAMB3, LAMC2, COL17A1."},
+    {"id": "4", "front": "Dystrophe EB: Gen und Komplikationen der schweren Form?", "back": "COL7A1; AR-Form mit Pseudosyndaktylien, Stenosen, hohem Risiko für Plattenepithelkarzinome."},
+    {"id": "5", "front": "Ichthyosis vulgaris: Gen und Assoziation?", "back": "FLG (Filaggrin), semidominant; Assoziation mit Neurodermitis."},
+    {"id": "6", "front": "X-chromosomal rezessive Ichthyose: Gen und Schwangerschaftsbefund?", "back": "STS (meist Deletion Xp22.31); niedriges Östriol in der Schwangerschaft."},
+    {"id": "7", "front": "Was kann eine größere STS-Deletion zusätzlich verursachen?", "back": "Kallmann-Syndrom durch Mitdeletion von ANOS1."},
+    {"id": "8", "front": "Gene bei Kollodiumbaby und Harlekin-Ichthyose?", "back": "TGM1 (Kollodiumbaby, lamelläre Ichthyose), ABCA12 (Harlekin)."},
+    {"id": "9", "front": "Incontinentia pigmenti: Gen, Erbgang, Hautbild?", "back": "IKBKG, XLD (für Jungen meist letal); Hautveränderungen in Stadien entlang der Blaschko-Linien."},
+    {"id": "10", "front": "Leitsymptome der hypohidrotischen ektodermalen Dysplasie?", "back": "Fehlendes Schwitzen (Hyperthermie), wenige Zähne, spärliches Haar (EDA, XLR)."}
+  ]
+}

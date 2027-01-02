@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "repeat-erkrankungen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Huntington (HTT, CAG): Grenzbereiche?", "back": "≤ 26 normal, 27–35 intermediär, 36–39 reduzierte Penetranz, ≥ 40 voll penetrant."},
+    {"id": "2", "front": "Fragiles-X (FMR1, CGG): Grenzbereiche?", "back": "≤ 44 normal, 45–54 Graubereich, 55–200 Prämutation, > 200 Vollmutation (methyliert)."},
+    {"id": "3", "front": "Myotone Dystrophie 1 (DMPK, CTG): Grenzbereiche?", "back": "5–34 normal, 35–49 Prämutation, ≥ 50 krank; kongenital meist > 1.000."},
+    {"id": "4", "front": "Friedreich-Ataxie: Gen, Repeat, Lage, Erbgang?", "back": "FXN, GAA, Intron 1, autosomal rezessiv."},
+    {"id": "5", "front": "Lage des Repeats bei HTT, FMR1, DMPK?", "back": "HTT Exon 1, FMR1 5′-UTR, DMPK 3′-UTR."},
+    {"id": "6", "front": "Nachweismethoden für Repeat-Expansionen?", "back": "Fragmentlängenanalyse, TP-PCR, bei großen Expansionen Southern Blot oder Long-Read-Sequenzierung."},
+    {"id": "7", "front": "Was senkt das Expansionsrisiko mütterlicher FMR1-Prämutationen?", "back": "AGG-Unterbrechungen im CGG-Repeat."}
+  ]
+}

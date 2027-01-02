@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "topic": "kardiomyopathien",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigste Gene bei hypertropher Kardiomyopathie?", "back": "MYBPC3 und MYH7 (Sarkomergene); genetische Ausbeute etwa 30–40 %."},
+    {"id": "2", "front": "Häufigkeit und Erbgang der HCM?", "back": "Etwa 1 auf 500, meist autosomal dominant."},
+    {"id": "3", "front": "Phänokopien der HCM?", "back": "Fabry, Danon (LAMP2), PRKAG2, Transthyretin-Amyloidose, Noonan, Friedreich-Ataxie, mitochondriale Erkrankungen."},
+    {"id": "4", "front": "Gezielte medikamentöse HCM-Therapie?", "back": "Myosin-Inhibitor Mavacamten (daneben Betablocker, ICD nach Risikoscore)."},
+    {"id": "5", "front": "Häufigste genetische Ursache der DCM?", "back": "Verkürzende TTN-Varianten."},
+    {"id": "6", "front": "Besonderheit der LMNA-Kardiomyopathie?", "back": "Überleitungsstörungen und Arrhythmien; früh ICD erwägen."},
+    {"id": "7", "front": "Gene der arrhythmogenen Kardiomyopathie (ARVC)?", "back": "Desmosomale Gene: PKP2 am häufigsten, DSP, DSG2, DSC2."},
+    {"id": "8", "front": "Was verschlechtert den Verlauf der ARVC?", "back": "Ausdauersport."},
+    {"id": "9", "front": "Naxos-Krankheit?", "back": "JUP, AR: ARVC mit wolligem Haar und Palmoplantarkeratose."},
+    {"id": "10", "front": "Familienscreening bei Kardiomyopathie ohne gefundene Variante?", "back": "Klinisch: EKG, Echo, ggf. MRT bei Verwandten 1. Grades ab dem Kindesalter, wiederholt."}
+  ]
+}

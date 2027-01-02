@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "multifaktoriell",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was besagt das Schwellenwertmodell?", "back": "Die Anlage (Liability) ist normalverteilt; erkrankt, wer eine Schwelle überschreitet."},
+    {"id": "2", "front": "Woher stammen Wiederholungsrisiken bei multifaktoriellen Erkrankungen?", "back": "Empirisch aus Familienstudien, keine Mendel-Verhältnisse."},
+    {"id": "3", "front": "Faustregel nach Edwards?", "back": "Risiko für Verwandte 1. Grades ≈ √(Populationshäufigkeit); bei 1/1.000 etwa 3 %."},
+    {"id": "4", "front": "Welche Faktoren erhöhen das multifaktorielle Wiederholungsrisiko?", "back": "Engerer Verwandtschaftsgrad, mehrere Betroffene, schwere Ausprägung, Betroffene aus dem seltener betroffenen Geschlecht."},
+    {"id": "5", "front": "Was ist der Carter-Effekt? Beispiel?", "back": "Betroffene aus dem seltener betroffenen Geschlecht haben höheres Risiko für Angehörige; Pylorusstenose: betroffene Mutter → höheres Risiko für die Kinder."},
+    {"id": "6", "front": "Wiederholungsrisiko für LKG-Spalte nach einem betroffenen Kind?", "back": "Etwa 3–5 %."},
+    {"id": "7", "front": "Folsäure nach einem Kind mit Neuralrohrdefekt?", "back": "Hochdosiert, meist 4 mg/Tag, ab vor der Empfängnis (allgemein 0,4 mg/Tag)."},
+    {"id": "8", "front": "Stellenwert polygener Risikoscores in Deutschland?", "back": "Begrenzte Aussagekraft für Einzelne, keine Routinediagnostik."}
+  ]
+}

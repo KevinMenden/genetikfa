@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "topic": "bayes-risiko",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Die fünf Schritte einer Bayes-Rechnung?", "back": "Hypothesen festlegen, A-priori-Wahrscheinlichkeit, bedingte Wahrscheinlichkeit jeder Beobachtung, gemeinsame = a priori × bedingt, a posteriori = gemeinsame / Summe aller gemeinsamen."},
+    {"id": "2", "front": "Tochter einer obligaten XLR-Konduktorin hat zwei gesunde Söhne: A-posteriori-Risiko, Konduktorin zu sein?", "back": "1/5. Gemeinsam 1/2 × 1/4 = 1/8 gegen 1/2 × 1 = 1/2; (1/8)/(1/8 + 1/2)."},
+    {"id": "3", "front": "Bedingte Wahrscheinlichkeit für zwei gesunde Söhne, wenn die Frau Konduktorin ist?", "back": "(1/2)² = 1/4 (ist sie keine, ist sie 1)."},
+    {"id": "4", "front": "Isolierter Fall einer letalen XLR-Erkrankung, keine Familienanamnese: Wahrscheinlichkeit, dass die Mutter Konduktorin ist?", "back": "2/3 (Haldane, bei gleichen Mutationsraten)."},
+    {"id": "5", "front": "Wie geht ein negativer Anlageträgertest mit Detektionsrate D in die Bayes-Rechnung ein?", "back": "Restrisiko unter der Hypothese „Träger“ mit (1 − D) multiplizieren, anschließend normieren."},
+    {"id": "6", "front": "Wie berücksichtigt man altersabhängige Penetranz (z. B. Huntington)?", "back": "Als bedingte Wahrscheinlichkeit „bisher gesund im Alter X“."}
+  ]
+}

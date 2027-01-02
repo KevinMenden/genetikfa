@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "methoden-zytogenetik",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Auflösung des G-Banden-Karyotyps?", "back": "Etwa 5–10 Mb (400–550 Banden)."},
+    {"id": "2", "front": "Wofür ist der Karyotyp unverzichtbar?", "back": "Für balancierte Umbauten und Robertson-Translokationen."},
+    {"id": "3", "front": "Interphase- vs. Metaphase-FISH?", "back": "Interphase als Schnelltest, Metaphase zur Lokalisation (z. B. Lage eines Duplikats, Translokationsbestätigung)."},
+    {"id": "4", "front": "Auflösung eines Chromosomen-Microarrays?", "back": "Bis etwa 50–100 kb."},
+    {"id": "5", "front": "Was erkennt ein SNP-Array zusätzlich zur Array-CGH?", "back": "Verlust der Heterozygotie (Isodisomie/UPD, Konsanguinität) und Triploidie."},
+    {"id": "6", "front": "Was erkennt ein Chromosomen-Microarray nicht?", "back": "Balancierte Umbauten und niedrige Mosaike."},
+    {"id": "7", "front": "Diagnostische Ausbeute des Microarrays bei Entwicklungsstörung?", "back": "Etwa 10–20 %."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "fragiles-x",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Repeat und Lage beim Fragilen-X-Syndrom?", "back": "FMR1, CGG-Repeat im 5′-UTR, Xq27.3."},
+    {"id": "2", "front": "Was passiert ab über 200 CGG-Repeats?", "back": "Hypermethylierung und Abschalten von FMR1 (Vollmutation)."},
+    {"id": "3", "front": "Über welchen Elternteil expandiert eine Prämutation zur Vollmutation?", "back": "Praktisch nur bei mütterlicher Weitergabe; Risiko steigt mit der Repeatlänge und sinkt mit AGG-Unterbrechungen."},
+    {"id": "4", "front": "Was geben Väter mit Prämutation weiter?", "back": "An alle Töchter eine Prämutation, an Söhne nichts."},
+    {"id": "5", "front": "Klinik der Vollmutation bei Jungen?", "back": "Intelligenzminderung, Autismusmerkmale, langes Gesicht, große Ohren, Makroorchidie nach der Pubertät."},
+    {"id": "6", "front": "Warum sind Mädchen mit Vollmutation variabel betroffen?", "back": "Wegen der X-Inaktivierung; etwa die Hälfte hat kognitive Einschränkungen."},
+    {"id": "7", "front": "Welche Erkrankungen drohen Prämutationsträgern?", "back": "FXTAS (Tremor-Ataxie, v. a. Männer über 50) und FXPOI (vorzeitige Ovarialinsuffizienz bei etwa 20 % der Trägerinnen)."},
+    {"id": "8", "front": "Diagnostik beim Fragilen-X-Syndrom?", "back": "PCR-Fragmentanalyse, TP-PCR, bei Vollmutation Southern Blot bzw. Methylierungsanalyse; nicht mit Exom."}
+  ]
+}

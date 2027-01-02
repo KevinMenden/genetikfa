@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "ngs",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Stärken und Schwächen der Sanger-Sequenzierung?", "back": "Goldstandard für einzelne Varianten und Segregation; erkennt keine Exondeletionen und niedrige Mosaike schlecht."},
+    {"id": "2", "front": "Panel vs. Exom vs. Genom?", "back": "Panel: ausgewählte Gene, hohe Abdeckung. Exom: kodierende Bereiche (1–2 % des Genoms). Genom: auch Introns und Regulation, besser für CNV und Strukturvarianten."},
+    {"id": "3", "front": "Was leistet eine Trio-Analyse?", "back": "Findet De-novo-Varianten und klärt die Phase (compound heterozygot vs. cis)."},
+    {"id": "4", "front": "Diagnostische Ausbeute des Exoms bei Entwicklungsstörung?", "back": "Etwa 30–40 %."},
+    {"id": "5", "front": "Warum erkennt Standard-NGS Repeat-Expansionen nicht, und was nutzt man stattdessen?", "back": "Kurze Reads überspannen das Repeat nicht; Fragmentlängenanalyse, TP-PCR, Southern Blot."},
+    {"id": "6", "front": "Welche Gene sind wegen Pseudogenen/Paralogen für NGS schwierig?", "back": "SMN1/SMN2, PMS2, CYP21A2, GBA1 (MLPA, Long-Range-PCR)."},
+    {"id": "7", "front": "Was erfasst NGS weiterhin schlecht?", "back": "Methylierung/Imprinting, mtDNA-Heteroplasmie, tief intronische Varianten, kleine CNV einzelner Exons."},
+    {"id": "8", "front": "Was muss vor einem Exom in der Einwilligung geregelt werden?", "back": "Der Umgang mit Zusatz- und Zufallsbefunden (Recht auf Nichtwissen)."}
+  ]
+}

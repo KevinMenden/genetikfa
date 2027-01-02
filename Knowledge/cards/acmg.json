@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "acmg",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Die fünf ACMG-Klassen?", "back": "5 pathogen, 4 wahrscheinlich pathogen, 3 VUS, 2 wahrscheinlich benigne, 1 benigne (Richards et al. 2015)."},
+    {"id": "2", "front": "Was bedeutet PVS1?", "back": "Nullvariante in einem Gen, bei dem Loss of Function der Krankheitsmechanismus ist."},
+    {"id": "3", "front": "PS2 vs. PM6?", "back": "De novo mit bestätigter (PS2) bzw. unbestätigter (PM6) Elternschaft."},
+    {"id": "4", "front": "Was bedeutet BA1?", "back": "Allelfrequenz über 5 %: eigenständig benigne."},
+    {"id": "5", "front": "Wie wird PM2 nach ClinGen SVI gewichtet?", "back": "Nur noch unterstützend."},
+    {"id": "6", "front": "Punkte der Kriterienstärken im Bayes-Punktesystem?", "back": "Unterstützend 1, moderat 2, stark 4, sehr stark 8."},
+    {"id": "7", "front": "Punkte-Grenzen für die Klassen?", "back": "Pathogen ≥ 10, wahrscheinlich pathogen 6–9, VUS 0–5, wahrscheinlich benigne −1 bis −6, benigne ≤ −7."},
+    {"id": "8", "front": "Darf eine VUS für prädiktive Testung oder Pränataldiagnostik genutzt werden?", "back": "Nein."},
+    {"id": "9", "front": "Wer passt die ACMG-Regeln genspezifisch an?", "back": "ClinGen-Expertengruppen (VCEP)."}
+  ]
+}

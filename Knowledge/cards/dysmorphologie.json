@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "dysmorphologie",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Fehlbildung vs. Deformation vs. Disruption?", "back": "Fehlbildung: primär gestörte Anlage. Deformation: mechanische Kräfte auf normales Gewebe (Klumpfuß bei Oligohydramnion). Disruption: Zerstörung normal angelegten Gewebes (Amnionbänder)."},
+    {"id": "2", "front": "Was ist eine Dysplasie?", "back": "Eine gestörte Gewebeorganisation, z. B. Skelettdysplasie."},
+    {"id": "3", "front": "Sequenz vs. Assoziation vs. Syndrom?", "back": "Sequenz: Kaskade aus einer Ursache (Potter, Pierre Robin). Assoziation: überzufällig gemeinsam ohne einheitliche Ursache (VACTERL). Syndrom: Muster mit gemeinsamer Ursache."},
+    {"id": "4", "front": "Ab wie vielen kleinen Anomalien steigt die Wahrscheinlichkeit einer großen Fehlbildung oder eines Syndroms?", "back": "Ab drei oder mehr."},
+    {"id": "5", "front": "Warum messen statt schätzen, und was misst man?", "back": "Um gegen Perzentilen zu vergleichen: Kopfumfang, Augenabstände, Ohrlänge, Extremitäten."},
+    {"id": "6", "front": "Wozu Befunde mit HPO-Begriffen beschreiben?", "back": "Hilft bei der Exom-Auswertung und in Datenbanken (Orphanet, OMIM, Gesichtsanalyse)."},
+    {"id": "7", "front": "Warum Eltern und Geschwister ansehen und Fotos im Verlauf machen?", "back": "Familiäre Merkmale erkennen; Gesichtszüge ändern sich mit dem Alter."}
+  ]
+}

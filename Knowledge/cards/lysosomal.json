@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "topic": "lysosomal",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Welche lysosomalen Speicherkrankheiten sind X-chromosomal?", "back": "Fabry (GLA), Hunter/MPS II (IDS), Danon (LAMP2); die übrigen meist AR."},
+    {"id": "2", "front": "Diagnostik lysosomaler Speicherkrankheiten?", "back": "Enzymaktivität (auch aus Trockenblut), Biomarker (Lyso-Gb3, Lyso-Gb1), molekulargenetische Bestätigung."},
+    {"id": "3", "front": "Therapieprinzipien bei lysosomalen Speicherkrankheiten?", "back": "Enzymersatz, Substratreduktion (Eliglustat, Miglustat), Chaperone (Migalastat bei Fabry), Stammzelltransplantation (MPS I früh)."},
+    {"id": "4", "front": "Morbus Gaucher Typ 1: Gen und Klinik?", "back": "GBA1; Splenomegalie, Zytopenien, Knochenkrisen, keine ZNS-Beteiligung."},
+    {"id": "5", "front": "Welches Risiko erhöhen heterozygote GBA1-Varianten?", "back": "Das Parkinson-Risiko."},
+    {"id": "6", "front": "Klinik des Morbus Fabry?", "back": "Akroparästhesien, Angiokeratome, Cornea verticillata, Proteinurie bis Niereninsuffizienz, HCM, Schlaganfälle."},
+    {"id": "7", "front": "Erkranken Frauen mit Morbus Fabry?", "back": "Ja, häufig (nicht nur Konduktorinnen)."},
+    {"id": "8", "front": "Morbus Pompe: Gen und Formen?", "back": "GAA (Glykogenose Typ II); infantil mit Kardiomyopathie und Hypotonie, spät als Gliedergürtel- und Atemschwäche."},
+    {"id": "9", "front": "Welche MPS hat keine Hornhauttrübung?", "back": "MPS II (Hunter)."},
+    {"id": "10", "front": "Tay-Sachs: Gen und typischer Augenbefund?", "back": "HEXA; kirschroter Makulafleck."}
+  ]
+}

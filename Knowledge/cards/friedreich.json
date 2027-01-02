@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "friedreich",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Repeat und Erbgang der Friedreich-Ataxie?", "back": "FXN (Frataxin), GAA-Expansion in Intron 1, autosomal rezessiv; etwa 96 % homozygot expandiert."},
+    {"id": "2", "front": "Neurologische Leitbefunde der Friedreich-Ataxie?", "back": "Gang- und Standataxie, Areflexie, positives Babinski-Zeichen, gestörte Tiefensensibilität, Dysarthrie; Beginn meist vor 25 Jahren."},
+    {"id": "3", "front": "Häufigste Todesursache bei Friedreich-Ataxie?", "back": "Hypertrophe Kardiomyopathie."},
+    {"id": "4", "front": "Was bestimmt Beginn und Schwere der Friedreich-Ataxie?", "back": "Die Länge des kürzeren expandierten Allels: je kürzer, desto später und milder."},
+    {"id": "5", "front": "Zugelassenes Medikament bei Friedreich-Ataxie?", "back": "Omaveloxolon."},
+    {"id": "6", "front": "Erbgang und Mechanismus der meisten spinozerebellären Ataxien?", "back": "Autosomal dominant, oft CAG-Expansionen (Polyglutamin) mit Antizipation, v. a. väterlich."},
+    {"id": "7", "front": "Weltweit häufigste SCA, und welche SCA geht mit Makuladegeneration einher?", "back": "SCA3 (Machado-Joseph); SCA7."},
+    {"id": "8", "front": "Was ist CANVAS?", "back": "Biallelische AAGGG-Expansion in RFC1: Ataxie, Neuropathie, vestibuläre Areflexie, chronischer Husten."},
+    {"id": "9", "front": "Was ist SCA27B?", "back": "GAA-Expansion in FGF14, häufige Ursache spät beginnender Ataxie."}
+  ]
+}

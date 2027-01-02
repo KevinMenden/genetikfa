@@ -80,6 +80,7 @@ fun ReviewScreen(container: AppContainer, onClose: () -> Unit, startRevealed: Bo
     var done by remember { mutableIntStateOf(0) }
     var editing by remember { mutableStateOf<CardDraft?>(null) }
     var busy by remember { mutableStateOf(false) }
+    val topicTitles = remember { container.knowledge.knowledge.topics.topics.associate { it.id to it.title } }
 
     val list = cards
     val first = firsts
@@ -114,8 +115,11 @@ fun ReviewScreen(container: AppContainer, onClose: () -> Unit, startRevealed: Bo
                         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                        if (card.phase == CardPhase.NEW.value) {
-                            Text("NEU", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary,
+                        val starter = container.knowledge.starterCards.entry(card.id)
+                        val tags = listOfNotNull("NEU".takeIf { card.phase == CardPhase.NEW.value },
+                            starter?.let { topicTitles[it.deck.topic]?.uppercase() }, "ENTWURF".takeIf { starter?.isDraft == true })
+                        if (tags.isNotEmpty()) {
+                            Text(tags.joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary,
                                 fontWeight = FontWeight.Bold)
                         }
                         Text(card.front, style = MaterialTheme.typography.headlineSmall)
@@ -178,7 +182,7 @@ private fun RatingButtons(container: AppContainer, card: CardEntity, enabled: Bo
 private fun Finished(queue: ReviewQueue, now: Long, onRefresh: () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         EmptyState(Icons.Outlined.TaskAlt, "Für jetzt geschafft",
-            if (queue.learningSoon.isEmpty()) "Keine weiteren Karten fällig. Neue Karten entstehen aus Markierungen im Buch."
+            if (queue.learningSoon.isEmpty()) "Keine weiteren Karten fällig. Neue Karten entstehen aus Markierungen im Buch oder kommen aus „Fertige Karten“."
             else "Heute kommen noch ${queue.learningSoon.size} Karten aus der Lernphase wieder, die nächste in " +
                 IntervalFormatter.short(Instant.ofEpochMilli(now), Instant.ofEpochMilli(queue.learningSoon.first().due)) + ".",
             Modifier.height(360.dp))

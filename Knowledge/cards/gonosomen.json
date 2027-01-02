@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "gonosomen",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigkeit und Karyotypen beim Turner-Syndrom?", "back": "Etwa 1 auf 2.500 Mädchen; 45,X (40–50 %), Mosaike, Isochromosom Xq, Ringchromosom X."},
+    {"id": "2", "front": "Typische Befunde beim Turner-Syndrom?", "back": "Kleinwuchs, Gonadendysgenesie, bikuspide Aortenklappe, Aortenisthmusstenose, Nierenfehlbildungen, Lymphödeme beim Neugeborenen; Intelligenz meist normal."},
+    {"id": "3", "front": "Konsequenz von Y-Material beim Turner-Syndrom?", "back": "Erhöhtes Gonadoblastomrisiko, prophylaktische Gonadektomie."},
+    {"id": "4", "front": "Leitbefunde beim Klinefelter-Syndrom?", "back": "47,XXY; hypergonadotroper Hypogonadismus, kleine Hoden, Großwuchs, Azoospermie (TESE teilweise erfolgreich)."},
+    {"id": "5", "front": "Häufigkeit des Klinefelter-Syndroms, wann meist diagnostiziert?", "back": "Etwa 1 auf 500–1.000 Jungen, oft erst bei Infertilität."},
+    {"id": "6", "front": "Herkunft des zusätzlichen X beim Klinefelter-Syndrom?", "back": "Etwa je zur Hälfte von Mutter oder Vater; Alterseffekt nur für den mütterlichen Anteil."},
+    {"id": "7", "front": "Klinik bei 47,XXX und 47,XYY?", "back": "Oft unauffällig, Großwuchs, leicht erhöhtes Risiko für Lern- und Sprachstörungen; Fruchtbarkeit meist erhalten."},
+    {"id": "8", "front": "Wie enden die meisten 45,X-Konzeptionen?", "back": "Als Fehlgeburt."}
+  ]
+}

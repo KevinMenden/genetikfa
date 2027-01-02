@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "li-fraumeni",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen und Erbgang des Li-Fraumeni-Syndroms?", "back": "TP53, autosomal dominant."},
+    {"id": "2", "front": "Kerntumoren des Li-Fraumeni-Syndroms?", "back": "Prämenopausaler Brustkrebs, Weichteil- und Osteosarkome, Hirntumoren (Plexuskarzinom), Nebennierenrindenkarzinom, Leukämien."},
+    {"id": "3", "front": "Bei welchen Tumoren unabhängig von der Familie auf TP53 testen?", "back": "Nebennierenrindenkarzinom, Plexuskarzinom, embryonales anaplastisches Rhabdomyosarkom im Kindesalter, Brustkrebs vor 31 Jahren."},
+    {"id": "4", "front": "Nach welchen Kriterien wird auf TP53 getestet?", "back": "Chompret-Kriterien."},
+    {"id": "5", "front": "Früherkennung bei Li-Fraumeni?", "back": "Toronto-Protokoll mit jährlicher Ganzkörper-MRT, Brust- und Hirn-MRT, Abdomensonografie."},
+    {"id": "6", "front": "Warum bei Li-Fraumeni eher Mastektomie statt brusterhaltender Therapie?", "back": "Strahlung möglichst meiden (strahleninduzierte Zweittumoren)."},
+    {"id": "7", "front": "TP53-Variante mit niedrigem Allelanteil im Blut: woran denken?", "back": "Klonale Hämatopoese oder zirkulierende Tumor-DNA; in anderem Gewebe (Fibroblasten) bestätigen."},
+    {"id": "8", "front": "Warum ist prädiktive TP53-Testung bei Kindern möglich?", "back": "Vorsorge ist ab Geburt sinnvoll."}
+  ]
+}

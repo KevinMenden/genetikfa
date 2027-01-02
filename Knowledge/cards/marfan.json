@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "marfan",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Gen, Erbgang und Häufigkeit des Marfan-Syndroms?", "back": "FBN1 (15q21.1, Fibrillin-1), AD, etwa 1 auf 5.000; etwa 25 % de novo."},
+    {"id": "2", "front": "Leitbefunde des Marfan-Syndroms?", "back": "Aortenwurzeldilatation/-dissektion, Ectopia lentis, Großwuchs, Arachnodaktylie, Trichterbrust, Skoliose, Duraektasie."},
+    {"id": "3", "front": "Beispiele für Diagnose nach revidierten Ghent-Kriterien?", "back": "Aortenwurzel-Z-Score ≥ 2 plus Ectopia lentis, oder plus FBN1-Variante, oder plus systemischer Score ≥ 7."},
+    {"id": "4", "front": "Gene und Merkmale des Loeys-Dietz-Syndroms?", "back": "TGFBR1/2, SMAD3, TGFB2/3; Gefäßtortuositas, Hypertelorismus, Uvula bifida, Dissektion bei kleineren Durchmessern."},
+    {"id": "5", "front": "Linsenluxation nach unten, Thrombosen, Intelligenzminderung: Diagnose?", "back": "Homocystinurie (AR)."},
+    {"id": "6", "front": "Management beim Marfan-Syndrom?", "back": "Regelmäßige Aortenbildgebung, Betablocker oder Sartane, prophylaktischer Aortenersatz ab bestimmten Durchmessern."},
+    {"id": "7", "front": "Welche Lebensphase ist beim Marfan-Syndrom besonders riskant?", "back": "Die Schwangerschaft."}
+  ]
+}

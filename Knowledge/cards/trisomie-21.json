@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "topic": "trisomie-21",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Häufigkeit der Trisomie 21 bei Geburt?", "back": "Etwa 1 auf 700–1.000 (abhängig vom mütterlichen Alter und von der Pränataldiagnostik)."},
+    {"id": "2", "front": "Zytogenetische Formen der Trisomie 21 und ihre Anteile?", "back": "Freie Trisomie etwa 95 %, Translokationstrisomie etwa 3–4 %, Mosaik etwa 1–2 %."},
+    {"id": "3", "front": "Wo entsteht die freie Trisomie 21 meist?", "back": "Durch Fehlverteilung in der mütterlichen Meiose I."},
+    {"id": "4", "front": "Häufigster Herzfehler bei Trisomie 21 und seine Häufigkeit?", "back": "AVSD; Herzfehler insgesamt bei etwa 40–50 %."},
+    {"id": "5", "front": "Weitere typische Befunde und Risiken bei Trisomie 21?", "back": "Hypotonie, Intelligenzminderung, Duodenalatresie, Hypothyreose, erhöhtes Leukämierisiko, früh beginnende Alzheimer-Demenz."},
+    {"id": "6", "front": "Wiederholungsrisiko nach freier Trisomie 21?", "back": "Etwa 1 % oder das Altersrisiko, falls höher."},
+    {"id": "7", "front": "Wiederholungsrisiko bei balancierter rob(14;21) der Mutter bzw. des Vaters?", "back": "Mutter etwa 10–15 %, Vater unter 1–2 %."},
+    {"id": "8", "front": "Elternteil mit rob(21;21): Risiko?", "back": "Praktisch 100 % (Trisomie oder Monosomie 21); kein normales Kind möglich."},
+    {"id": "9", "front": "Was bei Translokationstrisomie 21 immer anbieten?", "back": "Den Karyotyp der Eltern."}
+  ]
+}

@@ -9,6 +9,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import de.kevinmenden.genetikfa.ui.cards.ReviewScreen
+import de.kevinmenden.genetikfa.ui.cards.StarterCardsSheet
 import de.kevinmenden.genetikfa.ui.ink.InkEditor
 import de.kevinmenden.genetikfa.ui.notes.HighlightEditor
 import de.kevinmenden.genetikfa.ui.theme.HighlightColors
@@ -46,7 +47,12 @@ class ScreenshotTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
         container = AppContainer(context, db)
-        runBlocking { DemoData.seed(db, container.books) }
+        runBlocking {
+            DemoData.seed(db, container.books)
+            // Fertige Karten zu einem Thema, damit Kartenliste und Auswahl sie zeigen
+            val starter = container.knowledge.starterCards
+            starter.deck("hardy-weinberg")?.let { container.actions.addStarterCards(starter.entries(it).take(4)) }
+        }
     }
 
     private fun shot(name: String, tab: Tab, dark: Boolean = false, data: Boolean = false) {
@@ -126,6 +132,10 @@ class ScreenshotTest {
 
     @Test fun topic() = screen("tablet-18-thema") {
         RootScreen(container, initialTab = Tab.TODAY, initialTopic = "hardy-weinberg")
+    }
+
+    @Test fun starterCards() = screen("tablet-19-fertige-karten") {
+        StarterCardsSheet(container, onDismiss = {}, initiallyOpen = "hardy-weinberg")
     }
 
     @Config(qualifiers = PHONE)

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topic": "haemoglobinopathien",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Warum sind Hämoglobinopathien in manchen Regionen häufig?", "back": "Heterozygotenvorteil gegenüber Malaria."},
+    {"id": "2", "front": "Variante der Sichelzellkrankheit (HGVS und klassisch)?", "back": "HBB c.20A>T, p.(Glu7Val); klassisch „Glu6Val“ (HbS)."},
+    {"id": "3", "front": "Komplikationen der Sichelzellkrankheit?", "back": "Schmerzkrisen, Milzinfarkte (funktionelle Asplenie, Infektionen), akutes Thoraxsyndrom, Schlaganfall, Hämolyse."},
+    {"id": "4", "front": "Therapie der Sichelzellkrankheit?", "back": "Hydroxycarbamid, Transfusionen, Stammzelltransplantation, Gentherapie (u. a. CRISPR über BCL11A)."},
+    {"id": "5", "front": "Laborbefund bei β-Thalassämie-Anlageträgern?", "back": "Mikrozytose und Hypochromie bei normalem Eisen, HbA2 erhöht (> 3,5 %)."},
+    {"id": "6", "front": "Formen der α-Thalassämie nach Zahl fehlender Gene?", "back": "Eines stumm, zwei Trait (HbA2 normal), drei HbH-Krankheit, vier Hb Bart's mit Hydrops fetalis."},
+    {"id": "7", "front": "Warum ist die cis-Deletion (--/αα) bei α-Thalassämie besonders relevant?", "back": "Sind beide Partner cis-Träger, droht ein Kind mit Hb Bart's-Hydrops (v. a. Südostasien, Mittelmeerraum)."},
+    {"id": "8", "front": "Stufendiagnostik bei Verdacht auf Hämoglobinopathie?", "back": "Blutbild, Ferritin, Hb-Analyse (HPLC/Elektrophorese), dann Molekulargenetik; Partnertestung."}
+  ]
+}

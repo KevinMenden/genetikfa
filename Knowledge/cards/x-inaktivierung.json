@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "topic": "x-inaktivierung",
+  "status": "entwurf",
+  "cards": [
+    {"id": "1", "front": "Was besagt die Lyon-Hypothese?", "back": "Früh in der Embryonalentwicklung wird in jeder Zelle zufällig ein X stillgelegt; Frauen sind funktionelle Mosaike."},
+    {"id": "2", "front": "Welche RNA steuert die X-Inaktivierung, und wo liegt das Zentrum?", "back": "XIST, X-Inaktivierungszentrum in Xq13."},
+    {"id": "3", "front": "Wie viele Barr-Körperchen hat eine Zelle?", "back": "Zahl der X-Chromosomen minus 1."},
+    {"id": "4", "front": "Welcher Anteil der X-Gene entkommt der Inaktivierung, und was erklärt das?", "back": "Etwa 15–25 % (u. a. pseudoautosomale Regionen); erklärt Symptome bei 45,X und 47,XXY."},
+    {"id": "5", "front": "Warum kann eine Konduktorin einer XLR-Erkrankung symptomatisch sein?", "back": "Verschobene X-Inaktivierung: überwiegend das gesunde X ist inaktiviert."},
+    {"id": "6", "front": "Welches X wird bei einer balancierten X-autosomalen Translokation meist inaktiviert?", "back": "Das normale X; ist am Bruchpunkt ein X-Gen zerstört, kann die Frau erkranken."},
+    {"id": "7", "front": "Wie weist man das X-Inaktivierungsmuster nach?", "back": "Methylierungsanalyse am Androgenrezeptor-Gen (HUMARA-Test, CAG-Repeat)."}
+  ]
+}
