@@ -41,7 +41,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.text.selection.SelectionContainer
 import de.kevinmenden.genetikfa.AppContainer
+import de.kevinmenden.genetikfa.core.reports.ErrorReports
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.ui.reports.ReportButton
+import de.kevinmenden.genetikfa.ui.reports.ReportTarget
 import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.plan.StudyPlan
 import de.kevinmenden.genetikfa.ui.cards.addWithUndo
@@ -87,7 +92,12 @@ fun TopicSheet(container: AppContainer, plan: PlanState, topicId: String, onDism
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Scaffold(topBar = {
             TopAppBar(title = { Text(state.topic.title) },
-                navigationIcon = { IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, "Schließen") } })
+                navigationIcon = { IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, "Schließen") } },
+                actions = {
+                    val path = container.knowledge.knowledge.topics.topics.firstOrNull { it.id == topicId }?.note
+                    if (note != null) ReportButton(container, ReportTarget(ReportKind.NOTE, topicId, topicId, state.topic.title, "",
+                        path?.let(ErrorReports::noteSource)))
+                })
         }, snackbarHost = { SnackbarHost(snackbar) }) { p ->
             Column(Modifier.padding(p).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
@@ -99,7 +109,7 @@ fun TopicSheet(container: AppContainer, plan: PlanState, topicId: String, onDism
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
                     if (note != null) {
-                        NoteBody(note)
+                        SelectionContainer { NoteBody(note) }
                         Text("Eigene Notiz (Entwurf, noch nicht fachlich geprüft), ersetzt keine Leitlinie.",
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
                     } else {

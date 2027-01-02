@@ -63,6 +63,10 @@ object CaseSteps {
     fun encode(steps: List<StudyExport.CaseStepRecord>): String = GenetikJson.encodeToString(serializer, steps)
 }
 
+fun ErrorReportEntity.toRecord() = StudyExport.ErrorReportRecord(
+    id, kind, targetId, topicId, title, excerpt, source, reason, comment, createdAt.instant(), resolvedAt?.instant(), modifiedAt.instant(),
+)
+
 // Import
 
 /** Handschrift aus dem Export hat Vorrang; fehlt sie (z. B. Export von iOS), bleibt die vorhandene erhalten. */
@@ -91,4 +95,9 @@ fun StudyExport.CaseRecord.toEntity() = CaseEntity(id, title, spec, createdAt.to
 
 fun StudyExport.CaseAttemptRecord.toEntity() = CaseAttemptEntity(
     id, caseID, CaseSteps.encode(steps), startedAt.toEpochMilli(), finishedAt?.toEpochMilli(), modifiedAt.toEpochMilli(),
+)
+
+fun StudyExport.ErrorReportRecord.toEntity() = ErrorReportEntity(
+    id, kind, targetID, topicID, title, excerpt, source, reason, comment, createdAt.toEpochMilli(), resolvedAt?.toEpochMilli(),
+    modifiedAt.toEpochMilli(),
 )

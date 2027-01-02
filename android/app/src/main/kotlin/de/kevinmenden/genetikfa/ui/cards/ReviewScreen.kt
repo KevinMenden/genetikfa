@@ -54,6 +54,10 @@ import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.data.CardEntity
 import de.kevinmenden.genetikfa.data.ReviewQueue
 import de.kevinmenden.genetikfa.ui.EmptyState
+import de.kevinmenden.genetikfa.core.reports.ErrorReports
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.ui.reports.ReportButton
+import de.kevinmenden.genetikfa.ui.reports.ReportTarget
 import de.kevinmenden.genetikfa.ui.Quote
 import de.kevinmenden.genetikfa.ui.theme.HighlightColors
 import kotlinx.coroutines.launch
@@ -100,6 +104,11 @@ fun ReviewScreen(container: AppContainer, onClose: () -> Unit, startRevealed: Bo
             title = { Text(if (done == 0) "Lernen" else "$done geschafft") },
             navigationIcon = { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, "Beenden") } },
             actions = {
+                ReportButton(container, card?.let { c ->
+                    val starter = container.knowledge.starterCards.entry(c.id)
+                    ReportTarget(ReportKind.CARD, c.id, starter?.deck?.topic, c.front, "${c.front}\n→ ${c.back}",
+                        starter?.let { ErrorReports.starterCardSource(it.deck.topic, it.card.id) } ?: "eigene Karte")
+                })
                 if (card != null) IconButton(onClick = {
                     editing = CardDraft(card = card, highlight = highlights.firstOrNull { it.id == card.highlightId })
                 }) { Icon(Icons.Outlined.Edit, "Karte bearbeiten") }

@@ -8,6 +8,8 @@ import de.kevinmenden.genetikfa.core.Rating
 import de.kevinmenden.genetikfa.core.TextAnchor
 import de.kevinmenden.genetikfa.core.cards.StarterCatalogue
 import de.kevinmenden.genetikfa.core.newId
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.core.reports.ReportReason
 import de.kevinmenden.genetikfa.core.visuals.VisualQuiz
 import de.kevinmenden.genetikfa.core.visuals.VisualSpec
 import java.time.Instant
@@ -153,6 +155,27 @@ class StudyActions(private val db: AppDatabase, private val fsrs: FSRS = FSRS())
         db.reviews().upsert(ReviewEntity(newId(), card.id, rating.value, now.toEpochMilli()))
         next
     }
+
+    // Fehler melden
+
+    /** Neue Fehlermeldung (zu Karte, Themennotiz oder Fall) */
+    suspend fun report(kind: ReportKind, targetId: String, topicId: String?, title: String, excerpt: String, source: String?,
+                       reason: ReportReason, comment: String, now: Instant = Instant.now()): ErrorReportEntity {
+        val t = now.toEpochMilli()
+        val r = ErrorReportEntity(newId(), kind.value, targetId, topicId, title.trim(), excerpt.trim(), source, reason.value,
+            comment.trim(), t, null, t)
+        db.reports().upsert(r)
+        return r
+    }
+
+    /** Als erledigt markieren oder wieder öffnen */
+    suspend fun setReportResolved(id: String, resolved: Boolean, now: Instant = Instant.now()) {
+        val r = db.reports().get(id) ?: return
+        if ((r.resolvedAt != null) == resolved) return
+        db.reports().upsert(r.copy(resolvedAt = if (resolved) now.toEpochMilli() else null, modifiedAt = now.toEpochMilli()))
+    }
+
+    suspend fun deleteReport(id: String) = db.reports().delete(id)
 
     fun preview(card: CardEntity, now: Instant = Instant.now()): Map<Rating, MemoryState> = fsrs.preview(card.memory, now)
 }

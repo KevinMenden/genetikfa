@@ -164,4 +164,21 @@ interface TopicCheckDao {
     @Upsert suspend fun upsert(check: TopicCheckEntity)
 }
 
+@Dao
+interface ErrorReportDao {
+    @Query("SELECT * FROM error_reports ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<ErrorReportEntity>>
+
+    @Query("SELECT * FROM error_reports")
+    suspend fun all(): List<ErrorReportEntity>
+
+    @Query("SELECT * FROM error_reports WHERE id = :id")
+    suspend fun get(id: String): ErrorReportEntity?
+
+    @Upsert suspend fun upsert(report: ErrorReportEntity)
+
+    @Query("DELETE FROM error_reports WHERE id = :id")
+    suspend fun delete(id: String)
+}
+
 data class FirstReview(val cardId: String, val firstReviewedAt: Long)

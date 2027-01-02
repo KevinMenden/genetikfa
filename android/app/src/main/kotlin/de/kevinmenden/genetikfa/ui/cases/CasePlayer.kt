@@ -62,6 +62,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import de.kevinmenden.genetikfa.AppContainer
+import de.kevinmenden.genetikfa.core.reports.ErrorReports
+import de.kevinmenden.genetikfa.core.reports.ReportKind
+import de.kevinmenden.genetikfa.ui.reports.ReportButton
+import de.kevinmenden.genetikfa.ui.reports.ReportTarget
 import de.kevinmenden.genetikfa.core.StudyExport
 import de.kevinmenden.genetikfa.core.cases.CaseAnswer
 import de.kevinmenden.genetikfa.core.cases.CaseChecker
@@ -154,6 +158,10 @@ fun CasePlayer(container: AppContainer, case: CaseSpec, latest: CaseAttemptEntit
                     Icon(Icons.Outlined.Quiz, if (exam) "Prüfungsmodus aus" else "Prüfungsmodus an")
                 }
                 if (note != null && (!exam || finished)) IconButton(onClick = { showNote = true }) { Icon(Icons.AutoMirrored.Outlined.MenuBook, "Themennotiz") }
+                val step = current.takeIf { it < case.steps.size }
+                ReportButton(container, ReportTarget(ReportKind.CASE, case.id, case.topic, case.title,
+                    step?.let { "Schritt ${it + 1} (${case.steps[it].stage.label}): ${case.steps[it].question}" } ?: "",
+                    ErrorReports.caseSource(case.id, builtIn = !own, step = step)))
                 if (current > 0) IconButton(onClick = { restart() }) { Icon(Icons.Outlined.Replay, "Neu beginnen") }
                 if (own) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, "Fall löschen") }
             },
