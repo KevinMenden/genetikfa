@@ -1,0 +1,11 @@
+--------- beginning of main
+01-02 09:57:50.711  2276  2445 I chromium: [0102/095750.711616:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 09:57:50.713  2276  2445 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 09:57:51.277  2276  2546 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 09:57:53.258  2494  2557 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 09:57:53.258  2494  2557 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 09:57:53.665  2276  2276 D Reader  : Kapitel geladen: OEBPS/kap1.xhtml
+01-02 09:57:53.677  2494  2648 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 09:57:53.681  2494  2648 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 09:57:54.591  2276  2276 D Reader  : Skript bereit
+01-02 09:57:54.592  2276  2276 D Reader  : Markierungen gesetzt: 2/2
