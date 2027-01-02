@@ -1,15 +1,18 @@
 # Android: main
 
-Lauf 39, Commit f457ae0
+Lauf 44, Commit 978a82c
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
 ![phone-3-visualisierung](phone-3-visualisierung.png)
+![phone-4-fall](phone-4-fall.png)
 ![tablet-1-heute](tablet-1-heute.png)
 ![tablet-10-handschrift](tablet-10-handschrift.png)
 ![tablet-11-visualisierung](tablet-11-visualisierung.png)
 ![tablet-12-ideogramm](tablet-12-ideogramm.png)
 ![tablet-13-ki](tablet-13-ki.png)
+![tablet-14-faelle](tablet-14-faelle.png)
+![tablet-15-fall](tablet-15-fall.png)
 ![tablet-2-bibliothek](tablet-2-bibliothek.png)
 ![tablet-3-karten](tablet-3-karten.png)
 ![tablet-4-notizen](tablet-4-notizen.png)
