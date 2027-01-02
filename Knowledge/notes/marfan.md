@@ -8,7 +8,7 @@ sources:
 ## Kernaussagen
 - AD, **FBN1** (15q21.1, Fibrillin-1). Etwa 1 auf 5.000. Etwa 25 % de novo.
 - Leitbefunde: **Aortenwurzeldilatation/-dissektion**, **Ectopia lentis**, Skelettbefunde (Großwuchs, Arachnodaktylie, Trichterbrust, Skoliose), Duraektasie.
-- Diagnose nach **revidierten Ghent-Kriterien (2010)**: z. B. Aortenwurzel-Z-Score ≥ 2 plus Ectopia lentis, oder Aortenwurzel plus FBN1-Variante, oder systemischer Score ≥ 7.
+- Diagnose nach **revidierten Ghent-Kriterien (2010)**: z. B. Aortenwurzel-Z-Score ≥ 2 plus Ectopia lentis, oder Aortenwurzel plus FBN1-Variante, oder Aortenwurzel plus systemischer Score ≥ 7 (jeweils ohne Familienanamnese und wenn Differenzialdiagnosen ausgeschlossen sind).
 
 ## Differenzialdiagnosen
 - **Loeys-Dietz** (TGFBR1/2, SMAD3, TGFB2/3): Gefäßtortuositas, Hypertelorismus, Uvula bifida, Dissektion bei kleineren Durchmessern.

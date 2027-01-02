@@ -5,7 +5,7 @@ status: entwurf
 sources: []
 ---
 ## Häufige Varianten
-- **Faktor-V-Leiden** (F5 c.1601G>A, p.(Arg534Gln), historisch R506Q): APC-Resistenz. Heterozygot bei etwa 5 % in Mitteleuropa; venöses Thromboserisiko etwa 3- bis 8-fach, **homozygot deutlich höher** (etwa 50- bis 80-fach).
+- **Faktor-V-Leiden** (F5 c.1601G>A, p.(Arg534Gln), historisch R506Q): APC-Resistenz. Heterozygot bei etwa 5 % in Mitteleuropa; venöses Thromboserisiko etwa 3- bis 8-fach, **homozygot deutlich höher** (je nach Studie etwa 10- bis 80-fach).
 - **Prothrombin** (F2 c.*97G>A, historisch G20210A, 3′-UTR): heterozygot etwa 2 %, Risiko etwa 2- bis 3-fach.
 - Kombinationen und zusätzliche Faktoren (Östrogene, Schwangerschaft, Operation, Immobilisation, Adipositas) wirken zusammen.
 

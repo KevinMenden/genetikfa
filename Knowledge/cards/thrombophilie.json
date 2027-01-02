@@ -4,7 +4,7 @@
   "status": "entwurf",
   "cards": [
     {"id": "1", "front": "Faktor-V-Leiden: Variante, Mechanismus, Häufigkeit?", "back": "F5 p.(Arg534Gln) (historisch R506Q), APC-Resistenz; heterozygot bei etwa 5 % in Mitteleuropa."},
-    {"id": "2", "front": "Thromboserisiko bei heterozygotem bzw. homozygotem Faktor-V-Leiden?", "back": "Heterozygot etwa 3- bis 8-fach, homozygot etwa 50- bis 80-fach."},
+    {"id": "2", "front": "Thromboserisiko bei heterozygotem bzw. homozygotem Faktor-V-Leiden?", "back": "Heterozygot etwa 3- bis 8-fach, homozygot deutlich höher (je nach Studie etwa 10- bis 80-fach)."},
     {"id": "3", "front": "Prothrombinvariante: Bezeichnung, Häufigkeit, Risiko?", "back": "F2 c.*97G>A (historisch G20210A) im 3′-UTR; heterozygot etwa 2 %, Risiko 2- bis 3-fach."},
     {"id": "4", "front": "Seltene, stärkere Thrombophilien?", "back": "Mangel an Antithrombin (SERPINC1), Protein C (PROC), Protein S (PROS1), meist AD."},
     {"id": "5", "front": "Wann sollte man Antithrombin, Protein C und S nicht messen?", "back": "Während akuter Thrombose oder unter Antikoagulation."},
