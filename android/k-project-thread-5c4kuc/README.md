@@ -1,6 +1,6 @@
 # Android: k/project-thread-5c4kuc
 
-Lauf 42, Commit d0b741c
+Lauf 45, Commit 49d9728
 
 ![phone-1-heute](phone-1-heute.png)
 ![phone-2-lernen](phone-2-lernen.png)
